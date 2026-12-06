@@ -1,7 +1,7 @@
-import { EAppointmentStatus } from "generated/prisma"
-import { clinicalServiceMock } from "../clinical-services/clinical-services.mock"
-import { petMock } from "../pets/pets.mock";
-import { userVeterinarioMock } from "../users/users.mock";
+import { EAppointmentStatus } from 'generated/prisma';
+import { clinicalServiceMock } from '../clinical-services/clinical-services.mock';
+import { petMock } from '../pets/pets.mock';
+import { userVeterinarioMock } from '../users/users.mock';
 
 export const appointmentClinicalServiceMock = {
   id: '1',
@@ -10,8 +10,7 @@ export const appointmentClinicalServiceMock = {
   clinicalService: clinicalServiceMock,
   createdAt: new Date(),
   updatedAt: new Date(),
-}
-
+};
 
 export const appointmentMock = {
   id: '1',
@@ -34,7 +33,7 @@ export const appointmentMock = {
   medicalRecords: [],
   createdAt: new Date(),
   updatedAt: new Date(),
-}
+};
 
 export const appointmentDtoMock = {
   petId: '1',
@@ -45,6 +44,6 @@ export const appointmentDtoMock = {
   extraPrice: 100,
   extraTimeReason: 'Demora extra',
   extraPriceReason: 'Material adicional',
-  date: new Date('2026-01-06'), 
-  startTime: 500, 
+  date: new Date('2026-01-06'),
+  startTime: 500,
 };

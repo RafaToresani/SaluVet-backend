@@ -1,6 +1,6 @@
-import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
-import { Type } from "class-transformer";
-import { IsEnum, IsNumber, IsOptional, IsString } from "class-validator";
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import { IsEnum, IsNumber, IsOptional, IsString } from 'class-validator';
 
 export enum SortOrder {
   ASC = 'asc',
@@ -12,7 +12,7 @@ export class MetaQueryDto {
   @IsOptional()
   @IsString()
   searchTerm?: string;
-  
+
   @ApiPropertyOptional({
     description: 'El número de página',
   })
@@ -28,7 +28,7 @@ export class MetaQueryDto {
   @IsNumber()
   @Type(() => Number)
   size?: number;
-  
+
   @ApiPropertyOptional({
     description: 'El orden de los resultados',
   })

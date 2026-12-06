@@ -2,7 +2,12 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { UsersService } from './users.service';
 import { PrismaService } from 'src/config/prisma/prisma.service';
 import { prismaMock } from 'test/mocks/prisma.mock';
-import { createUserDtoMock, userRecepcionistaMock, userSuperadminMock, userVeterinarioMock } from 'test/mocks/users/users.mock';
+import {
+  createUserDtoMock,
+  userRecepcionistaMock,
+  userSuperadminMock,
+  userVeterinarioMock,
+} from 'test/mocks/users/users.mock';
 import { ScheduleConfigService } from 'src/modules/schedule/services/schedule-config.service';
 import { ClinicalServicesService } from 'src/modules/clinical-services/services/clinical-services.service';
 import { scheduleConfigServiceMock } from 'test/mocks/schedules/schedule-config.service.mock';
@@ -10,10 +15,14 @@ import { clinicalServicesServiceMock } from 'test/mocks/clinical-services/clinic
 import { configServiceMock } from 'test/mocks/config/config-service.service.mock';
 import { ConfigService } from '@nestjs/config';
 import { EUserRole } from 'generated/prisma';
-import { BadRequestException, ConflictException, InternalServerErrorException, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  InternalServerErrorException,
+  NotFoundException,
+} from '@nestjs/common';
 import { UnauthorizedException } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
-
 
 describe('UsersService', () => {
   let service: UsersService;
@@ -25,7 +34,10 @@ describe('UsersService', () => {
         UsersService,
         { provide: PrismaService, useValue: prismaMock },
         { provide: ScheduleConfigService, useValue: scheduleConfigServiceMock },
-        { provide: ClinicalServicesService, useValue: clinicalServicesServiceMock },
+        {
+          provide: ClinicalServicesService,
+          useValue: clinicalServicesServiceMock,
+        },
         { provide: ConfigService, useValue: configServiceMock },
       ],
     }).compile();
@@ -37,7 +49,7 @@ describe('UsersService', () => {
     expect(service).toBeDefined();
   });
 
-    describe('getUser', () => {
+  describe('getUser', () => {
     it('should return a user', async () => {
       const user = userVeterinarioMock;
       prismaMock.user.findUnique.mockResolvedValue(user);
@@ -52,7 +64,9 @@ describe('UsersService', () => {
     it('should throw an error if the user does not exist', async () => {
       const user = userVeterinarioMock;
       prismaMock.user.findUnique.mockResolvedValue(null);
-      await expect(service.getUser(user.id)).rejects.toThrow('Usuario no encontrado');
+      await expect(service.getUser(user.id)).rejects.toThrow(
+        'Usuario no encontrado',
+      );
     });
   });
 
@@ -112,7 +126,7 @@ describe('UsersService', () => {
         password: 'pass1234',
         role: EUserRole.VETERINARIO,
       };
-  
+
       // Mocks de funciones llamadas internamente
       jest.spyOn(service, 'superAdminExists').mockResolvedValue(false);
       jest.spyOn(service, 'findByEmail').mockResolvedValue(null);
@@ -120,43 +134,69 @@ describe('UsersService', () => {
         ...createUserDto,
         password: 'hashedpassword', // Simula password hasheado
       });
-      scheduleConfigServiceMock.initializeScheduleConfig.mockResolvedValue(undefined);
-      clinicalServicesServiceMock.initializeUserClinicalServices.mockResolvedValue(undefined);
-  
+      scheduleConfigServiceMock.initializeScheduleConfig.mockResolvedValue(
+        undefined,
+      );
+      clinicalServicesServiceMock.initializeUserClinicalServices.mockResolvedValue(
+        undefined,
+      );
+
       const result = await service.createUser(createUserDto);
-  
-      expect(prismaMock.user.create).toHaveBeenCalledWith(expect.objectContaining({
-        data: expect.objectContaining({
-          email: createUserDto.email,
-          name: createUserDto.name,
-          role: createUserDto.role,
+
+      expect(prismaMock.user.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            email: createUserDto.email,
+            name: createUserDto.name,
+            role: createUserDto.role,
+          }),
         }),
-      }));
-  
-      expect(scheduleConfigServiceMock.initializeScheduleConfig).toHaveBeenCalledWith(createUserDto.id);
-      expect(clinicalServicesServiceMock.initializeUserClinicalServices).toHaveBeenCalledWith(createUserDto.id);
-  
+      );
+
+      expect(
+        scheduleConfigServiceMock.initializeScheduleConfig,
+      ).toHaveBeenCalledWith(createUserDto.id);
+      expect(
+        clinicalServicesServiceMock.initializeUserClinicalServices,
+      ).toHaveBeenCalledWith(createUserDto.id);
+
       expect(result).toHaveProperty('id', createUserDto.id);
       expect(result).toHaveProperty('email', createUserDto.email);
     });
-  
+
     it('should throw conflict if superadmin already exists', async () => {
       jest.spyOn(service, 'superAdminExists').mockResolvedValue(true);
-      const createUserDto = { role: EUserRole.SUPERADMIN, email: 'admin@admin.com', name: 'Admin', password: '1234' };
-  
-      await expect(service.createUser(createUserDto)).rejects.toThrow(ConflictException);
+      const createUserDto = {
+        role: EUserRole.SUPERADMIN,
+        email: 'admin@admin.com',
+        name: 'Admin',
+        password: '1234',
+      };
+
+      await expect(service.createUser(createUserDto)).rejects.toThrow(
+        ConflictException,
+      );
     });
-  
+
     it('should throw conflict if email already exists', async () => {
       jest.spyOn(service, 'superAdminExists').mockResolvedValue(false);
-      jest.spyOn(service, 'findByEmail').mockResolvedValue({ id: 'existing-id' } as any);
-  
-      const createUserDto = { role: EUserRole.RECEPCIONISTA, email: 'exists@example.com', name: 'User', password: '1234' };
-  
-      await expect(service.createUser(createUserDto)).rejects.toThrow(ConflictException);
+      jest
+        .spyOn(service, 'findByEmail')
+        .mockResolvedValue({ id: 'existing-id' } as any);
+
+      const createUserDto = {
+        role: EUserRole.RECEPCIONISTA,
+        email: 'exists@example.com',
+        name: 'User',
+        password: '1234',
+      };
+
+      await expect(service.createUser(createUserDto)).rejects.toThrow(
+        ConflictException,
+      );
     });
   });
-  
+
   describe('toggleActive', () => {
     it('should toggle the active status of a user', async () => {
       const user = userVeterinarioMock;
@@ -173,7 +213,9 @@ describe('UsersService', () => {
     it('should throw an error if the user does not exist', async () => {
       const user = userVeterinarioMock;
       prismaMock.user.findUnique.mockResolvedValue(null);
-      await expect(service.toggleActive(user.id)).rejects.toThrow('Usuario no encontrado');
+      await expect(service.toggleActive(user.id)).rejects.toThrow(
+        'Usuario no encontrado',
+      );
     });
   });
 
@@ -195,17 +237,25 @@ describe('UsersService', () => {
     it('should throw an error if the user does not exist', async () => {
       const user = userVeterinarioMock;
       prismaMock.user.findUnique.mockResolvedValue(null);
-      await expect(service.updateUser(user.id, { name: 'New Name' })).rejects.toThrow('Usuario no encontrado');
+      await expect(
+        service.updateUser(user.id, { name: 'New Name' }),
+      ).rejects.toThrow('Usuario no encontrado');
     });
 
     it('should throw an error if the email already exists', async () => {
       const user = userVeterinarioMock;
-    
+
       prismaMock.user.findUnique.mockResolvedValue(user); // Para userFound
-    
-      const existingUserWithEmail = { ...user, id: 'otro-id', email: 'newemail@example.com' };
-      jest.spyOn(service, 'findByEmail').mockResolvedValue(existingUserWithEmail);
-    
+
+      const existingUserWithEmail = {
+        ...user,
+        id: 'otro-id',
+        email: 'newemail@example.com',
+      };
+      jest
+        .spyOn(service, 'findByEmail')
+        .mockResolvedValue(existingUserWithEmail);
+
       await expect(
         service.updateUser(user.id, {
           name: 'New Name',
@@ -217,41 +267,44 @@ describe('UsersService', () => {
 
   describe('updateUserBySuperadmin', () => {
     const user = userVeterinarioMock;
-  
+
     it('should update the user', async () => {
       prismaMock.user.findUnique.mockResolvedValue(user); // userFound
-      prismaMock.user.update.mockResolvedValue({ ...user, name: 'Nuevo Nombre' });
-  
+      prismaMock.user.update.mockResolvedValue({
+        ...user,
+        name: 'Nuevo Nombre',
+      });
+
       const result = await service.updateUserBySuperadmin(user.id, {
         name: 'Nuevo Nombre',
       });
-  
+
       expect(result.name).toEqual('Nuevo Nombre');
       expect(result.id).toEqual(user.id);
     });
-  
+
     it('should throw if user is not found', async () => {
       prismaMock.user.findUnique.mockResolvedValue(null);
-  
+
       await expect(
         service.updateUserBySuperadmin(user.id, { name: 'Nuevo Nombre' }),
       ).rejects.toThrow(NotFoundException);
     });
-  
+
     it('should throw if email already exists', async () => {
       prismaMock.user.findUnique.mockResolvedValue(user);
-  
+
       const existingUser = { ...user, id: 'otro-id', email: 'nuevo@email.com' };
       jest.spyOn(service, 'findByEmail').mockResolvedValue(existingUser);
-  
+
       await expect(
         service.updateUserBySuperadmin(user.id, { email: 'nuevo@email.com' }),
       ).rejects.toThrow(ConflictException);
     });
-  
+
     it('should throw if trying to change role to SUPERADMIN', async () => {
       prismaMock.user.findUnique.mockResolvedValue(user);
-  
+
       await expect(
         service.updateUserBySuperadmin(user.id, { role: EUserRole.SUPERADMIN }),
       ).rejects.toThrow(BadRequestException);
@@ -272,31 +325,32 @@ describe('UsersService', () => {
     });
   });
 
-  
   describe('updatePassword', () => {
     const user = { ...userVeterinarioMock, password: 'hashedOldPassword' };
-  
+
     it('should update the password of a user', async () => {
       prismaMock.user.findUnique.mockResolvedValue(user);
       prismaMock.user.update.mockResolvedValue(user);
       jest.spyOn(bcrypt, 'compare').mockResolvedValue(true as never); // old password match
-      jest.spyOn(bcrypt, 'hash').mockResolvedValue('hashedNewPassword' as never);
-  
+      jest
+        .spyOn(bcrypt, 'hash')
+        .mockResolvedValue('hashedNewPassword' as never);
+
       const result = await service.updatePassword(user.id, {
         oldPassword: 'oldPassword',
         newPassword: 'newPassword',
       });
-  
+
       expect(result.id).toEqual(user.id);
       expect(prismaMock.user.update).toHaveBeenCalledWith({
         where: { id: user.id },
         data: { password: 'hashedNewPassword' },
       });
     });
-  
+
     it('should throw if the user does not exist', async () => {
       prismaMock.user.findUnique.mockResolvedValue(null);
-  
+
       await expect(
         service.updatePassword(user.id, {
           oldPassword: 'oldPassword',
@@ -304,11 +358,11 @@ describe('UsersService', () => {
         }),
       ).rejects.toThrow(NotFoundException);
     });
-  
+
     it('should throw if old password does not match', async () => {
       prismaMock.user.findUnique.mockResolvedValue(user);
       jest.spyOn(bcrypt, 'compare').mockResolvedValue(false as never); // no match
-  
+
       await expect(
         service.updatePassword(user.id, {
           oldPassword: 'wrongPassword',
@@ -319,34 +373,36 @@ describe('UsersService', () => {
   });
   describe('changePasswordBySuperadmin', () => {
     const user = userVeterinarioMock;
-  
+
     it('should update the password to reset password', async () => {
       const hashedPassword = 'hashedResetPassword';
-  
+
       prismaMock.user.findUnique.mockResolvedValue(user);
       prismaMock.user.update.mockResolvedValue(user);
       configServiceMock.get.mockReturnValue('reset1234');
       jest.spyOn(bcrypt, 'hash').mockResolvedValue(hashedPassword as never);
-  
+
       const result = await service.changePasswordBySuperadmin(user.id);
-  
+
       expect(result.id).toEqual(user.id);
       expect(prismaMock.user.update).toHaveBeenCalledWith({
         where: { id: user.id },
         data: { password: hashedPassword },
       });
     });
-  
+
     it('should throw if user is not found', async () => {
       prismaMock.user.findUnique.mockResolvedValue(null);
-  
-      await expect(service.changePasswordBySuperadmin(user.id)).rejects.toThrow(NotFoundException);
+
+      await expect(service.changePasswordBySuperadmin(user.id)).rejects.toThrow(
+        NotFoundException,
+      );
     });
-  
+
     it('should throw if reset password config is missing', async () => {
       prismaMock.user.findUnique.mockResolvedValue(user);
       configServiceMock.get.mockReturnValue(null);
-  
+
       await expect(service.changePasswordBySuperadmin(user.id)).rejects.toThrow(
         InternalServerErrorException,
       );

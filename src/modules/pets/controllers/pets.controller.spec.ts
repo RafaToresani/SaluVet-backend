@@ -13,9 +13,7 @@ describe('PetsController', () => {
     jest.resetAllMocks();
     const module: TestingModule = await Test.createTestingModule({
       controllers: [PetsController],
-      providers: [
-        { provide: PetsService, useValue: petsServiceMock },
-      ],
+      providers: [{ provide: PetsService, useValue: petsServiceMock }],
     }).compile();
 
     controller = module.get<PetsController>(PetsController);
@@ -37,24 +35,38 @@ describe('PetsController', () => {
     });
 
     it('should throw an error if the pet already exists', async () => {
-      petsServiceMock.createPet.mockRejectedValue(new BadRequestException('El dueño ya tiene una mascota con ese nombre'));
-      await expect(controller.createPet(petCreateDto)).rejects.toThrow(BadRequestException);
+      petsServiceMock.createPet.mockRejectedValue(
+        new BadRequestException('El dueño ya tiene una mascota con ese nombre'),
+      );
+      await expect(controller.createPet(petCreateDto)).rejects.toThrow(
+        BadRequestException,
+      );
       expect(petsServiceMock.createPet).toHaveBeenCalledWith(petCreateDto);
     });
 
     it('should throw an error if the birthdate is in the future', async () => {
-      petsServiceMock.createPet.mockRejectedValue(new BadRequestException('La fecha de nacimiento no puede ser en el futuro'));
-      await expect(controller.createPet(petCreateDto)).rejects.toThrow(BadRequestException);
+      petsServiceMock.createPet.mockRejectedValue(
+        new BadRequestException(
+          'La fecha de nacimiento no puede ser en el futuro',
+        ),
+      );
+      await expect(controller.createPet(petCreateDto)).rejects.toThrow(
+        BadRequestException,
+      );
       expect(petsServiceMock.createPet).toHaveBeenCalledWith(petCreateDto);
     });
 
     it('should throw an error if the owner does not exist', async () => {
-      petsServiceMock.createPet.mockRejectedValue(new BadRequestException('El dueño no existe'));
-      await expect(controller.createPet(petCreateDto)).rejects.toThrow(BadRequestException);
+      petsServiceMock.createPet.mockRejectedValue(
+        new BadRequestException('El dueño no existe'),
+      );
+      await expect(controller.createPet(petCreateDto)).rejects.toThrow(
+        BadRequestException,
+      );
       expect(petsServiceMock.createPet).toHaveBeenCalledWith(petCreateDto);
     });
   });
-  
+
   describe('searchPets', () => {
     it('should search pets', async () => {
       const mockResponse = {
@@ -66,18 +78,18 @@ describe('PetsController', () => {
           sort: 'asc',
         },
       };
-  
+
       petsServiceMock.searchPets.mockResolvedValue(mockResponse);
-  
+
       const result = await controller.searchPets(metaQueryDtoMock);
-  
+
       expect(result).toEqual(mockResponse);
       expect(result.data).toEqual([petMock]);
       expect(result.meta).toEqual(mockResponse.meta);
       expect(petsServiceMock.searchPets).toHaveBeenCalledWith(metaQueryDtoMock);
     });
   });
-  
+
   describe('getPet', () => {
     it('should get a pet', async () => {
       petsServiceMock.getPetById.mockResolvedValue(petMock);
@@ -91,7 +103,9 @@ describe('PetsController', () => {
 
     it('should throw an error if the pet does not exist', async () => {
       petsServiceMock.getPetById.mockResolvedValue(null);
-      await expect(controller.getPet(petMock.id)).rejects.toThrow(NotFoundException);
+      await expect(controller.getPet(petMock.id)).rejects.toThrow(
+        NotFoundException,
+      );
       expect(petsServiceMock.getPetById).toHaveBeenCalledWith(petMock.id);
     });
   });
@@ -103,24 +117,28 @@ describe('PetsController', () => {
         ...petUpdateDto,
       };
       petsServiceMock.updatePet.mockResolvedValue(updatedPet);
-  
+
       const result = await controller.updatePet(petUpdateDto);
-  
+
       expect(result.name).toEqual(petUpdateDto.name);
       expect(result.species).toEqual(petUpdateDto.species);
       expect(result.breed).toEqual(petUpdateDto.breed);
       expect(result.gender).toEqual(petUpdateDto.gender);
       expect(petsServiceMock.updatePet).toHaveBeenCalledWith(petUpdateDto);
     });
-  
+
     it('should throw an error if the pet does not exist', async () => {
-      petsServiceMock.updatePet.mockRejectedValue(new NotFoundException('La mascota no existe'));
-  
-      await expect(controller.updatePet(petUpdateDto)).rejects.toThrow(NotFoundException);
+      petsServiceMock.updatePet.mockRejectedValue(
+        new NotFoundException('La mascota no existe'),
+      );
+
+      await expect(controller.updatePet(petUpdateDto)).rejects.toThrow(
+        NotFoundException,
+      );
       expect(petsServiceMock.updatePet).toHaveBeenCalledWith(petUpdateDto);
     });
   });
-  
+
   describe('deletePet', () => {
     it('should delete a pet', async () => {
       petsServiceMock.deletePet.mockResolvedValue(undefined);
@@ -130,8 +148,12 @@ describe('PetsController', () => {
     });
 
     it('should throw an error if the pet does not exist', async () => {
-      petsServiceMock.deletePet.mockRejectedValue(new NotFoundException('La mascota no existe'));
-      await expect(controller.deletePet(petMock.id)).rejects.toThrow(NotFoundException);
+      petsServiceMock.deletePet.mockRejectedValue(
+        new NotFoundException('La mascota no existe'),
+      );
+      await expect(controller.deletePet(petMock.id)).rejects.toThrow(
+        NotFoundException,
+      );
       expect(petsServiceMock.deletePet).toHaveBeenCalledWith(petMock.id);
     });
   });

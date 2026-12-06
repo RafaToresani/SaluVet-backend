@@ -1,6 +1,19 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { MedicalRecordsService } from '../services/medical-records.service';
-import { MedicalRecordForCreationDto, VaccineForCreationDto } from '../dtos/medicalRecordForCreationDto.dto';
+import {
+  MedicalRecordForCreationDto,
+  VaccineForCreationDto,
+} from '../dtos/medicalRecordForCreationDto.dto';
 import { RolesGuard } from 'src/common/guards/roles.guard';
 import { JwtAuthGuard } from 'src/common/guards/auth.guard';
 import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
@@ -19,8 +32,14 @@ export class MedicalRecordsController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.VETERINARIO)
-  async createMedicalRecord(@UserId() userId: string, @Body() medicalRecordForCreationDto: MedicalRecordForCreationDto) {
-    return this.medicalRecordsService.createMedicalRecord(userId, medicalRecordForCreationDto);
+  async createMedicalRecord(
+    @UserId() userId: string,
+    @Body() medicalRecordForCreationDto: MedicalRecordForCreationDto,
+  ) {
+    return this.medicalRecordsService.createMedicalRecord(
+      userId,
+      medicalRecordForCreationDto,
+    );
   }
 
   @Get('by-pet')
@@ -28,7 +47,10 @@ export class MedicalRecordsController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.VETERINARIO, EUserRole.SUPERADMIN, EUserRole.RECEPCIONISTA)
-  async findMedicalRecordsByPetId(@UserId() userId: string, @Query('petId') petId: string) {
+  async findMedicalRecordsByPetId(
+    @UserId() userId: string,
+    @Query('petId') petId: string,
+  ) {
     return this.medicalRecordsService.findMedicalRecordsByPetId(petId);
   }
 
@@ -37,8 +59,14 @@ export class MedicalRecordsController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.VETERINARIO)
-  async updateMedicalRecord(@UserId() userId: string, @Body() medicalRecordForUpdateDto: MedicalRecordForUpdateDto) {
-    return this.medicalRecordsService.updateMedicalRecord(userId, medicalRecordForUpdateDto);
+  async updateMedicalRecord(
+    @UserId() userId: string,
+    @Body() medicalRecordForUpdateDto: MedicalRecordForUpdateDto,
+  ) {
+    return this.medicalRecordsService.updateMedicalRecord(
+      userId,
+      medicalRecordForUpdateDto,
+    );
   }
 
   @Post('vaccines')
@@ -46,8 +74,16 @@ export class MedicalRecordsController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.VETERINARIO)
-  async createVaccine(@UserId() userId: string, @Query('medicalRecordId') medicalRecordId: string, @Body() vaccineForCreationDto: VaccineForCreationDto) {
-    return this.medicalRecordsService.createVaccine(userId, medicalRecordId, vaccineForCreationDto);
+  async createVaccine(
+    @UserId() userId: string,
+    @Query('medicalRecordId') medicalRecordId: string,
+    @Body() vaccineForCreationDto: VaccineForCreationDto,
+  ) {
+    return this.medicalRecordsService.createVaccine(
+      userId,
+      medicalRecordId,
+      vaccineForCreationDto,
+    );
   }
 
   @Patch('vaccines')
@@ -55,8 +91,14 @@ export class MedicalRecordsController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.VETERINARIO)
-  async updateVaccine(@UserId() userId: string, @Body() vaccineForUpdateDto: VaccineForUpdateDto) {
-    return this.medicalRecordsService.updateVaccine(userId, vaccineForUpdateDto);
+  async updateVaccine(
+    @UserId() userId: string,
+    @Body() vaccineForUpdateDto: VaccineForUpdateDto,
+  ) {
+    return this.medicalRecordsService.updateVaccine(
+      userId,
+      vaccineForUpdateDto,
+    );
   }
 
   @Delete('vaccines')
@@ -64,7 +106,10 @@ export class MedicalRecordsController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.VETERINARIO)
-  async deleteVaccine(@UserId() userId: string, @Query('vaccineId') vaccineId: string) {
+  async deleteVaccine(
+    @UserId() userId: string,
+    @Query('vaccineId') vaccineId: string,
+  ) {
     return this.medicalRecordsService.deleteVaccine(userId, vaccineId);
   }
 }

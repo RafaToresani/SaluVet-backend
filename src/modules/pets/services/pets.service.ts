@@ -65,7 +65,7 @@ export class PetsService {
       take: size,
       orderBy: {
         createdAt: sort,
-      }
+      },
     });
 
     const total = await this.prisma.pet.count({ where });

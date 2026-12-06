@@ -7,7 +7,7 @@ export default () => ({
     username: process.env.DATABASE_USERNAME,
     password: process.env.DATABASE_PASSWORD,
     database: process.env.DATABASE_NAME,
-    url: process.env.DATABASE_URL
+    url: process.env.DATABASE_URL,
   },
   version: process.env.VERSION,
   superAdmin: {
@@ -21,7 +21,11 @@ export default () => ({
   },
   resetPassword: process.env.RESET_PASSWORD_DEFAULT,
   scheduleConfig: {
-    startTime: process.env.SCHEDULE_CONFIG_START_TIME ? parseInt(process.env.SCHEDULE_CONFIG_START_TIME, 10) : 9,
-    endTime: process.env.SCHEDULE_CONFIG_END_TIME ? parseInt(process.env.SCHEDULE_CONFIG_END_TIME, 10) : 18,
+    startTime: process.env.SCHEDULE_CONFIG_START_TIME
+      ? parseInt(process.env.SCHEDULE_CONFIG_START_TIME, 10)
+      : 9,
+    endTime: process.env.SCHEDULE_CONFIG_END_TIME
+      ? parseInt(process.env.SCHEDULE_CONFIG_END_TIME, 10)
+      : 18,
   },
 });

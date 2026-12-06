@@ -12,14 +12,14 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 @ApiTags('auth')
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService){}
+  constructor(private readonly authService: AuthService) {}
 
   @Post('login')
-  async login(@Body() loginDto: LoginDto): Promise<AuthResponse>{
+  async login(@Body() loginDto: LoginDto): Promise<AuthResponse> {
     return this.authService.login(loginDto);
   }
 
-/*   @Post('register')
+  /*   @Post('register')
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard)
   @Roles(EUserRole.SUPERADMIN)

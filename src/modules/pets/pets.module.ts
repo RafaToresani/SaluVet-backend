@@ -6,6 +6,6 @@ import { PetsController } from './controllers/pets.controller';
 @Module({
   controllers: [PetsController],
   providers: [PetsService, PrismaService],
-  exports: [PetsService]
+  exports: [PetsService],
 })
 export class PetsModule {}

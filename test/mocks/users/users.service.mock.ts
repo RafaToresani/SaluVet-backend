@@ -11,4 +11,4 @@ export const usersServiceMock = {
   changePasswordBySuperadmin: jest.fn(),
   toggleActive: jest.fn(),
   updateUserBySuperadmin: jest.fn(),
-}
+};

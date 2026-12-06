@@ -15,20 +15,20 @@ export class LoggingInterceptor implements NestInterceptor {
     const req = context.switchToHttp().getRequest();
     const method = req.method;
     const url = req.url;
-    const ip = req.ip || req.headers['x-forwarded-for'] || req.connection.remoteAddress;
-  
+    const ip =
+      req.ip || req.headers['x-forwarded-for'] || req.connection.remoteAddress;
+
     const now = Date.now();
     const res = context.switchToHttp().getResponse();
-  
+
     return next.handle().pipe(
       finalize(() => {
         const statusCode = res.statusCode;
         const duration = Date.now() - now;
         console.log(
-          `🐶 ${method} ${url} FROM: ${ip} STATUS: ${statusCode} - ${duration}ms`
+          `🐶 ${method} ${url} FROM: ${ip} STATUS: ${statusCode} - ${duration}ms`,
         );
       }),
     );
   }
-  
 }

@@ -1,7 +1,7 @@
-import { appointmentMock } from "../appointments/appointment.mock";
-import { petMock } from "../pets/pets.mock";
-import { userVeterinarioMock } from "../users/users.mock";
-import { vaccineDtoMock, vaccineMock } from "./vaccine.mock";
+import { appointmentMock } from '../appointments/appointment.mock';
+import { petMock } from '../pets/pets.mock';
+import { userVeterinarioMock } from '../users/users.mock';
+import { vaccineDtoMock, vaccineMock } from './vaccine.mock';
 
 export const medicalRecordsMock = {
   id: '1',
@@ -17,19 +17,19 @@ export const medicalRecordsMock = {
 };
 
 export const medicalRecordsDtoMock = {
-    appointmentId: appointmentMock.id,
-    petId: petMock.id,
-    vetId: userVeterinarioMock.id,
-    date: new Date(),
-    diagnosis: 'Diagnosis',
-    treatment: 'Treatment',
-    notes: 'Notes',
-    vaccines: [vaccineDtoMock],
-}
+  appointmentId: appointmentMock.id,
+  petId: petMock.id,
+  vetId: userVeterinarioMock.id,
+  date: new Date(),
+  diagnosis: 'Diagnosis',
+  treatment: 'Treatment',
+  notes: 'Notes',
+  vaccines: [vaccineDtoMock],
+};
 
 export const medicalRecordsForUpdateDtoMock = {
-    medicalRecordsId: medicalRecordsMock.id,
-    diagnosis: 'Diagnosis II',
-    treatment: 'Treatment II',
-    notes: 'Notes II',
-}
+  medicalRecordsId: medicalRecordsMock.id,
+  diagnosis: 'Diagnosis II',
+  treatment: 'Treatment II',
+  notes: 'Notes II',
+};

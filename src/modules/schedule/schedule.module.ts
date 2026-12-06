@@ -7,6 +7,6 @@ import { ConfigService } from '@nestjs/config';
 @Module({
   providers: [ScheduleConfigService, PrismaService, ConfigService],
   controllers: [ScheduleConfigController],
-  exports: [ScheduleConfigService]
+  exports: [ScheduleConfigService],
 })
 export class ScheduleModule {}

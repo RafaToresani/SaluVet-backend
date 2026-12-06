@@ -1,4 +1,4 @@
-import { userVeterinarioMock } from "../users/users.mock";
+import { userVeterinarioMock } from '../users/users.mock';
 
 export const clinicalServiceMock = {
   id: '1',
@@ -9,7 +9,7 @@ export const clinicalServiceMock = {
   isActive: true,
   createdAt: new Date(),
   updatedAt: new Date(),
-}
+};
 
 export const createClinicalServiceDtoMock = {
   name: 'Servicio 1',
@@ -17,7 +17,7 @@ export const createClinicalServiceDtoMock = {
   price: 100,
   duration: 30,
   isActive: true,
-}
+};
 
 export const updateClinicalServiceDtoMock = {
   id: '1',
@@ -35,4 +35,4 @@ export const userClinicalServiceMock = {
   isActive: true,
   user: userVeterinarioMock,
   clinicalService: clinicalServiceMock,
-}
+};

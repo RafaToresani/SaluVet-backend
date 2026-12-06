@@ -63,12 +63,16 @@ export class AppModule {
     await this.usersService.createUser(superAdminRequest);
   }
 
-
   private async seedClinicalServices() {
-    const existing = await this.clinicalService.count(); 
+    const existing = await this.clinicalService.count();
     if (existing > 0) return;
 
-    const filePath = path.join(__dirname, 'common', 'seeds', 'clinical-services.json');
+    const filePath = path.join(
+      __dirname,
+      'common',
+      'seeds',
+      'clinical-services.json',
+    );
     const fileContent = fs.readFileSync(filePath, 'utf-8');
     const services = JSON.parse(fileContent);
 

@@ -1,8 +1,12 @@
-import { Appointment, MedicalRecords, User, Vaccines } from "generated/prisma";
-import { MedicalRecordResponse } from "src/modules/medical-records/dtos/medical-record.response";
-import { VaccineResponse } from "src/modules/medical-records/dtos/vaccine.response";
+import { Appointment, MedicalRecords, User, Vaccines } from 'generated/prisma';
+import { MedicalRecordResponse } from 'src/modules/medical-records/dtos/medical-record.response';
+import { VaccineResponse } from 'src/modules/medical-records/dtos/vaccine.response';
 
-export function medicalRecordsToResponse(medicalRecord: MedicalRecords, vaccines: Vaccines[], appointment: Appointment & { vet: User }): MedicalRecordResponse {
+export function medicalRecordsToResponse(
+  medicalRecord: MedicalRecords,
+  vaccines: Vaccines[],
+  appointment: Appointment & { vet: User },
+): MedicalRecordResponse {
   return {
     id: medicalRecord.id,
     petId: medicalRecord.petId,
@@ -13,7 +17,7 @@ export function medicalRecordsToResponse(medicalRecord: MedicalRecords, vaccines
     treatment: medicalRecord.treatment || 'No se definió',
     notes: medicalRecord.notes || 'No se definió',
     date: medicalRecord.date,
-    vaccines: vaccines.map(vaccine => vaccineToResponse(vaccine)),
+    vaccines: vaccines.map((vaccine) => vaccineToResponse(vaccine)),
   };
 }
 

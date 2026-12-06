@@ -1,9 +1,9 @@
-import { Appointment, EAppointmentStatus } from "generated/prisma";
-import { ClinicalServiceResponse } from "src/modules/clinical-services/dto/clinical-service.response";
-import { OwnerResponse } from "src/modules/owners/dtos/owner.response";
-import { PetResponse } from "src/modules/pets/dtos/pet.response";
+import { Appointment, EAppointmentStatus } from 'generated/prisma';
+import { ClinicalServiceResponse } from 'src/modules/clinical-services/dto/clinical-service.response';
+import { OwnerResponse } from 'src/modules/owners/dtos/owner.response';
+import { PetResponse } from 'src/modules/pets/dtos/pet.response';
 
-export class AppointmentResponse{
+export class AppointmentResponse {
   id: string;
   vetId: string;
   vetName: string;
@@ -22,4 +22,3 @@ export class AppointmentResponse{
   extraPriceReason?: string;
   totalPrice: number;
 }
-

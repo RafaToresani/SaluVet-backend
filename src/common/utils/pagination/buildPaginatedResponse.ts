@@ -1,7 +1,8 @@
-import { PaginatedMeta, PaginatedResponse } from "./paginated.response";
+import { PaginatedMeta, PaginatedResponse } from './paginated.response';
 
 export function buildPaginatedResponse<T>(
-  data: T[], meta: PaginatedMeta
+  data: T[],
+  meta: PaginatedMeta,
 ): PaginatedResponse<T> {
   return {
     data,

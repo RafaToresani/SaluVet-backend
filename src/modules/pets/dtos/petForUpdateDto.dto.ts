@@ -1,8 +1,14 @@
-import { ApiProperty } from "@nestjs/swagger";
-import { IsDate, IsEnum, IsNotEmpty, IsOptional, IsString } from "class-validator";
-import { EPetGender, EPetSpecies } from "generated/prisma";
+import { ApiProperty } from '@nestjs/swagger';
+import {
+  IsDate,
+  IsEnum,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+} from 'class-validator';
+import { EPetGender, EPetSpecies } from 'generated/prisma';
 
-export class PetForUpdateDto{
+export class PetForUpdateDto {
   @ApiProperty({
     description: 'El ID de la mascota',
     example: '123e4567-e89b-12d3-a456-426614174000',
