@@ -10,5 +10,5 @@ import { ClinicalServicesModule } from '../clinical-services/clinical-services.m
   controllers: [UsersController],
   providers: [PrismaService, UsersService],
   exports: [UsersService],
-})  
+})
 export class UsersModule {}

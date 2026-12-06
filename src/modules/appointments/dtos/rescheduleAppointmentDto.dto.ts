@@ -1,6 +1,6 @@
-import { ApiProperty } from "@nestjs/swagger";
-import { Type } from "class-transformer";
-import { IsDate, IsDateString, IsInt, IsNotEmpty, IsOptional, IsString, Max, Min } from "class-validator";
+import { ApiProperty } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import { IsDate, IsInt, IsOptional, Max, Min } from 'class-validator';
 
 export class RescheduleAppointmentDto {
   @ApiProperty({ example: '2025-08-05', description: 'Nueva fecha' })
@@ -9,7 +9,10 @@ export class RescheduleAppointmentDto {
   @IsOptional()
   newDate?: Date;
 
-  @ApiProperty({ example: 600, description: 'Nuevo horario de inicio (en minutos)' })
+  @ApiProperty({
+    example: 600,
+    description: 'Nuevo horario de inicio (en minutos)',
+  })
   @IsInt()
   @Min(0)
   @Max(1440)

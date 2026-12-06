@@ -2,14 +2,19 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { OwnersService } from './owners.service';
 import { PrismaService } from 'src/config/prisma/prisma.service';
 import { prismaMock } from 'test/mocks/prisma.mock';
-import { ownerMock, ownerCreateDto, metaQueryDtoMock, ownerUpdateDto } from 'test/mocks/owner/owners.mock';
+import {
+  ownerMock,
+  ownerCreateDto,
+  metaQueryDtoMock,
+  ownerUpdateDto,
+} from 'test/mocks/owner/owners.mock';
 import { ownerToResponseWithPets } from 'src/common/mappers/owner.mappers';
 
 describe('OwnersService', () => {
   let service: OwnersService;
 
   beforeEach(async () => {
-    jest.resetAllMocks(); 
+    jest.resetAllMocks();
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         OwnersService,
@@ -66,21 +71,21 @@ describe('OwnersService', () => {
     it('should search and return paginated owners', async () => {
       prismaMock.owner.findMany.mockResolvedValue([ownerMock]);
       prismaMock.owner.count.mockResolvedValue(1);
-  
+
       const result = await service.searchOwners(metaQueryDtoMock);
-  
+
       // Como no mockeamos el mapper, usamos directamente el resultado mapeado:
       const expectedData = [ownerToResponseWithPets(ownerMock, ownerMock.pets)];
-  
+
       expect(result.data).toEqual(expectedData);
-  
+
       expect(result.meta).toEqual({
         total: 1,
         page: 1,
         size: 10,
         sort: 'asc',
       });
-  
+
       expect(prismaMock.owner.findMany).toHaveBeenCalledWith(
         expect.objectContaining({
           where: {
@@ -90,7 +95,7 @@ describe('OwnersService', () => {
               { email: { contains: 'rafa' } },
               { phone: { contains: 'rafa' } },
               { dni: { contains: 'rafa' } },
-            ]),
+            ]) as unknown[],
           },
           skip: 0,
           take: 10,
@@ -98,30 +103,28 @@ describe('OwnersService', () => {
           include: { pets: true },
         }),
       );
-  
-      expect(prismaMock.owner.count).toHaveBeenCalledWith(
-        expect.any(Object),
-      );
+
+      expect(prismaMock.owner.count).toHaveBeenCalledWith(expect.any(Object));
     });
   });
-  
+
   describe('updateOwner', () => {
-    const ownerToUpdate = ownerMock
+    const ownerToUpdate = ownerMock;
     const updateDto = ownerUpdateDto;
-  
+
     it('should update owner successfully', async () => {
       prismaMock.owner.findUnique
-        .mockResolvedValueOnce(ownerToUpdate) 
-        .mockResolvedValueOnce(null) 
-        .mockResolvedValueOnce(null); 
-  
+        .mockResolvedValueOnce(ownerToUpdate)
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce(null);
+
       prismaMock.owner.update.mockResolvedValue({
         ...ownerToUpdate,
         ...updateDto,
       });
-  
+
       const result = await service.updateOwner(updateDto);
-  
+
       expect(result.dni).toBe(updateDto.dni);
       expect(result.phone).toBe(updateDto.phone);
       expect(result.name).toBe(updateDto.name);
@@ -129,51 +132,51 @@ describe('OwnersService', () => {
 
     it('should throw if owner does not exist', async () => {
       prismaMock.owner.findUnique.mockResolvedValue(null);
-  
+
       await expect(service.updateOwner(updateDto)).rejects.toThrow(
         'El dueño no existe.',
       );
-    }); 
-  
+    });
+
     it('should throw if dni is already taken by another owner', async () => {
       prismaMock.owner.findUnique
-        .mockResolvedValueOnce(ownerToUpdate) 
-        .mockResolvedValueOnce({ id: '2' }); 
-  
+        .mockResolvedValueOnce(ownerToUpdate)
+        .mockResolvedValueOnce({ id: '2' });
+
       await expect(service.updateOwner(updateDto)).rejects.toThrow(
         'El dni ingresado ya está registrado.',
       );
     });
-  
+
     it('should throw if phone is already taken by another owner', async () => {
       prismaMock.owner.findUnique
         .mockResolvedValueOnce(ownerToUpdate)
-        .mockResolvedValueOnce(null) 
-        .mockResolvedValueOnce({ id: '2' }); 
-  
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce({ id: '2' });
+
       await expect(service.updateOwner(updateDto)).rejects.toThrow(
         'El teléfono ingresado ya está registrado.',
       );
     });
-  
+
     it('should update ignoring undefined fields', async () => {
       const partialUpdateDto = {
         id: '1',
         name: 'Rafaelito',
       };
-  
+
       prismaMock.owner.findUnique
-        .mockResolvedValueOnce(ownerToUpdate) 
-        .mockResolvedValueOnce(null) 
-        .mockResolvedValueOnce(null); 
-  
+        .mockResolvedValueOnce(ownerToUpdate)
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce(null);
+
       prismaMock.owner.update.mockResolvedValue({
         ...ownerToUpdate,
         ...partialUpdateDto,
       });
-  
+
       const result = await service.updateOwner(partialUpdateDto);
-  
+
       expect(result.name).toBe('Rafaelito');
       expect(result.dni).toBe(ownerToUpdate.dni);
     });
@@ -184,7 +187,7 @@ describe('OwnersService', () => {
       prismaMock.owner.findUnique.mockResolvedValue(ownerMock.id);
       prismaMock.owner.delete.mockResolvedValue(ownerMock);
       await service.deleteOwner(ownerMock.id);
-  
+
       expect(prismaMock.owner.findUnique).toHaveBeenCalledWith({
         where: { id: ownerMock.id },
       });
@@ -192,11 +195,10 @@ describe('OwnersService', () => {
         where: { id: ownerMock.id },
       });
     });
-    
-  
+
     it('should throw if owner does not exist', async () => {
       prismaMock.owner.findUnique.mockResolvedValue(null);
-  
+
       await expect(service.deleteOwner(ownerMock.id)).rejects.toThrow(
         'El dueño no existe.',
       );
@@ -212,7 +214,7 @@ describe('OwnersService', () => {
 
     it('should return null if owner does not exist', async () => {
       prismaMock.owner.findUnique.mockResolvedValue(null);
-      
+
       const result = await service.findOwnerById(ownerMock.id);
       expect(result).toBeNull();
     });

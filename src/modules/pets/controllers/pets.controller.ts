@@ -1,4 +1,15 @@
-import { Body, Controller, Delete, Get, NotFoundException, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  NotFoundException,
+  Param,
+  Patch,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { PetsService } from '../services/pets.service';
 import { PetForCreationDto } from '../dtos/petForCreationDto.dto';
 import { PetResponse } from '../dtos/pet.response';
@@ -11,7 +22,7 @@ import { PetForUpdateDto } from '../dtos/petForUpdateDto.dto';
 import { petToPetResponse } from 'src/common/mappers/pet.mapper';
 import { MetaQueryDto } from 'src/common/utils/pagination/metaQueryDto.dto';
 import { PaginatedResponse } from 'src/common/utils/pagination/paginated.response';
-  
+
 @Controller('pets')
 export class PetsController {
   constructor(private readonly petsService: PetsService) {}
@@ -23,21 +34,28 @@ export class PetsController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.RECEPCIONISTA, EUserRole.SUPERADMIN)
-  async createPet(@Body() createPetDto: PetForCreationDto): Promise<PetResponse> {
+  async createPet(
+    @Body() createPetDto: PetForCreationDto,
+  ): Promise<PetResponse> {
     return await this.petsService.createPet(createPetDto);
   }
 
   @Get('search')
   @ApiOperation({ summary: 'Buscar mascotas' })
-  @ApiResponse({ status: 200, description: 'Mascotas encontradas exitosamente' })
+  @ApiResponse({
+    status: 200,
+    description: 'Mascotas encontradas exitosamente',
+  })
   @ApiResponse({ status: 400, description: 'Error al buscar las mascotas' })
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.RECEPCIONISTA, EUserRole.SUPERADMIN)
-  async searchPets(@Query() query: MetaQueryDto): Promise<PaginatedResponse<PetResponse>> {
+  async searchPets(
+    @Query() query: MetaQueryDto,
+  ): Promise<PaginatedResponse<PetResponse>> {
     return await this.petsService.searchPets(query);
   }
-  
+
   @Get(':id')
   @ApiOperation({ summary: 'Obtener una mascota' })
   @ApiResponse({ status: 200, description: 'Mascota obtenida exitosamente' })

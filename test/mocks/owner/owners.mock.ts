@@ -1,5 +1,8 @@
-import { MetaQueryDto, SortOrder } from "src/common/utils/pagination/metaQueryDto.dto";
-import { petMock } from "../pets/pets.mock";
+import {
+  MetaQueryDto,
+  SortOrder,
+} from 'src/common/utils/pagination/metaQueryDto.dto';
+import { petMock } from '../pets/pets.mock';
 
 export const ownerMock = {
   id: '1',
@@ -21,7 +24,7 @@ export const ownerCreateDto = {
   email: 'rtoresani@gmail.com',
   phone: '1234567890',
   address: 'Calle Falsa 123',
-}
+};
 
 export const ownerUpdateDto = {
   id: '1',

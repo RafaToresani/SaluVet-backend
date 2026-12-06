@@ -1,6 +1,6 @@
-import { Owner, Pet } from "generated/prisma";
-import { OwnerResponse } from "src/modules/owners/dtos/owner.response";
-import { petToPetResponse } from "./pet.mapper";
+import { Owner, Pet } from 'generated/prisma';
+import { OwnerResponse } from 'src/modules/owners/dtos/owner.response';
+import { petToPetResponse } from './pet.mapper';
 
 export function ownerToResponse(owner: Owner): OwnerResponse {
   return {
@@ -14,9 +14,12 @@ export function ownerToResponse(owner: Owner): OwnerResponse {
   };
 }
 
-export function ownerToResponseWithPets(owner: Owner, pets: Pet[]): OwnerResponse {
+export function ownerToResponseWithPets(
+  owner: Owner,
+  pets: Pet[],
+): OwnerResponse {
   return {
     ...ownerToResponse(owner),
-    pets: pets.map(pet => petToPetResponse(pet)),
+    pets: pets.map((pet) => petToPetResponse(pet)),
   };
 }

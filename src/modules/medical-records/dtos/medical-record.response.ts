@@ -1,4 +1,4 @@
-import { VaccineResponse } from "./vaccine.response";
+import { VaccineResponse } from './vaccine.response';
 
 export interface MedicalRecordResponse {
   id: string;

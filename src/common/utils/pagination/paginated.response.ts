@@ -1,4 +1,4 @@
-import { SortOrder } from "./metaQueryDto.dto";
+import { SortOrder } from './metaQueryDto.dto';
 
 export interface PaginatedResponse<T> {
   data: T[];

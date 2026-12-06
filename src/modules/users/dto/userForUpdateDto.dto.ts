@@ -1,5 +1,5 @@
-import { ApiProperty } from "@nestjs/swagger";
-import { IsEmail, IsOptional, IsString } from "class-validator";
+import { ApiProperty } from '@nestjs/swagger';
+import { IsEmail, IsOptional, IsString } from 'class-validator';
 
 export class UserForUpdateDto {
   @IsString()
@@ -9,6 +9,9 @@ export class UserForUpdateDto {
 
   @IsEmail()
   @IsOptional()
-  @ApiProperty({ example: 'example@example.com', description: 'The email of the user' })
+  @ApiProperty({
+    example: 'example@example.com',
+    description: 'The email of the user',
+  })
   email?: string;
 }

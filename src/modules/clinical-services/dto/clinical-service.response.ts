@@ -1,4 +1,4 @@
-export class ClinicalServiceResponse{
+export class ClinicalServiceResponse {
   id: string;
   name: string;
   description: string;

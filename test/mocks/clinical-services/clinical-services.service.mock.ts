@@ -8,4 +8,4 @@ export const clinicalServicesServiceMock = {
   initializeUserClinicalServices: jest.fn(),
   toggleUserClinicalService: jest.fn(),
   validateUserCanPerformServices: jest.fn(),
-}
+};

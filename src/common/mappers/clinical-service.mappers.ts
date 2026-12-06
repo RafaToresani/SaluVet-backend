@@ -1,7 +1,9 @@
-import { ClinicalService } from "generated/prisma";
-import { ClinicalServiceResponse } from "src/modules/clinical-services/dto/clinical-service.response";
+import { ClinicalService } from 'generated/prisma';
+import { ClinicalServiceResponse } from 'src/modules/clinical-services/dto/clinical-service.response';
 
-export function clinicalServiceToClinicalServiceResponse(request: ClinicalService): ClinicalServiceResponse {
+export function clinicalServiceToClinicalServiceResponse(
+  request: ClinicalService,
+): ClinicalServiceResponse {
   return {
     id: request.id,
     name: request.name,

@@ -1,4 +1,4 @@
-import { EUserRole } from "generated/prisma";
+import { EUserRole } from 'generated/prisma';
 
 export const userVeterinarioMock = {
   id: '1',
@@ -9,7 +9,7 @@ export const userVeterinarioMock = {
   isActive: true,
   createdAt: new Date(),
   updatedAt: new Date(),
-}
+};
 
 export const userRecepcionistaMock = {
   id: '2',
@@ -20,7 +20,7 @@ export const userRecepcionistaMock = {
   isActive: true,
   createdAt: new Date(),
   updatedAt: new Date(),
-}
+};
 
 export const userSuperadminMock = {
   id: '3',
@@ -31,28 +31,28 @@ export const userSuperadminMock = {
   isActive: true,
   createdAt: new Date(),
   updatedAt: new Date(),
-}
+};
 
 export const createUserDtoMock = {
   name: 'Juan',
   email: 'juan@example.com',
   password: '123456',
   role: EUserRole.VETERINARIO,
-}
+};
 
 export const updateUserDtoMock = {
   name: 'Juan',
   email: 'juan@example.com',
   role: EUserRole.RECEPCIONISTA,
-}
+};
 
 export const updatePasswordDtoMock = {
   oldPassword: '123456',
   newPassword: '123456',
-}
+};
 
 export const getUsersQueryDtoMock = {
   role: EUserRole.VETERINARIO,
   email: 'juan@example.com',
   name: 'Juan',
-}
+};

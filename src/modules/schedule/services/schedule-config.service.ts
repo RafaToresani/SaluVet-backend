@@ -32,37 +32,36 @@ export class ScheduleConfigService {
     const existingConfig = await this.prisma.scheduleConfig.findUnique({
       where: { vetId },
     });
-  
+
     if (existingConfig) {
       throw new BadRequestException('El horario ya existe');
     }
-  
+
     // Si no existe, hacemos la transacción para crear
     return this.prisma.$transaction(async (tx) => {
       const scheduleConfig = await tx.scheduleConfig.create({
         data: { vetId },
       });
-  
+
       const daysData = Object.values(EWeekDay).map((weekday) => ({
         scheduleId: scheduleConfig.id,
         weekday,
         startTime: this.configService.get('scheduleConfig.startTime') * 60,
         endTime: this.configService.get('scheduleConfig.endTime') * 60,
       }));
-  
+
       await Promise.all(
         daysData.map((day) => tx.scheduleConfigDay.create({ data: day })),
       );
-  
+
       const fullScheduleConfig = await tx.scheduleConfig.findUnique({
         where: { id: scheduleConfig.id },
         include: { days: true },
       });
-  
+
       return fullScheduleConfig!;
     });
   }
-  
 
   async updateScheduleConfig(
     vetId: string,
@@ -82,18 +81,18 @@ export class ScheduleConfigService {
     const daysToUpdate = request.days;
 
     const updateOperations: Promise<ScheduleConfigDay>[] = [];
-  
+
     for (const dayToUpdate of daysToUpdate || []) {
       const dayFound = scheduleConfig.days.find(
         (day) => day.weekday === dayToUpdate.weekday,
       );
       if (!dayFound)
         throw new NotFoundException(`Día ${dayToUpdate.weekday} no encontrado`);
-  
+
       this.validateDayUpdate(dayToUpdate, dayFound);
-  
+
       const updateData: Partial<ScheduleConfigDay> = {};
-  
+
       if (typeof dayToUpdate.isActive === 'boolean') {
         updateData.isActive = dayToUpdate.isActive;
       }
@@ -103,7 +102,7 @@ export class ScheduleConfigService {
       if (typeof dayToUpdate.endTime === 'number') {
         updateData.endTime = dayToUpdate.endTime;
       }
-  
+
       updateOperations.push(
         this.prisma.scheduleConfigDay.update({
           where: { id: dayFound.id },
@@ -111,14 +110,14 @@ export class ScheduleConfigService {
         }),
       );
     }
-  
+
     await Promise.all(updateOperations);
-  
+
     const updatedConfig = await this.prisma.scheduleConfig.findUnique({
       where: { vetId },
       include: { days: true },
     });
-  
+
     return scheduleConfigToScheduleConfigResponse(
       updatedConfig as ScheduleConfig & { days: ScheduleConfigDay[] },
     );
@@ -152,24 +151,25 @@ export class ScheduleConfigService {
     currentDay: ScheduleConfigDay,
   ) {
     const { startTime, endTime, weekday } = dayToUpdate;
-  
-    const newStart = typeof startTime === 'number' ? startTime : currentDay.startTime;
+
+    const newStart =
+      typeof startTime === 'number' ? startTime : currentDay.startTime;
     const newEnd = typeof endTime === 'number' ? endTime : currentDay.endTime;
-  
+
     const MAX_MINUTES_IN_DAY = 1440;
-  
+
     if (newStart < 0 || newStart > MAX_MINUTES_IN_DAY) {
       throw new BadRequestException(
         `La hora de inicio debe estar entre 0 y ${MAX_MINUTES_IN_DAY} para el día ${weekday}`,
       );
     }
-  
+
     if (newEnd < 0 || newEnd > MAX_MINUTES_IN_DAY) {
       throw new BadRequestException(
         `La hora de fin debe estar entre 0 y ${MAX_MINUTES_IN_DAY} para el día ${weekday}`,
       );
     }
-  
+
     if (newStart >= newEnd) {
       throw new BadRequestException(
         `La hora de inicio debe ser menor a la hora de fin para el día ${weekday}`,
@@ -177,12 +177,13 @@ export class ScheduleConfigService {
     }
   }
 
-  async getScheduleConfigByVetId(vetId: string): Promise<ScheduleConfig & { days: ScheduleConfigDay[] } | null> {
+  async getScheduleConfigByVetId(
+    vetId: string,
+  ): Promise<(ScheduleConfig & { days: ScheduleConfigDay[] }) | null> {
     const scheduleConfig = await this.prisma.scheduleConfig.findUnique({
       where: { vetId },
       include: { days: true },
     });
     return scheduleConfig;
   }
-  
 }

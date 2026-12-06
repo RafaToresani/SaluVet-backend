@@ -260,7 +260,6 @@ describe('MedicalRecordsService', () => {
       expect(result[0]).toHaveProperty('diagnosis', 'Diagnóstico X');
       expect(result[0]).toHaveProperty('vaccines');
       expect(result[0]).toHaveProperty('vetName', 'Dr. Veterinario');
-      
     });
 
     it('should throw NotFoundException if pet does not exist', async () => {
@@ -288,8 +287,12 @@ describe('MedicalRecordsService', () => {
   describe('updateVaccine', () => {
     const userId = 'vet-123';
     const vaccineId = 'vac-123';
-    const dto = { id: vaccineId, name: 'Nueva Vacuna', description: 'Descripción actualizada' };
-  
+    const dto = {
+      id: vaccineId,
+      name: 'Nueva Vacuna',
+      description: 'Descripción actualizada',
+    };
+
     it('should update vaccine successfully', async () => {
       const vaccineMock = {
         id: vaccineId,
@@ -299,14 +302,14 @@ describe('MedicalRecordsService', () => {
           vetId: userId,
         },
       };
-  
+
       prismaMock.vaccines.findUnique.mockResolvedValue(vaccineMock);
       prismaMock.vaccines.update.mockResolvedValue({
         ...vaccineMock,
         name: dto.name,
         description: dto.description,
       });
-  
+
       await expect(service.updateVaccine(userId, dto)).resolves.toBeUndefined();
       expect(prismaMock.vaccines.findUnique).toHaveBeenCalledWith({
         where: { id: vaccineId },
@@ -317,12 +320,14 @@ describe('MedicalRecordsService', () => {
         data: { name: dto.name, description: dto.description },
       });
     });
-  
+
     it('should throw NotFoundException if vaccine does not exist', async () => {
       prismaMock.vaccines.findUnique.mockResolvedValue(null);
-      await expect(service.updateVaccine(userId, dto)).rejects.toThrow('La vacuna no existe');
+      await expect(service.updateVaccine(userId, dto)).rejects.toThrow(
+        'La vacuna no existe',
+      );
     });
-  
+
     it('should throw UnauthorizedException if vet is not owner of vaccine', async () => {
       const vaccineMock = {
         id: vaccineId,
@@ -333,9 +338,11 @@ describe('MedicalRecordsService', () => {
         },
       };
       prismaMock.vaccines.findUnique.mockResolvedValue(vaccineMock);
-      await expect(service.updateVaccine(userId, dto)).rejects.toThrow('Veterinario no autorizado para actualizar la vacuna');
+      await expect(service.updateVaccine(userId, dto)).rejects.toThrow(
+        'Veterinario no autorizado para actualizar la vacuna',
+      );
     });
-  
+
     it('should keep existing name and description if not provided', async () => {
       const vaccineMock = {
         id: vaccineId,
@@ -347,10 +354,12 @@ describe('MedicalRecordsService', () => {
       };
       prismaMock.vaccines.findUnique.mockResolvedValue(vaccineMock);
       prismaMock.vaccines.update.mockResolvedValue(vaccineMock);
-  
+
       const partialDto = { id: vaccineId }; // sin name ni description
-  
-      await expect(service.updateVaccine(userId, partialDto)).resolves.toBeUndefined();
+
+      await expect(
+        service.updateVaccine(userId, partialDto),
+      ).resolves.toBeUndefined();
       expect(prismaMock.vaccines.update).toHaveBeenCalledWith({
         where: { id: vaccineId },
         data: { name: 'Vacuna Vieja', description: 'Descripción Vieja' },
@@ -360,7 +369,7 @@ describe('MedicalRecordsService', () => {
   describe('deleteVaccine', () => {
     const userId = 'vet-123';
     const vaccineId = 'vac-123';
-  
+
     it('should delete vaccine successfully', async () => {
       const vaccineMock = {
         id: vaccineId,
@@ -368,12 +377,14 @@ describe('MedicalRecordsService', () => {
           vetId: userId,
         },
       };
-  
+
       prismaMock.vaccines.findUnique.mockResolvedValue(vaccineMock);
       prismaMock.vaccines.delete.mockResolvedValue(vaccineMock);
-  
-      await expect(service.deleteVaccine(userId, vaccineId)).resolves.toBeUndefined();
-  
+
+      await expect(
+        service.deleteVaccine(userId, vaccineId),
+      ).resolves.toBeUndefined();
+
       expect(prismaMock.vaccines.findUnique).toHaveBeenCalledWith({
         where: { id: vaccineId },
         include: { medicalRecords: true },
@@ -382,12 +393,14 @@ describe('MedicalRecordsService', () => {
         where: { id: vaccineId },
       });
     });
-  
+
     it('should throw NotFoundException if vaccine does not exist', async () => {
       prismaMock.vaccines.findUnique.mockResolvedValue(null);
-      await expect(service.deleteVaccine(userId, vaccineId)).rejects.toThrow('La vacuna no existe');
+      await expect(service.deleteVaccine(userId, vaccineId)).rejects.toThrow(
+        'La vacuna no existe',
+      );
     });
-  
+
     it('should throw UnauthorizedException if vet is not owner of vaccine', async () => {
       const vaccineMock = {
         id: vaccineId,
@@ -396,9 +409,11 @@ describe('MedicalRecordsService', () => {
         },
       };
       prismaMock.vaccines.findUnique.mockResolvedValue(vaccineMock);
-      await expect(service.deleteVaccine(userId, vaccineId)).rejects.toThrow('Veterinario no autorizado para eliminar la vacuna');
+      await expect(service.deleteVaccine(userId, vaccineId)).rejects.toThrow(
+        'Veterinario no autorizado para eliminar la vacuna',
+      );
     });
-  
+
     it('should throw NotFoundException if delete returns null', async () => {
       const vaccineMock = {
         id: vaccineId,
@@ -408,9 +423,10 @@ describe('MedicalRecordsService', () => {
       };
       prismaMock.vaccines.findUnique.mockResolvedValue(vaccineMock);
       prismaMock.vaccines.delete.mockResolvedValue(null);
-  
-      await expect(service.deleteVaccine(userId, vaccineId)).rejects.toThrow('La vacuna no existe');
+
+      await expect(service.deleteVaccine(userId, vaccineId)).rejects.toThrow(
+        'La vacuna no existe',
+      );
     });
   });
-  
 });

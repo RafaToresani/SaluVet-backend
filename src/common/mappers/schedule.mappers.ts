@@ -1,16 +1,22 @@
-import { ScheduleConfig, ScheduleConfigDay } from "generated/prisma";
-import { ScheduleConfigDayResponse } from "src/modules/schedule/dtos/schedule-config-day.response";
-import { ScheduleConfigResponse } from "src/modules/schedule/dtos/schedule-config.response";
+import { ScheduleConfig, ScheduleConfigDay } from 'generated/prisma';
+import { ScheduleConfigDayResponse } from 'src/modules/schedule/dtos/schedule-config-day.response';
+import { ScheduleConfigResponse } from 'src/modules/schedule/dtos/schedule-config.response';
 
-export function scheduleConfigToScheduleConfigResponse(scheduleConfig: ScheduleConfig & {days: ScheduleConfigDay[]}): ScheduleConfigResponse {
+export function scheduleConfigToScheduleConfigResponse(
+  scheduleConfig: ScheduleConfig & { days: ScheduleConfigDay[] },
+): ScheduleConfigResponse {
   return {
     id: scheduleConfig.id,
     vetId: scheduleConfig.vetId,
-    days: scheduleConfig.days.map((day) => scheduleConfigDayToScheduleConfigDayResponse(day)),
+    days: scheduleConfig.days.map((day) =>
+      scheduleConfigDayToScheduleConfigDayResponse(day),
+    ),
   };
 }
 
-export function scheduleConfigDayToScheduleConfigDayResponse(scheduleConfigDay: ScheduleConfigDay): ScheduleConfigDayResponse {
+export function scheduleConfigDayToScheduleConfigDayResponse(
+  scheduleConfigDay: ScheduleConfigDay,
+): ScheduleConfigDayResponse {
   return {
     id: scheduleConfigDay.id,
     scheduleId: scheduleConfigDay.scheduleId,

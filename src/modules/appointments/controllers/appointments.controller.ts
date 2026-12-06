@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Param, Patch, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { AppointmentsService } from '../services/appointments.service';
 import { ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { AppointmentForCreationDto } from '../dtos/appointmentForCreationDto.dto';
@@ -56,7 +64,9 @@ export class AppointmentsController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.RECEPCIONISTA, EUserRole.SUPERADMIN)
-  getAppointmentsByPetId(@Param('petId') petId: string): Promise<AppointmentResponse[]> {
+  getAppointmentsByPetId(
+    @Param('petId') petId: string,
+  ): Promise<AppointmentResponse[]> {
     return this.appointmentsService.getAppointmentsByPetId(petId);
   }
 
@@ -71,7 +81,10 @@ export class AppointmentsController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.VETERINARIO)
-  getAppointmentsByVetId(@UserId() vetId: string, @Query('date') date: Date): Promise<AppointmentResponse[]> {
+  getAppointmentsByVetId(
+    @UserId() vetId: string,
+    @Query('date') date: Date,
+  ): Promise<AppointmentResponse[]> {
     return this.appointmentsService.getAppointmentsByVetId(vetId, date);
   }
 
@@ -86,14 +99,20 @@ export class AppointmentsController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.RECEPCIONISTA, EUserRole.SUPERADMIN)
-  rescheduleAppointment(@Param('id') id: string, @Body() rescheduleDto: RescheduleAppointmentDto): Promise<AppointmentResponse> {
+  rescheduleAppointment(
+    @Param('id') id: string,
+    @Body() rescheduleDto: RescheduleAppointmentDto,
+  ): Promise<AppointmentResponse> {
     return this.appointmentsService.rescheduleAppointment(id, rescheduleDto);
   }
 
   @Patch('update-status/:id')
   @ApiOperation({ summary: 'Actualizar el estado de una cita' })
   @ApiResponse({ status: 200, description: 'Cita actualizada exitosamente' })
-  @ApiResponse({ status: 400, description: 'Error al actualizar el estado de la cita' })
+  @ApiResponse({
+    status: 400,
+    description: 'Error al actualizar el estado de la cita',
+  })
   @ApiResponse({ status: 401, description: 'No autorizado' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
   @ApiResponse({ status: 404, description: 'No encontrado' })
@@ -101,7 +120,10 @@ export class AppointmentsController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.RECEPCIONISTA, EUserRole.SUPERADMIN, EUserRole.VETERINARIO)
-  updateAppointmentStatus(@Param('id') id: string, @Query('status') status: EAppointmentStatus): Promise<AppointmentResponse> {
+  updateAppointmentStatus(
+    @Param('id') id: string,
+    @Query('status') status: EAppointmentStatus,
+  ): Promise<AppointmentResponse> {
     return this.appointmentsService.updateAppointmentStatus(id, status);
   }
 }

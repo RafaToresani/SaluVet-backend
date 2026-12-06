@@ -16,16 +16,11 @@ import {
   PaginatedMeta,
   PaginatedResponse,
 } from 'src/common/utils/pagination/paginated.response';
-import { PetsService } from 'src/modules/pets/services/pets.service';
 import { buildPaginatedResponse } from 'src/common/utils/pagination/buildPaginatedResponse';
 
 @Injectable()
 export class OwnersService {
-  
-  constructor(
-    private readonly prisma: PrismaService,
-
-  ) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async createOwner(owner: OwnerForCreationDto): Promise<OwnerResponse> {
     if (await this.findOwnerByDni(owner.dni))
@@ -54,11 +49,11 @@ export class OwnersService {
 
     if (searchTerm && searchTerm.trim() !== '') {
       where.OR = [
-        { name: { contains: searchTerm} },
-        { lastname: { contains: searchTerm} },
-        { email: { contains: searchTerm} },
-        { phone: { contains: searchTerm} },
-        { dni: { contains: searchTerm} },
+        { name: { contains: searchTerm } },
+        { lastname: { contains: searchTerm } },
+        { email: { contains: searchTerm } },
+        { phone: { contains: searchTerm } },
+        { dni: { contains: searchTerm } },
       ];
     }
 

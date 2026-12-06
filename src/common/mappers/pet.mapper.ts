@@ -1,5 +1,5 @@
-import { Pet } from "generated/prisma";
-import { PetResponse } from "src/modules/pets/dtos/pet.response";
+import { Pet } from 'generated/prisma';
+import { PetResponse } from 'src/modules/pets/dtos/pet.response';
 
 export function petToPetResponse(pet: Pet): PetResponse {
   return {

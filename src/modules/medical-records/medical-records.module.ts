@@ -6,7 +6,6 @@ import { PetsModule } from '../pets/pets.module';
 import { AppointmentsModule } from '../appointments/appointments.module';
 import { PrismaService } from 'src/config/prisma/prisma.service';
 
-
 @Module({
   imports: [UsersModule, PetsModule, AppointmentsModule],
   controllers: [MedicalRecordsController],

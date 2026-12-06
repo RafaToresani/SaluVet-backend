@@ -1,5 +1,20 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
-import { ApiBearerAuth, ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { OwnersService } from '../services/owners.service';
 import { OwnerForCreationDto } from '../dtos/ownerForCreationDto.dto';
 import { OwnerResponse } from '../dtos/owner.response';
@@ -10,7 +25,6 @@ import { RolesGuard } from 'src/common/guards/roles.guard';
 import { OwnerForUpdateDto } from '../dtos/ownerForUpdateDto.dto';
 import { MetaQueryDto } from 'src/common/utils/pagination/metaQueryDto.dto';
 import { PaginatedResponse } from 'src/common/utils/pagination/paginated.response';
-import { OwnerForSearchDto } from '../dtos/ownerForSearchDto.dto';
 
 @Controller('owners')
 @ApiTags('Owners')
@@ -24,7 +38,9 @@ export class OwnersController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.RECEPCIONISTA, EUserRole.SUPERADMIN)
-  async createOwner(@Body() owner: OwnerForCreationDto): Promise<OwnerResponse> {
+  async createOwner(
+    @Body() owner: OwnerForCreationDto,
+  ): Promise<OwnerResponse> {
     return await this.ownersService.createOwner(owner);
   }
 
@@ -35,7 +51,9 @@ export class OwnersController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.RECEPCIONISTA, EUserRole.SUPERADMIN)
-  async searchOwners(@Query() query: MetaQueryDto): Promise<PaginatedResponse<OwnerResponse>> {
+  async searchOwners(
+    @Query() query: MetaQueryDto,
+  ): Promise<PaginatedResponse<OwnerResponse>> {
     return await this.ownersService.searchOwners(query);
   }
 

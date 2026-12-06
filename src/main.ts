@@ -11,8 +11,8 @@ import { customSwaggerOptions } from './common/utils/swagger/swagger-custom';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const configService = app.get(ConfigService);
-  const port = configService.get('port');
-  const version = configService.get('version');
+  const port = configService.getOrThrow<number>('port');
+  const version = configService.get<string>('version');
   app.setGlobalPrefix(`api/${version}`);
   app.useGlobalInterceptors(new LoggingInterceptor());
   app.useGlobalInterceptors(new ResponseInterceptor());
@@ -48,4 +48,4 @@ async function bootstrap() {
 
   await app.listen(port);
 }
-bootstrap();
+void bootstrap();

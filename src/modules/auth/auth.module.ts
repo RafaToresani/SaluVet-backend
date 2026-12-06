@@ -15,7 +15,7 @@ import { JwtStrategy } from './strategies/jwt.strategy'; // Asegurate de que el 
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: async (config: ConfigService) => ({
+      useFactory: (config: ConfigService) => ({
         secret: config.get<string>('jwt.secret'),
         signOptions: {
           expiresIn: config.get<string>('jwt.expiresIn') || '1h',
