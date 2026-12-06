@@ -11,7 +11,7 @@ Línea base en `main`: `npx jest src/modules/auth` = 2 tests fallan · `npm test
 ## 2. Verificación final
 
 - [x] 2.1 Verificar que `npm test` queda en 274 pasan / 1 falla (solo Pets, #33), que `npm run lint:check` y `npm run build` siguen en 0, y que el diff solo contiene `*.spec.ts` y `test/mocks/`.
-- [ ] 2.2 Abrir el pull request y verificar en Actions que las suites de Auth pasan.
+- [x] 2.2 Abrir el pull request y verificar en Actions que las suites de Auth pasan.
 
 ## Workflow follow-up
 
