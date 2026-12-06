@@ -31,7 +31,7 @@ describe('PetsService', () => {
     const createPetDto = petCreateDto;
     const ownerDoesNotExistMessage = 'El dueño no existe';
     const petWithNameAlreadyExistsMessage =
-      'El dueño ya tiene un mascota con ese nombre';
+      'El dueño ya tiene una mascota con ese nombre';
 
     function mockOwnerExists() {
       prismaMock.owner.findUnique.mockResolvedValue(ownerMock);
