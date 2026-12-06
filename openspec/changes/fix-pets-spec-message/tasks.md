@@ -9,7 +9,7 @@ Línea base en `main`: `npx jest src/modules/pets/services` = 1 test falla · `n
 ## 2. Verificación final
 
 - [x] 2.1 Verificar que `npm test` queda sin fallos de Pets (273 pasan / 2 fallan sobre `main` actual; 275 pasan / 0 fallan con #32 mergeado), que `npm run lint:check` y `npm run build` siguen en 0, y que el diff solo contiene `pets.service.spec.ts` y `openspec/`.
-- [ ] 2.2 Abrir el pull request y verificar en Actions que la suite de Pets pasa.
+- [x] 2.2 Abrir el pull request y verificar en Actions que la suite de Pets pasa.
 
 ## Workflow follow-up
 
