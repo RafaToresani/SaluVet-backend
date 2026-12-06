@@ -5,6 +5,7 @@ import {
   NestInterceptor,
   Logger,
 } from '@nestjs/common';
+import { Request, Response } from 'express';
 import { finalize, Observable } from 'rxjs';
 
 @Injectable()
@@ -12,14 +13,15 @@ export class LoggingInterceptor implements NestInterceptor {
   private logger = new Logger('HTTP');
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
-    const req = context.switchToHttp().getRequest();
+    const req = context.switchToHttp().getRequest<Request>();
     const method = req.method;
     const url = req.url;
-    const ip =
-      req.ip || req.headers['x-forwarded-for'] || req.connection.remoteAddress;
+    const ip = String(
+      req.ip || req.headers['x-forwarded-for'] || req.connection.remoteAddress,
+    );
 
     const now = Date.now();
-    const res = context.switchToHttp().getResponse();
+    const res = context.switchToHttp().getResponse<Response>();
 
     return next.handle().pipe(
       finalize(() => {

@@ -9,6 +9,7 @@ import { Reflector } from '@nestjs/core';
 
 import { EUserRole } from 'generated/prisma';
 import { ROLES_KEY } from '../decorators/role.decorator';
+import { AuthenticatedRequest } from '../interfaces/authenticated-request';
 
 @Injectable()
 export class RolesGuard implements CanActivate {
@@ -24,7 +25,7 @@ export class RolesGuard implements CanActivate {
       return true;
     }
 
-    const { user } = context.switchToHttp().getRequest();
+    const { user } = context.switchToHttp().getRequest<AuthenticatedRequest>();
 
     if (!user?.role) {
       throw new ForbiddenException('No se encontró el rol del usuario');

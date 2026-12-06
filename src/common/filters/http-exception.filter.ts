@@ -15,7 +15,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
     const request = ctx.getRequest<Request>();
 
     let statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
-    let message = 'Internal server error';
+    let message: string | string[] = 'Internal server error';
 
     if (exception instanceof HttpException) {
       statusCode = exception.getStatus();
@@ -25,7 +25,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
       if (typeof responseBody === 'string') {
         message = responseBody;
       } else if (typeof responseBody === 'object' && responseBody !== null) {
-        const res = responseBody as any;
+        const res = responseBody as { message?: string | string[] };
         message = res.message || message;
       }
     }

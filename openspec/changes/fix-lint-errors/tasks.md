@@ -12,7 +12,7 @@ Línea base: `lint:check` = 1407 problemas · `build` OK · `test` = 203 pasan /
 
 ## 3. Request tipado en `src/common` (`no-unsafe-*`)
 
-- [ ] 3.1 Crear un tipo para el request autenticado y usarlo en `user-id.decorator.ts`, `roles.guard.ts`, `http-exception.filter.ts`, `logger.interceptor.ts` y `response.interceptor.ts`. Verificar que `lint:check` no reporta `no-unsafe-*` en `src/common/` y que `build` y los tests de esos módulos pasan.
+- [x] 3.1 Crear un tipo para el request autenticado y usarlo en `user-id.decorator.ts`, `roles.guard.ts`, `http-exception.filter.ts`, `logger.interceptor.ts` y `response.interceptor.ts`. Verificar que `lint:check` no reporta `no-unsafe-*` en `src/common/` y que `build` y los tests de esos módulos pasan.
 
 ## 4. Auth
 
