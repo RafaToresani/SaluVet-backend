@@ -2,6 +2,8 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { AppointmentsService } from './appointments.service';
 import { prismaMock } from 'test/mocks/prisma.mock';
 import { PrismaService } from 'src/config/prisma/prisma.service';
+import { AppointmentResponse } from '../dtos/appointment.response';
+import { RescheduleAppointmentDto } from '../dtos/rescheduleAppointmentDto.dto';
 import { ClinicalServicesService } from 'src/modules/clinical-services/services/clinical-services.service';
 import { clinicalServicesServiceMock } from 'test/mocks/clinical-services/clinical-services.service.mock';
 import { PetsService } from 'src/modules/pets/services/pets.service';
@@ -22,8 +24,39 @@ import {
   ScheduleConfigDay,
 } from 'generated/prisma';
 
+// Los tests usan fechas fijas de 2026: se congela solo `Date`, en una fecha
+// anterior a todas ellas, para que las validaciones de "no en el pasado"
+// no dependan del día en que se ejecuta la suite.
+const FIXED_NOW = new Date('2025-06-01T12:00:00Z');
+
 describe('AppointmentsService', () => {
   let service: AppointmentsService;
+
+  beforeAll(() => {
+    jest.useFakeTimers({
+      now: FIXED_NOW,
+      doNotFake: [
+        'hrtime',
+        'nextTick',
+        'performance',
+        'queueMicrotask',
+        'requestAnimationFrame',
+        'cancelAnimationFrame',
+        'requestIdleCallback',
+        'cancelIdleCallback',
+        'setImmediate',
+        'clearImmediate',
+        'setInterval',
+        'clearInterval',
+        'setTimeout',
+        'clearTimeout',
+      ],
+    });
+  });
+
+  afterAll(() => {
+    jest.useRealTimers();
+  });
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
@@ -66,14 +99,14 @@ describe('AppointmentsService', () => {
 
       prismaMock.appointment.findMany.mockResolvedValue([]);
 
-      prismaMock.$transaction.mockImplementation(async (cb) => {
-        return await cb(prismaMock);
-      });
+      prismaMock.$transaction.mockImplementation(
+        (cb: (tx: typeof prismaMock) => unknown) => cb(prismaMock),
+      );
       prismaMock.appointment.create.mockResolvedValue(appointmentMock);
 
-      jest
+      const getAppointmentByIdToResponseSpy = jest
         .spyOn(service, 'getAppointmentByIdToResponse')
-        .mockResolvedValue(appointmentMock as any);
+        .mockResolvedValue(appointmentMock as unknown as AppointmentResponse);
 
       const result = await service.createAppointment(appointmentDtoMock);
 
@@ -91,7 +124,7 @@ describe('AppointmentsService', () => {
         scheduleConfigServiceMock.getScheduleConfigByVetId,
       ).toHaveBeenCalledWith(appointmentDtoMock.vetId);
       expect(prismaMock.appointment.create).toHaveBeenCalled();
-      expect(service.getAppointmentByIdToResponse).toHaveBeenCalledWith(
+      expect(getAppointmentByIdToResponseSpy).toHaveBeenCalledWith(
         appointmentMock.id,
       );
     });
@@ -286,9 +319,11 @@ describe('AppointmentsService', () => {
       prismaMock.appointment.update.mockResolvedValue(updatedAppointment);
 
       // Mock de getAppointmentByIdToResponse
-      jest
+      const getAppointmentByIdToResponseSpy = jest
         .spyOn(service, 'getAppointmentByIdToResponse')
-        .mockResolvedValue(updatedAppointment as any);
+        .mockResolvedValue(
+          updatedAppointment as unknown as AppointmentResponse,
+        );
 
       const result = await service.rescheduleAppointment(appointmentMock.id, {
         newDate: new Date('2026-01-02'),
@@ -327,12 +362,13 @@ describe('AppointmentsService', () => {
           },
         },
       });
-      expect(service.getAppointmentByIdToResponse).toHaveBeenCalledWith(
+      expect(getAppointmentByIdToResponseSpy).toHaveBeenCalledWith(
         appointmentMock.id,
       );
     });
 
-    it('should reschedule an appointment successfully', async () => {
+    it('should reschedule an appointment successfully', () => {
+      // TODO: test sin ejecución ni assertions, pendiente de completar
       petsServiceMock.getPetById.mockResolvedValue({ id: '1' });
       usersServiceMock.getUserById.mockResolvedValue({
         id: '1',
@@ -350,7 +386,7 @@ describe('AppointmentsService', () => {
     });
     it('should throw if neither newDate nor newStartTime is provided', async () => {
       await expect(
-        service.rescheduleAppointment('1', {} as any),
+        service.rescheduleAppointment('1', {} as RescheduleAppointmentDto),
       ).rejects.toThrow('Debe enviar al menos una modificación');
     });
     it('should throw if appointment not found', async () => {
@@ -403,7 +439,7 @@ describe('AppointmentsService', () => {
       scheduleConfigServiceMock.getScheduleConfigByVetId.mockResolvedValue({
         ...scheduleConfigMock,
         days: scheduleConfigMock.days.map((day: ScheduleConfigDay) =>
-          day.weekday === new Date('2026-01-01').getDay()
+          day.weekday === service['getWeekDay'](new Date('2026-01-01'))
             ? { ...day, startTime: 480, endTime: 1080, isActive: true } // 08:00 - 18:00
             : day,
         ),
@@ -478,10 +514,10 @@ describe('AppointmentsService', () => {
           where: expect.objectContaining({
             vetId: validVetId,
             date: expect.objectContaining({
-              gte: expect.any(Date),
-              lte: expect.any(Date),
-            }),
-          }),
+              gte: expect.any(Date) as Date,
+              lte: expect.any(Date) as Date,
+            }) as Record<string, unknown>,
+          }) as Record<string, unknown>,
           orderBy: { startTime: 'asc' },
         }),
       );
@@ -555,12 +591,12 @@ describe('AppointmentsService', () => {
         expect.objectContaining({
           where: {
             date: {
-              gte: expect.any(Date),
-              lte: expect.any(Date),
+              gte: expect.any(Date) as Date,
+              lte: expect.any(Date) as Date,
             },
           },
           orderBy: { startTime: 'asc' },
-          include: expect.any(Object),
+          include: expect.any(Object) as object,
         }),
       );
       expect(result).toHaveLength(1);
@@ -658,9 +694,11 @@ describe('AppointmentsService', () => {
       };
 
       prismaMock.appointment.update.mockResolvedValue(updatedAppointment);
-      jest
+      const getAppointmentByIdToResponseSpy = jest
         .spyOn(service, 'getAppointmentByIdToResponse')
-        .mockResolvedValue(updatedAppointment as any);
+        .mockResolvedValue(
+          updatedAppointment as unknown as AppointmentResponse,
+        );
 
       const result = await service.updateAppointmentStatus(
         appointmentId,
@@ -680,13 +718,13 @@ describe('AppointmentsService', () => {
           services: { include: { clinicalService: true } },
         },
       });
-      expect(service.getAppointmentByIdToResponse).toHaveBeenCalledWith(
+      expect(getAppointmentByIdToResponseSpy).toHaveBeenCalledWith(
         appointmentId,
       );
     });
     it('should throw BadRequestException if status is invalid', async () => {
       await expect(
-        service.updateAppointmentStatus('1', 'INVALIDO' as any),
+        service.updateAppointmentStatus('1', 'INVALIDO' as EAppointmentStatus),
       ).rejects.toThrow('Estado inválido');
     });
 
