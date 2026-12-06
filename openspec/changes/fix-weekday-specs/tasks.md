@@ -12,7 +12,7 @@ Línea base: `tsc --noEmit` = 12 errores (2 archivos) · `test` = 203 pasan / 3 
 ## 2. Verificación final
 
 - [x] 2.1 Verificar que el diff solo contiene `*.spec.ts` y que `npm run build` sigue en OK.
-- [ ] 2.2 Abrir el pull request (apilado sobre #35) y verificar en Actions que las suites de Schedule y Appointments corren.
+- [x] 2.2 Abrir el pull request (apilado sobre #35) y verificar en Actions que las suites de Schedule y Appointments corren.
 
 ## Workflow follow-up
 

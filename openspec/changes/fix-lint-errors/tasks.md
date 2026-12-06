@@ -29,7 +29,7 @@ Línea base: `lint:check` = 1407 problemas · `build` OK · `test` = 203 pasan /
 ## 7. Verificación final
 
 - [x] 7.1 Verificar que `eslint.config.mjs` no cambió, que no se agregó ningún `eslint-disable` (`git diff main -- . | grep eslint-disable`) y que `git log` muestra el formateo en su propio commit.
-- [ ] 7.2 Abrir el pull request y verificar en Actions que el paso de lint pasa en verde y que `build` y `test` ya corren (y fallan, si corresponde, solo por #32, #33 y #34).
+- [x] 7.2 Abrir el pull request y verificar en Actions que el paso de lint pasa en verde y que `build` y `test` ya corren (y fallan, si corresponde, solo por #32, #33 y #34).
 
 ## Workflow follow-up
 
