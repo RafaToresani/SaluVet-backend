@@ -34,7 +34,7 @@ Línea base medida sobre `main` (ver `proposal.md` para el motivo):
 
 ## Risks / Trade-offs
 
-- **Conflictos con #32, #33, #34**, que tocan specs de Auth, Pets, Schedule y Appointments → cerrar este ticket antes, o rebasear.
+- **Conflictos con #32, #33, #34**, que tocan specs de Auth, Pets, Schedule y Appointments → #34 se hace antes del cierre de #35, sobre esta rama, para no pelear con el formateo.
 - **Un `any` tipado mal puede esconder un bug** (por ejemplo, `req.user` con otra forma) → revisar `jwt.strategy.ts` y los guards contra el payload real del JWT.
 - **Quitar `async` cambia el tipo de retorno** si alguien lo espera como `Promise` → verificar con `build` y con los tests de cada módulo.
 - **Prettier puede reformatear archivos que ya tienen cambios en otras ramas** → el diff de formato se hace de una vez y se mergea rápido.
