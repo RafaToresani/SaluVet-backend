@@ -6,7 +6,12 @@ Cada cambio vive en `openspec/changes/<nombre>/` y ahí está la spec. El ticket
 
 ### Crear tickets
 - No crear ni editar nada en GitHub (issues, labels, épicas) hasta que el usuario diga "creá".
-- Antes de eso, mostrar el texto del ticket para que lo revise.
+- Antes de redactar un borrador, buscar si ya existe un ticket del mismo tema:
+  - Listar los issues en todos los estados (`gh issue list --state all`) y buscar por palabras clave.
+  - Revisar también la checklist de la épica, porque puede haber un área sin issue que cubra el tema.
+  - Si existe, no crear otro: mostrar el existente y proponer reutilizarlo o editarlo, o enlazarlo como evidencia.
+  - En el borrador, indicar qué se buscó y que no hubo duplicados.
+- Antes de crearlo, mostrar el texto del ticket para que lo revise.
 - Si falta contexto, preguntar antes de suponer.
 
 ### Código de tipo
