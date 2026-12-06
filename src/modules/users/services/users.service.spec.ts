@@ -13,7 +13,7 @@ import { scheduleConfigServiceMock } from 'test/mocks/schedules/schedule-config.
 import { clinicalServicesServiceMock } from 'test/mocks/clinical-services/clinical-services.service.mock';
 import { configServiceMock } from 'test/mocks/config/config-service.service.mock';
 import { ConfigService } from '@nestjs/config';
-import { EUserRole } from 'generated/prisma';
+import { EUserRole, User } from 'generated/prisma';
 import {
   BadRequestException,
   ConflictException,
@@ -148,7 +148,7 @@ describe('UsersService', () => {
             email: createUserDto.email,
             name: createUserDto.name,
             role: createUserDto.role,
-          }),
+          }) as Record<string, unknown>,
         }),
       );
 
@@ -181,7 +181,7 @@ describe('UsersService', () => {
       jest.spyOn(service, 'superAdminExists').mockResolvedValue(false);
       jest
         .spyOn(service, 'findByEmail')
-        .mockResolvedValue({ id: 'existing-id' } as any);
+        .mockResolvedValue({ id: 'existing-id' } as User);
 
       const createUserDto = {
         role: EUserRole.RECEPCIONISTA,

@@ -237,7 +237,16 @@ describe('ClinicalServicesService', () => {
 
     it('should throw if a service is not assigned or inactive', async () => {
       prismaMock.userClinicalService.findUnique.mockImplementation(
-        ({ where }) => {
+        ({
+          where,
+        }: {
+          where: {
+            userId_clinicalServiceId: {
+              userId: string;
+              clinicalServiceId: string;
+            };
+          };
+        }) => {
           if (
             where.userId_clinicalServiceId.clinicalServiceId === 'service-2'
           ) {
@@ -340,7 +349,7 @@ describe('ClinicalServicesService', () => {
     });
 
     it('should create user-clinicalService relations for veterinarians', async () => {
-      jest
+      const getClinicalServiceByIdSpy = jest
         .spyOn(service, 'getClinicalServiceById')
         .mockResolvedValue(clinicalServiceMock);
 
@@ -354,9 +363,7 @@ describe('ClinicalServicesService', () => {
 
       await service.initializeClinicalServiceUser(clinicalServiceId);
 
-      expect(service.getClinicalServiceById).toHaveBeenCalledWith(
-        clinicalServiceId,
-      );
+      expect(getClinicalServiceByIdSpy).toHaveBeenCalledWith(clinicalServiceId);
       expect(prismaMock.user.findMany).toHaveBeenCalledWith({
         where: { role: 'VETERINARIO' },
       });

@@ -186,7 +186,7 @@ describe('PetsService', () => {
               { breed: { contains: 'buddy' } },
               { gender: { equals: 'BUDDY' } },
               { species: { equals: 'BUDDY' } },
-            ]),
+            ]) as unknown[],
           },
         }),
       );

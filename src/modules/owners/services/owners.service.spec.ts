@@ -95,7 +95,7 @@ describe('OwnersService', () => {
               { email: { contains: 'rafa' } },
               { phone: { contains: 'rafa' } },
               { dni: { contains: 'rafa' } },
-            ]),
+            ]) as unknown[],
           },
           skip: 0,
           take: 10,
