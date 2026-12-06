@@ -3,6 +3,13 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
+import { EUserRole } from 'generated/prisma';
+
+interface JwtPayload {
+  sub: string;
+  email: string;
+  role: EUserRole;
+}
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
@@ -10,11 +17,11 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: configService.get('jwt.secret'),
+      secretOrKey: configService.get<string>('jwt.secret'),
     });
   }
 
-  async validate(payload: any) {
+  validate(payload: JwtPayload) {
     console.log('Validando token con payload:', payload);
     return { userId: payload.sub, email: payload.email, role: payload.role };
   }

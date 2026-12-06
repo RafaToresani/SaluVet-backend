@@ -24,7 +24,7 @@ export class AuthService {
     if (!isPasswordValid)
       throw new UnauthorizedException('Credenciales incorrectas');
     return {
-      accessToken: await this.generateToken(user),
+      accessToken: this.generateToken(user),
     };
   }
 
@@ -41,7 +41,7 @@ export class AuthService {
     }
   } */
 
-  async generateToken(user: User) {
+  generateToken(user: User): string {
     const payload = {
       sub: user.id,
       email: user.email,
