@@ -220,7 +220,7 @@ export class UsersService {
       },
     });
     if (!userFound) throw new NotFoundException('Usuario no encontrado');
-    const resetPassword = this.configService.get('resetPassword');
+    const resetPassword = this.configService.get<string>('resetPassword');
     if (!resetPassword)
       throw new InternalServerErrorException(
         'No se pudo obtener la contraseña de reseteo',

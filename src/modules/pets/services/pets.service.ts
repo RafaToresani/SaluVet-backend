@@ -102,12 +102,9 @@ export class PetsService {
       );
     }
 
-    const data: Partial<PetForUpdateDto> = {};
-    for (const key in rest) {
-      if (rest[key] !== undefined) {
-        data[key] = rest[key];
-      }
-    }
+    const data = Object.fromEntries(
+      Object.entries(rest).filter(([, value]) => value !== undefined),
+    ) as Partial<PetForUpdateDto>;
     const updatedPet = await this.prisma.pet.update({
       where: { id },
       data,

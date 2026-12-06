@@ -20,7 +20,7 @@ Línea base: `lint:check` = 1407 problemas · `build` OK · `test` = 203 pasan /
 
 ## 5. Resto de `src/`
 
-- [ ] 5.1 Corregir `main.ts` (`void bootstrap()` y tipos), `app.module.ts`, `users.service.ts`, `pets.service.ts` y `appointments.service.ts` (`no-unnecessary-type-assertion`). Verificar que `lint:check` queda limpio en `src/`, y `build` y `test` sin regresiones.
+- [x] 5.1 Corregir `main.ts` (`void bootstrap()` y tipos), `app.module.ts`, `users.service.ts`, `pets.service.ts` y `appointments.service.ts` (`no-unnecessary-type-assertion`). Verificar que `lint:check` queda limpio en `src/`, y `build` y `test` sin regresiones.
 
 ## 6. Specs y mocks
 

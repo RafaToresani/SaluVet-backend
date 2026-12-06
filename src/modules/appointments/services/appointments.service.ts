@@ -391,7 +391,6 @@ export class AppointmentsService {
     id: string,
     status: EAppointmentStatus,
   ): Promise<AppointmentResponse> {
-    status = status;
     if (!Object.values(EAppointmentStatus).includes(status))
       throw new BadRequestException('Estado inválido');
 
