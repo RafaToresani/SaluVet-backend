@@ -36,6 +36,21 @@ Los tests SHALL usar los valores reales de los enums del modelo (`EWeekDay`, `EU
 - **WHEN** un test envía un día inexistente a propósito
 - **THEN** lo tipa explícitamente como inválido, sin perder la intención del test
 
+### Requirement: Independencia del reloj
+Los tests unitarios SHALL dar el mismo resultado sin importar la fecha en que se ejecuten. Los tests que dependen de la fecha actual SHALL fijar el reloj.
+
+#### Scenario: Fechas fijas del test
+- **WHEN** un test usa fechas fijas para probar reglas que dependen de "hoy" (por ejemplo, que una cita no sea en el pasado)
+- **THEN** el reloj del test está fijado en una fecha anterior a esas fechas
+
+#### Scenario: Ejecución en cualquier fecha
+- **WHEN** la suite se ejecuta hoy o dentro de un año
+- **THEN** los tests de Appointments dan el mismo resultado
+
+#### Scenario: Reloj restaurado
+- **WHEN** termina la suite que fijó el reloj
+- **THEN** el reloj real se restaura para el resto de los tests
+
 ### Requirement: Sin cambios en producción
 Corregir estos tests SHALL NOT modificar código de producción ni debilitar lo que los tests verifican.
 

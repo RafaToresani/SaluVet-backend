@@ -22,8 +22,39 @@ import {
   ScheduleConfigDay,
 } from 'generated/prisma';
 
+// Los tests usan fechas fijas de 2026: se congela solo `Date`, en una fecha
+// anterior a todas ellas, para que las validaciones de "no en el pasado"
+// no dependan del día en que se ejecuta la suite.
+const FIXED_NOW = new Date('2025-06-01T12:00:00Z');
+
 describe('AppointmentsService', () => {
   let service: AppointmentsService;
+
+  beforeAll(() => {
+    jest.useFakeTimers({
+      now: FIXED_NOW,
+      doNotFake: [
+        'hrtime',
+        'nextTick',
+        'performance',
+        'queueMicrotask',
+        'requestAnimationFrame',
+        'cancelAnimationFrame',
+        'requestIdleCallback',
+        'cancelIdleCallback',
+        'setImmediate',
+        'clearImmediate',
+        'setInterval',
+        'clearInterval',
+        'setTimeout',
+        'clearTimeout',
+      ],
+    });
+  });
+
+  afterAll(() => {
+    jest.useRealTimers();
+  });
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
