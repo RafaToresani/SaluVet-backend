@@ -28,7 +28,9 @@ Línea base medida sobre `main` (ver `proposal.md` para el motivo):
 4. **`require-await`:** si la función no espera nada, se quita `async` y se devuelve la promesa o el valor tal cual; hay que cuidar que los callers no dependan de que siga devolviendo `Promise`.
 5. **`unbound-method` en specs:** se resuelve con funciones flecha o referencias a mocks tipados, sin cambiar la intención del test.
 6. **`no-floating-promises` en `main.ts`:** `void bootstrap()`.
-7. **Orden de trabajo por riesgo:** formato → sin uso → `src/common` → auth → resto de `src` → specs/mocks. Después de cada grupo: `lint:check` (conteo baja), `build` y `test` (sin regresiones).
+7. **`@types/passport-jwt` como devDependency.** Sin esos tipos, `ExtractJwt` y `Strategy` se resuelven como `error` y `jwt.strategy.ts` no se puede tipar sin `eslint-disable`. Con los tipos, `secretOrKey` exige `string`, así que se usa `getOrThrow` (si falta `JWT_SECRET` la app sigue fallando al arrancar). *Alternativa:* `eslint-disable`; descartada por la spec.
+8. **Specs que no compilan (#34).** `schedule-config.service.spec.ts` y `appointments.service.spec.ts` usan nombres de enum que ya no existen (`EWeekDay.MONDAY`, `EUserRole.ADMIN`), y eso genera tipos `error` que el lint reporta. Su lint se cierra después de #34, no acá.
+9. **Orden de trabajo por riesgo:** formato → sin uso → `src/common` → auth → resto de `src` → specs/mocks. Después de cada grupo: `lint:check` (conteo baja), `build` y `test` (sin regresiones).
 
 ## Risks / Trade-offs
 

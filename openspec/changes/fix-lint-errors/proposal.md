@@ -31,4 +31,6 @@ Fuera de alcance: arreglar tests rotos (#32, #33, #34), versión de Node (#36), 
 
 - Archivos: formateo en todo `src/`, `test/` y config (diff grande y solo de formato, en commit aparte); cambios de tipos en 24 archivos de `src/` y 8 de specs/mocks.
 - Puede haber conflictos con #32 (specs de Auth), #33 (spec de Pets) y #34 (specs de Schedule/Appointments), que tocan algunos de los mismos specs. Conviene cerrar este ticket primero.
+- Dependencia nueva: `@types/passport-jwt` (devDependency).
+- **Orden:** #34 va antes que el cierre de #35, porque esos specs no compilan y el lint no puede quedar limpio sin arreglarlos.
 - Relacionado: [#27](https://github.com/RafaToresani/SaluVet-backend/issues/27) (CI). Al cerrar este, el CI pasa del lint al build y a los tests.

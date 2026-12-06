@@ -16,7 +16,7 @@ Línea base: `lint:check` = 1407 problemas · `build` OK · `test` = 203 pasan /
 
 ## 4. Auth
 
-- [ ] 4.1 Corregir `jwt.strategy.ts`, `auth.service.ts` y `auth.module.ts` (`no-unsafe-*`, `require-await`), comparando contra el payload real del JWT. Verificar con `lint:check` limpio en esos archivos, `build` OK y sin regresiones en los tests de auth (los 2 que ya fallan por #32 siguen igual).
+- [x] 4.1 Corregir `jwt.strategy.ts`, `auth.service.ts` y `auth.module.ts` (`no-unsafe-*`, `require-await`), comparando contra el payload real del JWT. Verificar con `lint:check` limpio en esos archivos, `build` OK y sin regresiones en los tests de auth (los 2 que ya fallan por #32 siguen igual).
 
 ## 5. Resto de `src/`
 
