@@ -24,11 +24,11 @@ Línea base: `lint:check` = 1407 problemas · `build` OK · `test` = 203 pasan /
 
 ## 6. Specs y mocks
 
-- [ ] 6.1 Corregir los 57 problemas de specs y mocks (`unbound-method`, `no-unsafe-*`, `no-unused-vars`) sin cambiar la intención de los tests. Verificar que `npm run lint:check` termina con código cero y sin warnings, y que `npm test` mantiene los 203 tests pasando.
+- [x] 6.1 Corregir los 57 problemas de specs y mocks (`unbound-method`, `no-unsafe-*`, `no-unused-vars`) sin cambiar la intención de los tests. Verificar que `npm run lint:check` termina con código cero y sin warnings, y que `npm test` mantiene los 203 tests pasando.
 
 ## 7. Verificación final
 
-- [ ] 7.1 Verificar que `eslint.config.mjs` no cambió, que no se agregó ningún `eslint-disable` (`git diff main -- . | grep eslint-disable`) y que `git log` muestra el formateo en su propio commit.
+- [x] 7.1 Verificar que `eslint.config.mjs` no cambió, que no se agregó ningún `eslint-disable` (`git diff main -- . | grep eslint-disable`) y que `git log` muestra el formateo en su propio commit.
 - [ ] 7.2 Abrir el pull request y verificar en Actions que el paso de lint pasa en verde y que `build` y `test` ya corren (y fallan, si corresponde, solo por #32, #33 y #34).
 
 ## Workflow follow-up

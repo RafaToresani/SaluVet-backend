@@ -44,8 +44,8 @@ describe('ScheduleConfigService', () => {
         },
       };
 
-      prismaMock.$transaction.mockImplementation(async (fn) =>
-        fn(txMock as any),
+      prismaMock.$transaction.mockImplementation(
+        (fn: (tx: typeof txMock) => unknown) => fn(txMock),
       );
 
       configServiceMock.get = jest.fn((key) => {
@@ -70,7 +70,7 @@ describe('ScheduleConfigService', () => {
             scheduleId: scheduleConfigMock.id,
             startTime: 480, // 8 * 60
             endTime: 1080, // 18 * 60
-          }),
+          }) as Record<string, unknown>,
         }),
       );
 
@@ -122,7 +122,13 @@ describe('ScheduleConfigService', () => {
       });
 
       prismaMock.scheduleConfigDay.update.mockImplementation(
-        ({ where, data }) => {
+        ({
+          where,
+          data,
+        }: {
+          where: { id: string };
+          data: { startTime?: number; endTime?: number; isActive?: boolean };
+        }) => {
           const day = daysToUpdate.find(
             (d) =>
               d.weekday ===
