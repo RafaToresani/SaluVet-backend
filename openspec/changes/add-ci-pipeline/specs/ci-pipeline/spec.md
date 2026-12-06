@@ -1,0 +1,71 @@
+# Spec Delta
+
+## Purpose
+
+Validar de forma automática, en un runner limpio, que el código compila, respeta el lint y pasa los tests unitarios antes de integrarse a las ramas principales.
+
+## ADDED Requirements
+
+### Requirement: Lint de solo lectura
+El proyecto SHALL ofrecer un comando de lint que solo reporta problemas y no modifica ningún archivo. El comando de lint existente que aplica correcciones SHALL mantener su comportamiento.
+
+#### Scenario: Lint reporta sin modificar archivos
+- **WHEN** se ejecuta `npm run lint:check` sobre un working tree con errores de lint corregibles
+- **THEN** el comando termina con código distinto de cero
+- **AND** `git status` no muestra ningún archivo modificado por el comando
+
+#### Scenario: Lint sin errores
+- **WHEN** se ejecuta `npm run lint:check` sobre código sin errores de lint
+- **THEN** el comando termina con código cero
+
+#### Scenario: El comando de corrección se mantiene
+- **WHEN** se ejecuta `npm run lint`
+- **THEN** ESLint aplica las correcciones automáticas sobre los archivos
+
+### Requirement: Pipeline ante cambios de código
+El sistema SHALL ejecutar el pipeline de CI en cada pull request y en cada push a `main` y `develop`.
+
+#### Scenario: Pull request abierto o actualizado
+- **WHEN** se abre o se actualiza un pull request
+- **THEN** se ejecuta el pipeline de CI sobre el código del pull request
+
+#### Scenario: Push a una rama principal
+- **WHEN** se hace push a `main` o a `develop`
+- **THEN** se ejecuta el pipeline de CI
+
+### Requirement: Pasos del pipeline
+El pipeline SHALL partir de un runner limpio e ejecutar, en este orden: instalación de dependencias desde el lockfile, generación del cliente de Prisma, lint de solo lectura, build y tests unitarios. Los tests unitarios SHALL ejecutarse sin base de datos.
+
+#### Scenario: Cliente de Prisma disponible
+- **WHEN** el pipeline llega al build y a los tests en un runner limpio
+- **THEN** el cliente generado de Prisma ya existe, aunque `generated/prisma` no esté en el repositorio
+
+#### Scenario: Un paso falla
+- **WHEN** falla el lint, el build o los tests
+- **THEN** el pipeline termina en rojo y los pasos siguientes no se ejecutan
+
+#### Scenario: Todos los pasos pasan
+- **WHEN** lint, build y tests terminan con éxito
+- **THEN** el pipeline termina en verde
+
+#### Scenario: Sin base de datos
+- **WHEN** el pipeline ejecuta los tests unitarios
+- **THEN** no requiere ningún servicio de base de datos
+
+### Requirement: Fallos visibles
+El pipeline SHALL reportar los fallos de lint y de tests como fallo del pipeline. Ningún paso SHALL ignorar su resultado.
+
+#### Scenario: Fallos preexistentes
+- **WHEN** existen errores de lint o tests que fallan en el código
+- **THEN** el pipeline termina en rojo y no oculta el fallo
+
+### Requirement: Fin de línea consistente
+El repositorio SHALL normalizar los fines de línea a LF, de modo que el resultado del lint sea el mismo en Windows y en Linux.
+
+#### Scenario: Checkout en Windows
+- **WHEN** un archivo de texto se descarga en una máquina Windows con `core.autocrlf=true`
+- **THEN** `npm run lint:check` no reporta errores de `prettier/prettier` por retornos de carro
+
+#### Scenario: Checkout en el runner
+- **WHEN** el pipeline descarga el código en el runner
+- **THEN** los archivos de texto tienen fin de línea LF
