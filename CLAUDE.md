@@ -41,5 +41,14 @@ Usar la plantilla `.github/ISSUE_TEMPLATE/ticket.md`:
 - Solo las áreas priorizadas son sub-issues. El resto queda como una línea en la checklist.
 - Los sub-issues se crean con `gh issue create --parent <n>`.
 
+### Ramas
+- Al iniciar un ticket, pasar a su rama antes de tocar nada.
+- Formato: `tipo-idTicket/nombre-rama`.
+  - `tipo`: el código del ticket en minúsculas (`chore`, `test`, `feature`, `bug`, `docs`, `spike`, `audit`).
+  - `idTicket`: el número del issue.
+  - `nombre-rama`: en kebab-case; por defecto, el nombre del cambio de OpenSpec.
+- Ejemplo: `chore-27/add-ci-pipeline`.
+- Crearla desde `main` actualizado.
+
 ### Idioma
 Responder en español y dejar los términos técnicos en inglés.
