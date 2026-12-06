@@ -403,7 +403,7 @@ describe('AppointmentsService', () => {
       scheduleConfigServiceMock.getScheduleConfigByVetId.mockResolvedValue({
         ...scheduleConfigMock,
         days: scheduleConfigMock.days.map((day: ScheduleConfigDay) =>
-          day.weekday === new Date('2026-01-01').getDay()
+          day.weekday === service['getWeekDay'](new Date('2026-01-01'))
             ? { ...day, startTime: 480, endTime: 1080, isActive: true } // 08:00 - 18:00
             : day,
         ),

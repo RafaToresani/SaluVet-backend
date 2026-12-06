@@ -127,8 +127,8 @@ describe('ScheduleConfigService', () => {
             (d) =>
               d.weekday ===
               (where.id === scheduleConfigMondayMock.id
-                ? EWeekDay.MONDAY
-                : EWeekDay.TUESDAY),
+                ? EWeekDay.LUNES
+                : EWeekDay.MARTES),
           );
           return Promise.resolve({
             id: where.id,
@@ -169,7 +169,7 @@ describe('ScheduleConfigService', () => {
     it('should throw ForbiddenException if user role is not VETERINARIO', async () => {
       jest.spyOn(service, 'userExists').mockResolvedValue({
         ...userVeterinarioMock,
-        role: EUserRole.ADMIN,
+        role: EUserRole.RECEPCIONISTA,
       });
 
       await expect(
@@ -200,7 +200,7 @@ describe('ScheduleConfigService', () => {
         scheduleConfigMock,
       );
 
-      const invalidDays = [{ weekday: 'SUNDAY', isActive: true }];
+      const invalidDays = [{ weekday: 'SUNDAY' as EWeekDay, isActive: true }];
 
       await expect(
         service.updateScheduleConfig(vetId, { days: invalidDays }),
@@ -279,7 +279,7 @@ describe('ScheduleConfigService', () => {
 
     it('should pass validation with valid times', () => {
       const dayToUpdate = {
-        weekday: EWeekDay.MONDAY,
+        weekday: EWeekDay.LUNES,
         startTime: 480,
         endTime: 1080,
       };
@@ -290,13 +290,13 @@ describe('ScheduleConfigService', () => {
 
     it('should allow missing startTime or endTime (use currentDay)', () => {
       expect(() =>
-        service['validateDayUpdate']({ weekday: EWeekDay.MONDAY }, currentDay),
+        service['validateDayUpdate']({ weekday: EWeekDay.LUNES }, currentDay),
       ).not.toThrow();
     });
 
     it('should throw if startTime < 0', () => {
       const dayToUpdate = {
-        weekday: EWeekDay.MONDAY,
+        weekday: EWeekDay.LUNES,
         startTime: -1,
         endTime: 1080,
       };
@@ -307,7 +307,7 @@ describe('ScheduleConfigService', () => {
 
     it('should throw if startTime > 1440', () => {
       const dayToUpdate = {
-        weekday: EWeekDay.MONDAY,
+        weekday: EWeekDay.LUNES,
         startTime: 1500,
         endTime: 1080,
       };
@@ -318,7 +318,7 @@ describe('ScheduleConfigService', () => {
 
     it('should throw if endTime < 0', () => {
       const dayToUpdate = {
-        weekday: EWeekDay.MONDAY,
+        weekday: EWeekDay.LUNES,
         startTime: 480,
         endTime: -10,
       };
@@ -329,7 +329,7 @@ describe('ScheduleConfigService', () => {
 
     it('should throw if endTime > 1440', () => {
       const dayToUpdate = {
-        weekday: EWeekDay.MONDAY,
+        weekday: EWeekDay.LUNES,
         startTime: 480,
         endTime: 1500,
       };
@@ -340,7 +340,7 @@ describe('ScheduleConfigService', () => {
 
     it('should throw if startTime >= endTime', () => {
       const dayToUpdate = {
-        weekday: EWeekDay.MONDAY,
+        weekday: EWeekDay.LUNES,
         startTime: 600,
         endTime: 600,
       };

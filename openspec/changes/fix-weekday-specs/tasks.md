@@ -4,8 +4,8 @@ Línea base: `tsc --noEmit` = 12 errores (2 archivos) · `test` = 203 pasan / 3 
 
 ## 1. Schedule y Appointments
 
-- [ ] 1.1 En `schedule-config.service.spec.ts`: `MONDAY`/`TUESDAY` → `LUNES`/`MARTES`, `EUserRole.ADMIN` → `RECEPCIONISTA` y `'SUNDAY' as EWeekDay`. Verificar que `tsc --noEmit` ya no reporta errores en ese archivo.
-- [ ] 1.2 En `appointments.service.spec.ts:406`: obtener el día con `service['getWeekDay'](...)` en vez de comparar con `getDay()`. Verificar que `tsc --noEmit` termina sin errores.
+- [x] 1.1 En `schedule-config.service.spec.ts`: `MONDAY`/`TUESDAY` → `LUNES`/`MARTES`, `EUserRole.ADMIN` → `RECEPCIONISTA` y `'SUNDAY' as EWeekDay`. Verificar que `tsc --noEmit` ya no reporta errores en ese archivo.
+- [x] 1.2 En `appointments.service.spec.ts:406`: obtener el día con `service['getWeekDay'](...)` en vez de comparar con `getDay()`. Verificar que `tsc --noEmit` termina sin errores.
 - [ ] 1.3 Ejecutar `npm test` y registrar qué suites arrancan y cuántos tests pasan o fallan. Verificar que no hay regresiones respecto de los 203 que ya pasaban; si aparecen fallos que no son de enums o tipos, pausar y decidir antes de seguir.
 
 ## 2. Verificación final
