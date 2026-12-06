@@ -27,6 +27,6 @@ Fuera de alcance: completar el test vacío `should return paginated pets with fi
 ## Impact
 
 - Archivo: `src/modules/pets/services/pets.service.spec.ts` (una línea).
-- Efecto en CI: el último test rojo pasa a verde; `npm test` queda en 275 pasan / 0 fallan, una vez que #32 esté mergeado (hoy: 274 pasan / 1 falla sobre `main`, más 2 de Auth que arregla #32).
+- Efecto en CI: el último test rojo pasa a verde; `npm test` queda en 275 pasan / 0 fallan una vez que #32 esté mergeado (sobre el `main` actual: 273 pasan / 2 fallan, los 2 de Auth).
 - Sugerencia (fuera de alcance): el mismo texto está duplicado en el servicio, su spec y el spec del controller; una constante compartida evitaría que vuelvan a divergir.
 - Relacionado: [#32](https://github.com/RafaToresani/SaluVet-backend/issues/32), [#27](https://github.com/RafaToresani/SaluVet-backend/issues/27).
