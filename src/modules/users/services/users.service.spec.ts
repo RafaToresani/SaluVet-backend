@@ -3,7 +3,6 @@ import { UsersService } from './users.service';
 import { PrismaService } from 'src/config/prisma/prisma.service';
 import { prismaMock } from 'test/mocks/prisma.mock';
 import {
-  createUserDtoMock,
   userRecepcionistaMock,
   userSuperadminMock,
   userVeterinarioMock,

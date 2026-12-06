@@ -8,7 +8,6 @@ import {
   updateClinicalServiceDtoMock,
   userClinicalServiceMock,
 } from 'test/mocks/clinical-services/clinical-services.mock';
-import { clinicalServiceToClinicalServiceResponse } from 'src/common/mappers/clinical-service.mappers';
 import { BadRequestException } from '@nestjs/common';
 
 describe('ClinicalServicesController', () => {

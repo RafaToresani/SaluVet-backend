@@ -57,7 +57,7 @@ export class MedicalRecordsService {
     if (foundMedicalRecord)
       throw new BadRequestException('El historial médico ya existe');
 
-    const medicalRecord = await this.prisma.$transaction(async (tx) => {
+    await this.prisma.$transaction(async (tx) => {
       const newMedicalRecord = await tx.medicalRecords.create({
         data: {
           appointmentId,

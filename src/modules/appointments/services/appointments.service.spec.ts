@@ -11,10 +11,7 @@ import { usersServiceMock } from 'test/mocks/users/users.service.mock';
 import { ScheduleConfigService } from 'src/modules/schedule/services/schedule-config.service';
 import { scheduleConfigServiceMock } from 'test/mocks/schedule-config/schedule-config.service.mock';
 import { clinicalServiceMock } from 'test/mocks/clinical-services/clinical-services.mock';
-import {
-  scheduleConfigMock,
-  scheduleConfigThursdayMock,
-} from 'test/mocks/schedule-config/schedule-config.mock';
+import { scheduleConfigMock } from 'test/mocks/schedule-config/schedule-config.mock';
 import {
   appointmentDtoMock,
   appointmentMock,

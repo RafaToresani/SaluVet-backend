@@ -1,12 +1,9 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { PetsService } from './pets.service';
 import { PrismaService } from 'src/config/prisma/prisma.service';
-import { EPetGender, EPetSpecies, Pet } from 'generated/prisma';
+import { EPetGender, Pet } from 'generated/prisma';
 import { BadRequestException } from '@nestjs/common';
-import {
-  MetaQueryDto,
-  SortOrder,
-} from 'src/common/utils/pagination/metaQueryDto.dto';
+import { SortOrder } from 'src/common/utils/pagination/metaQueryDto.dto';
 import { PetForUpdateDto } from '../dtos/petForUpdateDto.dto';
 import { petMock, petCreateDto, petUpdateDto } from 'test/mocks/pets/pets.mock';
 import { prismaMock } from 'test/mocks/prisma.mock';
@@ -35,8 +32,6 @@ describe('PetsService', () => {
     const ownerDoesNotExistMessage = 'El dueño no existe';
     const petWithNameAlreadyExistsMessage =
       'El dueño ya tiene un mascota con ese nombre';
-    const birthdateInFutureMessage =
-      'La fecha de nacimiento no puede ser en el futuro';
 
     function mockOwnerExists() {
       prismaMock.owner.findUnique.mockResolvedValue(ownerMock);
@@ -46,11 +41,11 @@ describe('PetsService', () => {
       prismaMock.owner.findUnique.mockResolvedValue(null);
     }
 
-    function mockNoPetWithName(name: string, id: string) {
+    function mockNoPetWithName() {
       prismaMock.pet.findFirst.mockResolvedValue(null);
     }
 
-    function mockPetWithName(name: string, id: string) {
+    function mockPetWithName() {
       prismaMock.pet.findFirst.mockResolvedValue({
         id: '123',
         ...createPetDto,
@@ -60,7 +55,7 @@ describe('PetsService', () => {
 
     it('should create a pet', async () => {
       mockOwnerExists();
-      mockNoPetWithName(createPetDto.name, createPetDto.ownerId);
+      mockNoPetWithName();
 
       prismaMock.pet.create.mockResolvedValue({
         id: '123',
@@ -93,7 +88,7 @@ describe('PetsService', () => {
 
     it('should thow BadRequest if pet with name already exists', async () => {
       mockOwnerExists();
-      mockPetWithName(createPetDto.name, createPetDto.ownerId);
+      mockPetWithName();
 
       await expect(service.createPet(createPetDto)).rejects.toThrow(
         BadRequestException,
@@ -106,7 +101,7 @@ describe('PetsService', () => {
 
     it('should thow BadRequest if birthdate is in the future', async () => {
       mockOwnerExists();
-      mockNoPetWithName(createPetDto.name, createPetDto.ownerId);
+      mockNoPetWithName();
       createPetDto.birthdate = new Date('2029-01-01');
 
       await expect(service.createPet(createPetDto)).rejects.toThrow(
@@ -173,12 +168,8 @@ describe('PetsService', () => {
       expect(result.data[0].name).toBe('Buddy');
     });
 
-    it('should return paginated pets with filters', async () => {
-      const metaQuery: MetaQueryDto = {
-        searchTerm: 'Buddy',
-        page: 1,
-        size: 10,
-      };
+    it('should return paginated pets with filters', () => {
+      // TODO: test sin assertions, pendiente de completar
     });
 
     it('should filter pets by searchTerm', async () => {

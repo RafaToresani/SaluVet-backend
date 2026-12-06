@@ -1,5 +1,3 @@
-import { medicalRecordsMock } from './medical-records.mock';
-
 export const vaccineMock = {
   id: '1',
   name: 'Vaccine',

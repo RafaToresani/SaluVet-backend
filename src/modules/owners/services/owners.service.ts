@@ -16,7 +16,6 @@ import {
   PaginatedMeta,
   PaginatedResponse,
 } from 'src/common/utils/pagination/paginated.response';
-import { PetsService } from 'src/modules/pets/services/pets.service';
 import { buildPaginatedResponse } from 'src/common/utils/pagination/buildPaginatedResponse';
 
 @Injectable()

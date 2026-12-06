@@ -4,11 +4,11 @@ Línea base: `lint:check` = 1407 problemas · `build` OK · `test` = 203 pasan /
 
 ## 1. Formateo automático
 
-- [ ] 1.1 Aplicar `eslint --fix` sobre todo el glob de lint y commitearlo aparte. Verificar que `npm run lint:check` baja a ~130 problemas, todos de `typescript-eslint`, y que `build` y `test` dan el mismo resultado que la línea base.
+- [x] 1.1 Aplicar `eslint --fix` sobre todo el glob de lint y commitearlo aparte. Verificar que `npm run lint:check` baja a ~130 problemas, todos de `typescript-eslint`, y que `build` y `test` dan el mismo resultado que la línea base.
 
 ## 2. Código sin uso (`no-unused-vars`, 37)
 
-- [ ] 2.1 Quitar imports y variables sin uso en `src/` (controllers, services, DTOs, `logger.interceptor.ts`). Verificar que `lint:check` ya no reporta `no-unused-vars` y que `build` y `test` siguen igual.
+- [x] 2.1 Quitar imports y variables sin uso en `src/` (controllers, services, DTOs, `logger.interceptor.ts`). Verificar que `lint:check` ya no reporta `no-unused-vars` y que `build` y `test` siguen igual.
 
 ## 3. Request tipado en `src/common` (`no-unsafe-*`)
 

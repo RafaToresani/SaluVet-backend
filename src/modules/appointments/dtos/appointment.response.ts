@@ -1,4 +1,4 @@
-import { Appointment, EAppointmentStatus } from 'generated/prisma';
+import { EAppointmentStatus } from 'generated/prisma';
 import { ClinicalServiceResponse } from 'src/modules/clinical-services/dto/clinical-service.response';
 import { OwnerResponse } from 'src/modules/owners/dtos/owner.response';
 import { PetResponse } from 'src/modules/pets/dtos/pet.response';

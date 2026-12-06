@@ -11,7 +11,6 @@ import {
 } from '@nestjs/common';
 import {
   ApiBearerAuth,
-  ApiBody,
   ApiOperation,
   ApiResponse,
   ApiTags,
@@ -26,7 +25,6 @@ import { RolesGuard } from 'src/common/guards/roles.guard';
 import { OwnerForUpdateDto } from '../dtos/ownerForUpdateDto.dto';
 import { MetaQueryDto } from 'src/common/utils/pagination/metaQueryDto.dto';
 import { PaginatedResponse } from 'src/common/utils/pagination/paginated.response';
-import { OwnerForSearchDto } from '../dtos/ownerForSearchDto.dto';
 
 @Controller('owners')
 @ApiTags('Owners')

@@ -1,16 +1,10 @@
-import {
-  BadRequestException,
-  Injectable,
-  UnauthorizedException,
-} from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { UsersService } from 'src/modules/users/services/users.service';
-import { RegisterDto } from '../dtos/register.dto';
 import { User } from 'generated/prisma';
 import { JwtService } from '@nestjs/jwt';
 import { LoginDto } from '../dtos/login.dto';
 import * as bcrypt from 'bcrypt';
 import { AuthResponse } from '../dtos/auth.response';
-import { UserResponse } from 'src/modules/users/dto/user.response';
 
 @Injectable()
 export class AuthService {
