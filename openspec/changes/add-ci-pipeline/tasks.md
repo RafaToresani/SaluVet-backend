@@ -14,7 +14,7 @@
 
 - [x] 3.1 Crear `.github/workflows/ci.yml` con los triggers `pull_request` y `push` a `main`/`develop`, y los pasos: checkout, setup-node 22 con cache npm, `npm ci`, `npx prisma generate`, `npm run lint:check`, `npm run build`, `npm test`. Verificar la sintaxis (por ejemplo, con `actionlint` si está disponible, o revisando el run en Actions).
 - [x] 3.2 Verificar que ningún paso usa `continue-on-error` ni `if: always()` (`grep` sobre el workflow).
-- [ ] 3.3 Abrir el pull request y verificar en Actions que el workflow corre, que `prisma generate` y `build` pasan en el runner, y que `lint:check` y `test` fallan solo por los problemas de #32 a #35 (sin errores de line endings ni de infraestructura).
+- [x] 3.3 Abrir el pull request y verificar en Actions que el workflow corre, que `prisma generate` y `build` pasan en el runner, y que `lint:check` y `test` fallan solo por los problemas de #32 a #35 (sin errores de line endings ni de infraestructura).
 
 ## 4. Documentación
 
