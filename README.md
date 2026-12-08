@@ -138,4 +138,4 @@ npm run build
 npm test
 ```
 
-El workflow `.github/workflows/ci.yml` corre en cada pull request y en cada push a `main` y `develop`, en Node 22 y sin base de datos. Ejecuta, en este orden: `npm ci`, `npx prisma generate`, `npm run lint:check`, `npm run build` y `npm test`. Si un paso falla, el pipeline queda en rojo.
+El workflow `.github/workflows/ci.yml` corre en cada pull request y en cada push a `main` y `develop`, en la versión de Node declarada en `.nvmrc` (Node 24) y sin base de datos. Ejecuta, en este orden: `npm ci`, `npx prisma generate`, `npm run lint:check`, `npm run build` y `npm test`. Si un paso falla, el pipeline queda en rojo.
