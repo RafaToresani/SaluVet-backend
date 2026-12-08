@@ -9,7 +9,7 @@
 ## 2. CI
 
 - [x] 2.1 En `.github/workflows/ci.yml`, reemplazar `node-version: 22` por `node-version-file: .nvmrc` y verificar con `grep` que no queda ningún número de versión fijo.
-- [ ] 2.2 Abrir el pull request y verificar en Actions que `setup-node` instala Node 24 y que lint, build y tests pasan.
+- [x] 2.2 Abrir el pull request y verificar en Actions que `setup-node` instala Node 24 y que lint, build y tests pasan.
 
 ## 3. Documentación
 
