@@ -138,4 +138,24 @@ npm run build
 npm test
 ```
 
-El workflow `.github/workflows/ci.yml` corre en cada pull request y en cada push a `main` y `develop`, en la versión de Node declarada en `.nvmrc` (Node 24) y sin base de datos. Ejecuta, en este orden: `npm ci`, `npx prisma generate`, `npm run lint:check`, `npm run build` y `npm test`. Si un paso falla, el pipeline queda en rojo.
+### Tests de integración
+
+Corren contra una base MySQL real y descartable (`saluvet_test`), con la app configurada igual que en ejecución. Requieren [Docker](https://www.docker.com/products/docker-desktop/).
+
+```bash
+# 1. Levantar la base de test (MySQL 8.4 en el puerto 3307, no toca tu base de desarrollo)
+npm run test:db:up
+
+# 2. Correr los tests (aplica las migraciones y limpia los datos entre tests)
+npm run test:integration
+
+# 3. Apagar y borrar la base de test
+npm run test:db:down
+```
+
+- `npm test` corre solo los tests unitarios y no necesita base de datos.
+- Para usar otra versión de MySQL: `MYSQL_IMAGE=mysql:8.0 npm run test:db:up`.
+- Para usar otra base, definí `DATABASE_URL`. Los tests se niegan a correr si el nombre de la base no termina en `_test`.
+- Los tests están en `test/integration/` y se llaman `*.int-spec.ts`. Usan `createTestApp()` y `resetDatabase(app)` de `test/integration/helpers/test-app.ts`.
+
+El workflow `.github/workflows/ci.yml` corre en cada pull request y en cada push a `main` y `develop`, en la versión de Node declarada en `.nvmrc` (Node 24) y tiene dos jobs. `validate`, sin base de datos, ejecuta en este orden: `npm ci`, `npx prisma generate`, `npm run lint:check`, `npm run build` y `npm test`. `integration` levanta un servicio MySQL 8.4, genera el cliente de Prisma y corre `npm run test:integration`. Si un paso falla, el pipeline queda en rojo.
