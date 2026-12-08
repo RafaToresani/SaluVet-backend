@@ -55,5 +55,9 @@ Usar la plantilla `.github/ISSUE_TEMPLATE/ticket.md`:
 - Ejemplo: `chore-27/add-ci-pipeline`.
 - Crearla desde `main` actualizado.
 
+### Cierre del ticket
+- Después de que el usuario mergea el PR, verificar siempre que el ticket quedó cerrado (`gh issue view <n> --json state`).
+- Si sigue abierto, avisar al usuario y proponer cerrarlo. No cerrarlo sin su OK.
+
 ### Idioma
 Responder en español y dejar los términos técnicos en inglés.
