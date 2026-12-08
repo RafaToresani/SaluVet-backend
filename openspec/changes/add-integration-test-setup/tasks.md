@@ -22,7 +22,7 @@
 
 ## 5. CI
 
-- [ ] 5.1 Agregar a `.github/workflows/ci.yml` el job `integration` (servicio MySQL con healthcheck, `DATABASE_URL` de test, `npm ci`, `npx prisma generate`, `npm run test:integration`) sin tocar el job `validate`. Verificar la sintaxis y, en el pull request, que ambos jobs corren y pasan, y que el job `validate` no declara servicios.
+- [x] 5.1 Agregar a `.github/workflows/ci.yml` el job `integration` (servicio MySQL con healthcheck, `DATABASE_URL` de test, `npm ci`, `npx prisma generate`, `npm run test:integration`) sin tocar el job `validate`. Verificar la sintaxis y, en el pull request, que ambos jobs corren y pasan, y que el job `validate` no declara servicios.
 
 ## 6. Documentación
 
