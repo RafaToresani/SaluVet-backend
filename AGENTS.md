@@ -79,6 +79,7 @@ Responder en español y dejar los términos técnicos en inglés.
 
 ## Referencias
 - [README.md](README.md): instalación y puesta en marcha. Leer para levantar el proyecto desde cero.
+- [docs/conventions.md](docs/conventions.md): reglas de código (tipos, magic strings, comentarios, imports, barrels) y qué hace cumplir el lint. Leer antes de escribir o modificar código.
 - [openspec/specs/](openspec/specs/): comportamiento vigente. Leer antes de cambiar algo que ya tiene spec.
 - [docs/product/user-stories.md](docs/product/user-stories.md): historias de usuario. Leer al definir o validar funcionalidad.
 - [docs/product/bitacora.md](docs/product/bitacora.md): avance por fecha e historias realizadas. Leer para saber qué ya se implementó.
