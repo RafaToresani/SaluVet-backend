@@ -15,7 +15,7 @@
 ## 3. Validación
 
 - [x] 3.1 Verificar que `npm run lint:check`, `npm run build` y `npm test` siguen pasando (no se tocó código).
-- [ ] 3.2 Abrir el pull request y verificar en Actions que el CI queda en verde.
+- [x] 3.2 Abrir el pull request y verificar en Actions que el CI queda en verde.
 
 ## Workflow follow-up
 
