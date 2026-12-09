@@ -4,8 +4,8 @@
 
 #### Versión: 1.0
 
-### [Bitácora](/docs/bitacora.md)
-### [Historias de Usuario](/docs/user-stories.md)
+### [Bitácora](/docs/product/bitacora.md)
+### [Historias de Usuario](/docs/product/user-stories.md)
 
 ---
 
