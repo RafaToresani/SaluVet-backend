@@ -1,0 +1,65 @@
+# code-conventions Specification
+
+## Purpose
+
+Reglas de código del proyecto escritas en un solo documento, para que cada sesión de un agente o contribuyente las interprete igual y sepa cuáles hace cumplir el lint y dónde el código aún no las cumple.
+
+## Requirements
+
+### Requirement: Documento de convenciones
+El repo SHALL tener `docs/conventions.md`, en español con términos técnicos en inglés. `AGENTS.md` SHALL enlazarlo con Markdown común y una frase de "leer cuando...", sin repetir las reglas, y SHALL seguir con 100 líneas o menos.
+
+#### Scenario: Un agente busca las reglas de código
+- **WHEN** se lee el índice de referencias de `AGENTS.md`
+- **THEN** hay un enlace a `docs/conventions.md` con cuándo leerlo, y ninguna regla de código repetida
+
+#### Scenario: Límite de la guía
+- **WHEN** se cuenta `wc -l AGENTS.md` tras agregar el enlace
+- **THEN** no supera 100
+
+### Requirement: Reglas prohibidas
+`docs/conventions.md` SHALL prohibir `any`, magic strings, non-null assertions (`!`) y comentarios. Para cada una SHALL indicar el enforcement actual del lint y la brecha del código existente.
+
+#### Scenario: Regla sin enforcement
+- **WHEN** el documento prohíbe `any`
+- **THEN** aclara que `@typescript-eslint/no-explicit-any` está en `off` y que activarla es un `[CHORE]` aparte
+
+#### Scenario: Brecha explícita
+- **WHEN** el documento prohíbe una regla que el código aún incumple
+- **THEN** cita ejemplos con archivo y línea (`any` en `logger.interceptor.ts:15` y `response.interceptor.ts:10`; mensajes repetidos en `users.service.ts`) y dice que la limpieza es gradual y fuera de este cambio
+
+#### Scenario: Reglas en warn
+- **WHEN** el documento menciona `no-floating-promises` y `no-unsafe-argument`
+- **THEN** indica que están en `warn`
+
+### Requirement: Magic strings y mensajes
+Los valores de dominio SHALL usar los enums de `generated/prisma`. El documento SHALL registrar que los mensajes de excepción inline incumplen la regla y que se resolverán con una librería de excepciones con traducciones, en un ticket aparte.
+
+#### Scenario: Valor de dominio
+- **WHEN** el código necesita un rol, estado, género, especie o día
+- **THEN** usa el enum (p. ej. `EUserRole.SUPERADMIN` en `src/app.module.ts`), no un literal
+
+#### Scenario: Mensaje de excepción
+- **WHEN** el documento menciona `throw new BadRequestException('El usuario no es un veterinario')`
+- **THEN** lo marca como brecha conocida, sin exigir una solución provisional
+
+### Requirement: Regla de barrels
+La regla de barrels SHALL vivir en `docs/conventions.md` (no en #53). Establece un `index.ts` por subcarpeta de feature, importado por la carpeta, y el documento SHALL decir que hoy no hay ninguno y que adoptarlos es un refactor aparte.
+
+#### Scenario: Estado actual
+- **WHEN** se lee la regla de barrels
+- **THEN** aclara que ningún módulo de `src/modules/` tiene `index.ts` y que la regla aún no se cumple
+
+### Requirement: Imports relativos
+`docs/conventions.md` SHALL exigir imports relativos y prohibir el alias `src/...`, indicando que no hay enforcement y que 32 archivos de `src/` aún lo usan.
+
+#### Scenario: Importar desde otro módulo
+- **WHEN** un archivo importa un símbolo de otro módulo o de `common`
+- **THEN** usa una ruta relativa (`../../common/...`), no `src/...`
+
+### Requirement: Sin cambios fuera de la documentación
+El cambio SHALL NOT modificar `src/` ni `eslint.config.mjs`.
+
+#### Scenario: Diff del cambio
+- **WHEN** se compara la rama con `main`
+- **THEN** solo hay archivos en `docs/`, `AGENTS.md` y `openspec/`
