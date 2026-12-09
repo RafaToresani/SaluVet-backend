@@ -10,7 +10,7 @@
 ## 2. Reducir CLAUDE.md
 
 - [x] 2.1 Reemplazar el contenido de `CLAUDE.md` por el import `@AGENTS.md` y verificar con `cat CLAUDE.md` que no queda ninguna regla propia.
-- [ ] 2.2 En una sesión nueva de Claude Code en el repo, verificar que se siguen cargando las reglas de tickets y ramas (por ejemplo, preguntando el formato de rama).
+- [x] 2.2 En una sesión nueva de Claude Code en el repo, verificar que se siguen cargando las reglas de tickets y ramas (por ejemplo, preguntando el formato de rama).
 
 ## 3. Validación
 
