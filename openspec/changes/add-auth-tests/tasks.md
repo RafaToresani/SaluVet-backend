@@ -14,7 +14,7 @@ Línea base: `npx jest src/modules/auth` = 2 tests (`should be defined`).
 ## 3. Verificación final
 
 - [x] 3.1 Verificar que el diff solo contiene `*.spec.ts` y, si hizo falta, `test/mocks/`, y que `npm test`, `npm run lint:check` y `npm run build` pasan.
-- [ ] 3.2 Abrir el pull request y verificar en Actions que el CI queda en verde.
+- [x] 3.2 Abrir el pull request y verificar en Actions que el CI queda en verde.
 
 ## Workflow follow-up
 
