@@ -21,7 +21,7 @@ Línea base de `npm test`: 286 tests en 17 suites, todos en verde.
 
 ## 3. Documentación
 
-- [ ] 3.1 `docs/conventions.md`: en la tabla, la regla de comentarios pasa a `local/no-comments` en `error`; en "Comentarios", enforcement con las directivas exceptuadas y brecha "ninguna". Verificar que no quedan menciones a `#58` como pendiente (`grep -n "58" docs/conventions.md`).
+- [x] 3.1 `docs/conventions.md`: en la tabla, la regla de comentarios pasa a `local/no-comments` en `error`; en "Comentarios", enforcement con las directivas exceptuadas y brecha "ninguna". Verificar que no quedan menciones a `#58` como pendiente (`grep -n "58" docs/conventions.md`).
 
 ## 4. Validar
 
