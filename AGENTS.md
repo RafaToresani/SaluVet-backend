@@ -17,10 +17,9 @@ Mismos pasos que el CI (`.github/workflows/ci.yml`). Un cambio no está listo ha
 - `npm run test:db:up`, luego `npm run test:integration`, y al terminar `npm run test:db:down`.
 
 ## Carpetas
-- `src/modules/<módulo>/`: un módulo por dominio (`controllers`, `dtos`, `services`).
-- `src/common/`: código compartido. `src/config/`: configuración y cliente Prisma.
-- `prisma/`: schema y migraciones. `test/integration/`: tests con base real.
-- `openspec/`: specs y cambios. `docs/`: documentación.
+- `src/modules/<módulo>/`: un módulo por dominio. `src/common/`: código transversal. `src/config/`: configuración y Prisma.
+- `prisma/`: schema y migraciones. `test/integration/`: tests con base real. `openspec/`: specs y cambios. `docs/`: documentación.
+- Estructura de cada módulo, nombres de archivo y dirección de las dependencias: ver [docs/architecture.md](docs/architecture.md).
 
 ## Límites
 - No editar a mano `.env`, `generated/` ni `dist/`.
@@ -80,6 +79,7 @@ Responder en español y dejar los términos técnicos en inglés.
 ## Referencias
 - [README.md](README.md): instalación y puesta en marcha. Leer para levantar el proyecto desde cero.
 - [docs/conventions.md](docs/conventions.md): reglas de código (tipos, magic strings, comentarios, imports, barrels) y qué hace cumplir el lint. Leer antes de escribir o modificar código.
+- [docs/architecture.md](docs/architecture.md): estructura actual y objetivo, recorrido de un request, decisiones y brechas. Leer antes de crear un módulo o archivo nuevo, o de cambiar la estructura.
 - [openspec/specs/](openspec/specs/): comportamiento vigente. Leer antes de cambiar algo que ya tiene spec.
 - [docs/product/user-stories.md](docs/product/user-stories.md): historias de usuario. Leer al definir o validar funcionalidad.
 - [docs/product/bitacora.md](docs/product/bitacora.md): avance por fecha e historias realizadas. Leer para saber qué ya se implementó.
