@@ -74,7 +74,7 @@ src/modules/pets/
 - **Cada módulo es dueño de su dominio:** sus DTOs, responses, mappers, tipos y errores viven adentro del módulo.
 - **Entre módulos:** un módulo usa otro importando su `Module` y el service que exporta. Para componer una respuesta puede importar el mapper y el response de otro módulo (por ejemplo, un turno incluye la mascota y el dueño). No usa sus services internos sin pasar por el `Module`.
 - **`src/config/` es infraestructura:** los módulos pueden usarla, pero `config` no importa de `modules`.
-- **`PrismaService` solo se declara en `PrismaModule`**, que es global y se importa una vez en `AppModule`. Los módulos lo inyectan en sus services sin declararlo en `providers` ni importar `PrismaModule`: declararlo de nuevo crea otro cliente con su propio pool de conexiones.
+- **Los providers de módulos globales se declaran una sola vez.** `ConfigService` lo provee `ConfigModule.forRoot({ isGlobal: true })` y `PrismaService` lo provee `PrismaModule` (global); los dos se importan una vez en `AppModule`. Los módulos los inyectan en sus services sin declararlos en `providers` ni importar su módulo: declararlos de nuevo crea otra instancia (en el caso de Prisma, otro cliente con su propio pool de conexiones). `test/integration/global-providers.int-spec.ts` lo verifica.
 
 ## Decisiones
 
