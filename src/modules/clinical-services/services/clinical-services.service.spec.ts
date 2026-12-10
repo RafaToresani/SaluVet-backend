@@ -141,6 +141,26 @@ describe('ClinicalServicesService', () => {
         service.updateClinicalService(updateClinicalServiceDtoMock),
       ).rejects.toThrow('El nombre del servicio no está disponible');
     });
+
+    it('should update without checking the name when name is not provided', async () => {
+      const { id, price } = updateClinicalServiceDtoMock;
+      prismaMock.clinicalService.findUnique.mockResolvedValueOnce(
+        clinicalServiceMock,
+      );
+      prismaMock.clinicalService.update.mockResolvedValue({
+        ...clinicalServiceMock,
+        price,
+      });
+
+      const result = await service.updateClinicalService({ id, price });
+
+      expect(prismaMock.clinicalService.findUnique).toHaveBeenCalledTimes(1);
+      expect(prismaMock.clinicalService.update).toHaveBeenCalledWith({
+        where: { id: clinicalServiceMock.id },
+        data: { price },
+      });
+      expect(result.price).toEqual(price);
+    });
   });
 
   describe('deleteClinicalService', () => {

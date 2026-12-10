@@ -37,7 +37,7 @@ describe('ScheduleConfigService', () => {
       const txMock = {
         scheduleConfig: {
           create: jest.fn().mockResolvedValue(scheduleConfigMock),
-          findUnique: jest.fn().mockResolvedValue(scheduleConfigMock),
+          findUniqueOrThrow: jest.fn().mockResolvedValue(scheduleConfigMock),
         },
         scheduleConfigDay: {
           create: jest.fn().mockResolvedValue({}),
@@ -74,7 +74,7 @@ describe('ScheduleConfigService', () => {
         }),
       );
 
-      expect(txMock.scheduleConfig.findUnique).toHaveBeenCalledWith({
+      expect(txMock.scheduleConfig.findUniqueOrThrow).toHaveBeenCalledWith({
         where: { id: scheduleConfigMock.id },
         include: { days: true },
       });
@@ -224,7 +224,10 @@ describe('ScheduleConfigService', () => {
       );
 
       const validateSpy = jest
-        .spyOn(service as any, 'validateDayUpdate')
+        .spyOn(
+          service as unknown as { validateDayUpdate: () => void },
+          'validateDayUpdate',
+        )
         .mockImplementation(() => {});
 
       const daysToUpdate = scheduleConfigMock.days.map((day) => ({

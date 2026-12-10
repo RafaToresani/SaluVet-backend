@@ -6,19 +6,14 @@ import {
   CallHandler,
 } from '@nestjs/common';
 import { Observable, map } from 'rxjs';
-
-interface ApiResponse<T = any> {
-  success: boolean;
-  data: T;
-  message: string;
-}
+import { ApiResponse } from '../interfaces/api.response';
 
 @Injectable()
 export class ResponseInterceptor implements NestInterceptor {
   intercept(
     context: ExecutionContext,
     next: CallHandler,
-  ): Observable<ApiResponse> {
+  ): Observable<ApiResponse<unknown>> {
     return next.handle().pipe(
       map((data: unknown) => ({
         success: true,
