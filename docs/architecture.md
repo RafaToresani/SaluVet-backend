@@ -74,6 +74,7 @@ src/modules/pets/
 - **Cada módulo es dueño de su dominio:** sus DTOs, responses, mappers, tipos y errores viven adentro del módulo.
 - **Entre módulos:** un módulo usa otro importando su `Module` y el service que exporta. Para componer una respuesta puede importar el mapper y el response de otro módulo (por ejemplo, un turno incluye la mascota y el dueño). No usa sus services internos sin pasar por el `Module`.
 - **`src/config/` es infraestructura:** los módulos pueden usarla, pero `config` no importa de `modules`.
+- **`PrismaService` solo se declara en `PrismaModule`**, que es global y se importa una vez en `AppModule`. Los módulos lo inyectan en sus services sin declararlo en `providers` ni importar `PrismaModule`: declararlo de nuevo crea otro cliente con su propio pool de conexiones.
 
 ## Decisiones
 
@@ -125,6 +126,5 @@ El código actual no cumple la estructura objetivo en estos puntos. No se corrig
 | Nombres de DTO en camelCase y con `Dto.dto`. | `src/modules/pets/dtos/petForCreationDto.dto.ts`, `src/common/utils/pagination/metaQueryDto.dto.ts` | `restructure-module-folders` (a crear) |
 | Nombres de mapper mezclan singular y plural. | `pet.mapper.ts` y `owner.mappers.ts` en `src/common/mappers/` | `restructure-module-folders` (a crear) |
 | `common/interfaces/` en lugar de `common/types/`. | `src/common/interfaces/api.response.ts` | `restructure-module-folders` (a crear) |
-| El seed es un dato, no código compartido, y vive en `common`. | `src/common/seeds/clinical-services.json`, cargado en `src/app.module.ts:75` y copiado por `nest-cli.json` | `restructure-module-folders` (a crear) |
-| `PrismaService` se instancia en 9 módulos: 9 pools de conexiones. | `src/app.module.ts:38`, `src/modules/pets/pets.module.ts:8` y los demás `*.module.ts` | `add-global-prisma-module` (a crear, BUG) |
+| El seed es un dato, no código compartido, y vive en `common`. | `src/common/seeds/clinical-services.json`, cargado en `src/app.module.ts:74` y copiado por `nest-cli.json` | `restructure-module-folders` (a crear) |
 | El envelope no aparece en Swagger y su `message` es un literal fijo. | `src/common/interceptors/response.interceptor.ts:21`; `@ApiResponse` sin `type` en `pets.controller.ts:32` | a decidir |
