@@ -168,8 +168,54 @@ describe('PetsService', () => {
       expect(result.data[0].name).toBe('Buddy');
     });
 
-    it('should return paginated pets with filters', () => {
-      // TODO: test sin assertions, pendiente de completar
+    it('should return paginated pets with filters', async () => {
+      prismaMock.pet.findMany.mockResolvedValue(petsMock);
+      prismaMock.pet.count.mockResolvedValue(6);
+
+      const result = await service.searchPets({
+        searchTerm: 'labrador',
+        page: 2,
+        size: 5,
+        sort: SortOrder.DESC,
+      });
+
+      const expectedWhere = {
+        OR: [
+          { name: { contains: 'labrador' } },
+          { breed: { contains: 'labrador' } },
+          { gender: { equals: 'LABRADOR' } },
+          { species: { equals: 'LABRADOR' } },
+        ],
+      };
+
+      expect(prismaMock.pet.findMany).toHaveBeenCalledWith({
+        where: expectedWhere,
+        skip: 5,
+        take: 5,
+        orderBy: { createdAt: 'desc' },
+      });
+      expect(prismaMock.pet.count).toHaveBeenCalledWith({
+        where: expectedWhere,
+      });
+      expect(result.meta).toEqual({
+        total: 6,
+        page: 2,
+        size: 5,
+        sort: SortOrder.DESC,
+      });
+      expect(result.data).toHaveLength(1);
+    });
+
+    it('should search without filters if searchTerm is only whitespace', async () => {
+      prismaMock.pet.findMany.mockResolvedValue(petsMock);
+      prismaMock.pet.count.mockResolvedValue(1);
+
+      await service.searchPets({ searchTerm: '   ' });
+
+      expect(prismaMock.pet.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({ where: {} }),
+      );
+      expect(prismaMock.pet.count).toHaveBeenCalledWith({ where: {} });
     });
 
     it('should filter pets by searchTerm', async () => {

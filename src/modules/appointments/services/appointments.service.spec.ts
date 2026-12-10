@@ -367,22 +367,61 @@ describe('AppointmentsService', () => {
       );
     });
 
-    it('should reschedule an appointment successfully', () => {
-      // TODO: test sin ejecución ni assertions, pendiente de completar
-      petsServiceMock.getPetById.mockResolvedValue({ id: '1' });
-      usersServiceMock.getUserById.mockResolvedValue({
-        id: '1',
-        role: 'VETERINARIO',
-      });
-      clinicalServicesServiceMock.validateUserCanPerformServices.mockResolvedValue(
-        undefined,
-      );
-      clinicalServicesServiceMock.getClinicalServiceById.mockResolvedValue(
-        clinicalServiceMock,
-      );
+    it('should keep the original startTime if only newDate is provided', async () => {
+      const originalAppointment = { ...appointmentMock, startTime: 600 };
+      const newDate = new Date('2026-01-05');
+      const updatedAppointment = { ...originalAppointment, date: newDate };
+      prismaMock.appointment.findUnique.mockResolvedValue(originalAppointment);
       scheduleConfigServiceMock.getScheduleConfigByVetId.mockResolvedValue(
         scheduleConfigMock,
       );
+      prismaMock.appointment.findMany.mockResolvedValue([]);
+      prismaMock.appointment.update.mockResolvedValue(updatedAppointment);
+      jest
+        .spyOn(service, 'getAppointmentByIdToResponse')
+        .mockResolvedValue(
+          updatedAppointment as unknown as AppointmentResponse,
+        );
+
+      const result = await service.rescheduleAppointment(
+        originalAppointment.id,
+        { newDate },
+      );
+
+      expect(prismaMock.appointment.update).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          where: { id: originalAppointment.id },
+          data: { date: newDate, startTime: 600 },
+        }),
+      );
+      expect(result).toEqual(updatedAppointment);
+    });
+
+    it('should keep the original date if only newStartTime is provided', async () => {
+      const updatedAppointment = { ...appointmentMock, startTime: 600 };
+      prismaMock.appointment.findUnique.mockResolvedValue(appointmentMock);
+      scheduleConfigServiceMock.getScheduleConfigByVetId.mockResolvedValue(
+        scheduleConfigMock,
+      );
+      prismaMock.appointment.findMany.mockResolvedValue([]);
+      prismaMock.appointment.update.mockResolvedValue(updatedAppointment);
+      jest
+        .spyOn(service, 'getAppointmentByIdToResponse')
+        .mockResolvedValue(
+          updatedAppointment as unknown as AppointmentResponse,
+        );
+
+      const result = await service.rescheduleAppointment(appointmentMock.id, {
+        newStartTime: 600,
+      });
+
+      expect(prismaMock.appointment.update).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          where: { id: appointmentMock.id },
+          data: { date: appointmentMock.date, startTime: 600 },
+        }),
+      );
+      expect(result).toEqual(updatedAppointment);
     });
     it('should throw if neither newDate nor newStartTime is provided', async () => {
       await expect(
