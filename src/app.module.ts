@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { UsersModule } from './modules/users/users.module';
-import { PrismaService } from './config/prisma/prisma.service';
+import { PrismaModule } from './config/prisma/prisma.module';
 import configuration from './config/configuration';
 import { UsersService } from './modules/users/services/users.service';
 import { EUserRole } from 'generated/prisma';
@@ -25,6 +25,7 @@ import * as path from 'path';
       envFilePath: '.env',
       load: [configuration],
     }),
+    PrismaModule,
     UsersModule,
     AuthModule,
     OwnersModule,
@@ -35,8 +36,6 @@ import * as path from 'path';
     MedicalRecordsModule,
   ],
   controllers: [],
-  providers: [PrismaService],
-  exports: [PrismaService],
 })
 export class AppModule {
   constructor(
