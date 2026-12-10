@@ -11,7 +11,7 @@
 - [x] 2.1 `app.module.ts:58-60`: reemplazar `configService.get('superAdmin.*')!` por `configService.getOrThrow<string>(...)`. Verificar con `npm run build`.
 - [x] 2.2 `schedule-config.service.ts:62`: reemplazar `findUnique` + `!` por `findUniqueOrThrow` dentro de la transacción y actualizar el `txMock` de su spec. Verificar que `npm test -- schedule-config` pasa.
 - [x] 2.3 `clinical-services.service.ts:58`: correr el chequeo de nombre duplicado solo si viene `name`, y agregar un test unitario de update sin `name` que verifique que no se busca por nombre. Verificar que `npm test -- clinical-services` pasa.
-- [ ] 2.4 Confirmar el bug contra la base de test: con el código anterior, `findUnique({ where: { name: undefined } })` es rechazado por Prisma. Verificar el error con la base de `docker-compose.test.yml` levantada.
+- [x] 2.4 Confirmar el bug contra la base de test: con el código anterior, `findUnique({ where: { name: undefined } })` es rechazado por Prisma. Verificar el error con la base de `docker-compose.test.yml` levantada.
 
 ## 3. Activar las reglas
 
@@ -22,7 +22,7 @@
 ## 4. Validar
 
 - [x] 4.1 `openspec validate enforce-no-any-and-non-null --strict`.
-- [ ] 4.2 Pasos del CI: `npm run lint:check`, `npm run build`, `npm test`, y `npm run test:db:up` → `npm run test:integration` → `npm run test:db:down`.
+- [x] 4.2 Pasos del CI: `npm run lint:check`, `npm run build`, `npm test`, y `npm run test:db:up` → `npm run test:integration` → `npm run test:db:down`.
 - [x] 4.3 `grep -rn "eslint-disable" src test` no muestra nada agregado por el cambio.
 
 ## Workflow follow-up
