@@ -21,12 +21,16 @@ El repo SHALL tener `docs/conventions.md`, en español con términos técnicos e
 `docs/conventions.md` SHALL prohibir `any`, magic strings, non-null assertions (`!`) y comentarios. Para cada una SHALL indicar el enforcement actual del lint y la brecha del código existente.
 
 #### Scenario: Regla sin enforcement
-- **WHEN** el documento prohíbe `any`
-- **THEN** aclara que `@typescript-eslint/no-explicit-any` está en `off` y que activarla es un `[CHORE]` aparte
+- **WHEN** el documento prohíbe magic strings o comentarios
+- **THEN** aclara que ninguna regla de lint los hace cumplir
+
+#### Scenario: Regla con enforcement
+- **WHEN** el documento prohíbe `any` o `!`
+- **THEN** aclara que `@typescript-eslint/no-explicit-any` y `@typescript-eslint/no-non-null-assertion` están en `error` y que no hay brecha
 
 #### Scenario: Brecha explícita
 - **WHEN** el documento prohíbe una regla que el código aún incumple
-- **THEN** cita ejemplos con archivo y línea (`any` en `logger.interceptor.ts:15` y `response.interceptor.ts:10`; mensajes repetidos en `users.service.ts`) y dice que la limpieza es gradual y fuera de este cambio
+- **THEN** cita ejemplos con archivo y línea (p. ej. mensajes repetidos en `users.service.ts`) y dice que la limpieza es gradual y fuera de este cambio
 
 #### Scenario: Reglas en warn
 - **WHEN** el documento menciona `no-floating-promises` y `no-unsafe-argument`
@@ -56,10 +60,3 @@ La regla de barrels SHALL vivir en `docs/conventions.md` (no en #53). Establece 
 #### Scenario: Importar desde otro módulo
 - **WHEN** un archivo importa un símbolo de otro módulo o de `common`
 - **THEN** usa una ruta relativa (`../../common/...`), no `src/...`
-
-### Requirement: Sin cambios fuera de la documentación
-El cambio SHALL NOT modificar `src/` ni `eslint.config.mjs`.
-
-#### Scenario: Diff del cambio
-- **WHEN** se compara la rama con `main`
-- **THEN** solo hay archivos en `docs/`, `AGENTS.md` y `openspec/`
