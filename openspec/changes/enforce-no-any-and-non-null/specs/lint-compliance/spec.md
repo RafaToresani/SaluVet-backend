@@ -27,3 +27,26 @@ Las reglas, severidades y exclusiones de lint SHALL NOT relajarse: un cambio sol
 #### Scenario: Una non-null assertion nueva falla el lint
 - **WHEN** un archivo de `src/` o `test/` usa una non-null assertion (`valor!`)
 - **THEN** `npm run lint:check` termina con código distinto de cero y reporta `@typescript-eslint/no-non-null-assertion`
+
+## MODIFIED Requirements
+
+### Requirement: Comportamiento preservado
+Corregir el lint SHALL NOT cambiar el comportamiento observable de la aplicación ni el resultado de los tests que ya pasaban. La única excepción SHALL ser un bug que el lint expone: el cambio lo documenta en su propuesta y lo cubre con un test.
+
+#### Scenario: Build intacto
+- **WHEN** se ejecuta `npm run build` después de los cambios
+- **THEN** el build termina con éxito
+
+#### Scenario: Tests sin regresiones
+- **WHEN** se ejecuta `npm test` después de los cambios
+- **THEN** todos los tests que pasaban antes siguen pasando (línea base: 203 tests en 12 suites)
+- **AND** las suites que fallaban por otros tickets (#32, #33, #34) no empeoran
+
+#### Scenario: Formato separado de la lógica
+- **WHEN** se revisa el historial del cambio
+- **THEN** el formateo automático está en un commit aparte de las correcciones de tipos y de código sin uso
+
+#### Scenario: Bug expuesto por el lint
+- **WHEN** corregir una regla de lint deja ver un bug, como una non-null assertion sobre un campo opcional
+- **THEN** el arreglo figura en la propuesta del cambio como cambio de comportamiento
+- **AND** un test cubre el caso que antes fallaba

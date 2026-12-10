@@ -6,19 +6,20 @@ Enforcement actual (`eslint.config.mjs`, base `recommendedTypeChecked`):
 
 | Regla | Lint |
 |---|---|
-| `@typescript-eslint/no-explicit-any` | `off` |
+| `@typescript-eslint/no-explicit-any` | `error` |
+| `@typescript-eslint/no-non-null-assertion` | `error` |
 | `@typescript-eslint/no-floating-promises` | `warn` |
 | `@typescript-eslint/no-unsafe-argument` | `warn` |
-| Non-null assertions, magic strings, comentarios, imports con alias | sin regla |
+| Magic strings, comentarios, imports con alias | sin regla |
 
 ## Tipos
 
 - **Prohibido `any`.** Usar el tipo real, un genérico o `unknown`.
-  - Enforcement: ninguno (`no-explicit-any` en `off`). Está documentada, no se hace cumplir. Activarla y limpiar los casos es el [#56](https://github.com/RafaToresani/SaluVet-backend/issues/56).
-  - Brecha: `src/common/interceptors/logger.interceptor.ts:15`, `src/common/interceptors/response.interceptor.ts:10` y, en specs, `src/modules/schedule/services/schedule-config.service.spec.ts:227`.
+  - Enforcement: `no-explicit-any` en `error`, también en specs. Para acceder a un miembro privado en un test, castear a un tipo concreto (`service as unknown as { metodo: () => void }`), no a `any`.
+  - Brecha: ninguna.
 - **Prohibidas las non-null assertions (`!`).** Resolver el caso `null` con una guarda o una excepción.
-  - Enforcement: ninguno (`no-non-null-assertion` no está en `recommendedTypeChecked`); se activa en [#56](https://github.com/RafaToresani/SaluVet-backend/issues/56).
-  - Brecha: ninguna detectada en `src/`.
+  - Enforcement: `no-non-null-assertion` en `error`. Alternativas: `configService.getOrThrow`, `findUniqueOrThrow` de Prisma o una guarda explícita.
+  - Brecha: ninguna.
 - Las promesas se esperan o se manejan (`no-floating-promises`, `warn`); los argumentos no tipados se evitan (`no-unsafe-argument`, `warn`). Los `warn` no frenan el CI, pero no se agregan nuevos.
 - Los valores de dominio se tipan con los enums de Prisma (ver Magic strings).
 

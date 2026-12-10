@@ -55,9 +55,9 @@ export class AppModule {
     if (superAdmin) return;
 
     const superAdminRequest: RegisterDto = {
-      name: this.configService.get('superAdmin.name')!,
-      email: this.configService.get('superAdmin.email')!,
-      password: this.configService.get('superAdmin.password')!,
+      name: this.configService.getOrThrow<string>('superAdmin.name'),
+      email: this.configService.getOrThrow<string>('superAdmin.email'),
+      password: this.configService.getOrThrow<string>('superAdmin.password'),
       role: EUserRole.SUPERADMIN,
     };
 

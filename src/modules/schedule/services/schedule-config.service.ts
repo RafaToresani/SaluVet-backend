@@ -54,12 +54,10 @@ export class ScheduleConfigService {
         daysData.map((day) => tx.scheduleConfigDay.create({ data: day })),
       );
 
-      const fullScheduleConfig = await tx.scheduleConfig.findUnique({
+      return tx.scheduleConfig.findUniqueOrThrow({
         where: { id: scheduleConfig.id },
         include: { days: true },
       });
-
-      return fullScheduleConfig!;
     });
   }
 

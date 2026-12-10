@@ -55,11 +55,13 @@ export class ClinicalServicesService {
       throw new BadRequestException('El servicio no existe');
     }
 
-    const existsByName = await this.getClinicalServiceByName(request.name!);
-    if (existsByName && existsByName.id !== request.id) {
-      throw new BadRequestException(
-        'El nombre del servicio no está disponible',
-      );
+    if (request.name !== undefined) {
+      const existsByName = await this.getClinicalServiceByName(request.name);
+      if (existsByName && existsByName.id !== request.id) {
+        throw new BadRequestException(
+          'El nombre del servicio no está disponible',
+        );
+      }
     }
 
     const dataToUpdate: Partial<ClinicalService> = {};

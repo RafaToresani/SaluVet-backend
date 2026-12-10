@@ -12,7 +12,7 @@ import { finalize, Observable } from 'rxjs';
 export class LoggingInterceptor implements NestInterceptor {
   private logger = new Logger('HTTP');
 
-  intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
+  intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {
     const req = context.switchToHttp().getRequest<Request>();
     const method = req.method;
     const url = req.url;
