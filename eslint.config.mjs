@@ -4,6 +4,39 @@ import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+const ALLOWED_COMMENT_DIRECTIVES = [
+  /^eslint-disable/,
+  /^eslint-enable/,
+  /^@ts-expect-error/,
+  /^\/\s*<reference\b/,
+];
+
+const noCommentsRule = {
+  meta: {
+    type: 'suggestion',
+    messages: {
+      noComments:
+        'Comments are not allowed: express intent through names and structure.',
+    },
+    schema: [],
+  },
+  create(context) {
+    return {
+      Program() {
+        for (const comment of context.sourceCode.getAllComments()) {
+          const text = comment.value.trimStart();
+          if (
+            ALLOWED_COMMENT_DIRECTIVES.some((pattern) => pattern.test(text))
+          ) {
+            continue;
+          }
+          context.report({ loc: comment.loc, messageId: 'noComments' });
+        }
+      },
+    };
+  },
+};
+
 export default tseslint.config(
   {
     ignores: ['eslint.config.mjs'],
@@ -26,11 +59,15 @@ export default tseslint.config(
     },
   },
   {
+    plugins: {
+      local: { rules: { 'no-comments': noCommentsRule } },
+    },
     rules: {
+      'local/no-comments': 'error',
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-non-null-assertion': 'error',
       '@typescript-eslint/no-floating-promises': 'warn',
-      '@typescript-eslint/no-unsafe-argument': 'warn'
+      '@typescript-eslint/no-unsafe-argument': 'warn',
     },
   },
 );

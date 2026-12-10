@@ -4,12 +4,12 @@ Línea base de `npm test`: 286 tests en 17 suites, todos en verde.
 
 ## 1. Regla y limpieza de `src/`
 
-- [ ] 1.1 En `eslint.config.mjs`, agregar el plugin inline `local` con la regla `no-comments` (recorre `sourceCode.getAllComments()` y exceptúa `eslint-disable*`, `eslint-enable`, `@ts-expect-error` y `/// <reference`) y activarla en `error`. Verificar que `npm run lint:check` falla y lista los comentarios actuales como inventario.
-- [ ] 1.2 Probar el sensor: en un archivo temporal de `src/`, confirmar que `//`, `/* */` y `/** */` fallan y que `// eslint-disable-next-line` y `// @ts-expect-error` no. Borrar el archivo y verificar que `git status` no lo deja.
-- [ ] 1.3 Borrar las cabeceras con la ruta (`auth.guard.ts`, `roles.guard.ts`, `response.interceptor.ts`, `swagger-custom.ts`, `jwt.strategy.ts`) y los comentarios explicativos (`http-exception.filter.ts:33`, `schedule-config.service.ts:31` y `:40`). Verificar que `npx eslint` sobre esos archivos no reporta `local/no-comments`.
-- [ ] 1.4 Borrar los comentarios al final de una línea de `swagger-custom.ts`, `appointments.service.ts:483-489`, `auth.module.ts:9` y `:28` y `appointmentForCreationDto.dto.ts:90`, y el JSDoc de `authenticated-request.ts:4`. Verificar con `npx eslint` sobre esos archivos.
-- [ ] 1.5 Borrar el código comentado de `register` en `auth.controller.ts` y `auth.service.ts`, y los imports que queden sin uso. Verificar con `npm run build`.
-- [ ] 1.6 Correr `npx prettier --write` sobre los archivos tocados. Verificar que `npx eslint "src/**/*.ts" --ignore-pattern "**/*.spec.ts"` termina en cero.
+- [x] 1.1 En `eslint.config.mjs`, agregar el plugin inline `local` con la regla `no-comments` (recorre `sourceCode.getAllComments()` y exceptúa `eslint-disable*`, `eslint-enable`, `@ts-expect-error` y `/// <reference`) y activarla en `error`. Verificar que `npm run lint:check` falla y lista los comentarios actuales como inventario.
+- [x] 1.2 Probar el sensor: en un archivo temporal de `src/`, confirmar que `//`, `/* */` y `/** */` fallan y que `// eslint-disable-next-line` y `// @ts-expect-error` no. Borrar el archivo y verificar que `git status` no lo deja.
+- [x] 1.3 Borrar las cabeceras con la ruta (`auth.guard.ts`, `roles.guard.ts`, `response.interceptor.ts`, `swagger-custom.ts`, `jwt.strategy.ts`) y los comentarios explicativos (`http-exception.filter.ts:33`, `schedule-config.service.ts:31` y `:40`). Verificar que `npx eslint` sobre esos archivos no reporta `local/no-comments`.
+- [x] 1.4 Borrar los comentarios al final de una línea de `swagger-custom.ts`, `appointments.service.ts:483-489`, `auth.module.ts:9` y `:28` y `appointmentForCreationDto.dto.ts:90`, y el JSDoc de `authenticated-request.ts:4`. Verificar con `npx eslint` sobre esos archivos.
+- [x] 1.5 Borrar el código comentado de `register` en `auth.controller.ts` y `auth.service.ts`, y los imports que queden sin uso. Verificar con `npm run build`.
+- [x] 1.6 Correr `npx prettier --write` sobre los archivos tocados. Verificar que `npx eslint "src/**/*.ts" --ignore-pattern "**/*.spec.ts"` termina en cero.
 
 ## 2. Limpieza de specs y tests de integración
 

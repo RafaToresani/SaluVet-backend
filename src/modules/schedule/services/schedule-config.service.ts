@@ -28,7 +28,6 @@ export class ScheduleConfigService {
   ) {}
 
   async initializeScheduleConfig(vetId: string): Promise<ScheduleConfig> {
-    // Primero chequeamos si existe
     const existingConfig = await this.prisma.scheduleConfig.findUnique({
       where: { vetId },
     });
@@ -37,7 +36,6 @@ export class ScheduleConfigService {
       throw new BadRequestException('El horario ya existe');
     }
 
-    // Si no existe, hacemos la transacción para crear
     return this.prisma.$transaction(async (tx) => {
       const scheduleConfig = await tx.scheduleConfig.create({
         data: { vetId },

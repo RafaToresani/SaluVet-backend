@@ -13,12 +13,4 @@ export class AuthController {
   async login(@Body() loginDto: LoginDto): Promise<AuthResponse> {
     return this.authService.login(loginDto);
   }
-
-  /*   @Post('register')
-  @ApiBearerAuth('JWT-auth')
-  @UseGuards(JwtAuthGuard)
-  @Roles(EUserRole.SUPERADMIN)
-  async register(@Body() registerDto: RegisterDto): Promise<UserResponse>{
-    return this.authService.register(registerDto);
-  } */
 }

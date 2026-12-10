@@ -480,13 +480,13 @@ export class AppointmentsService {
 
   private getWeekDay(date: Date): EWeekDay {
     const jsToEWeekDayMap = [
-      EWeekDay.DOMINGO, // 0
-      EWeekDay.LUNES, // 1
-      EWeekDay.MARTES, // 2
-      EWeekDay.MIERCOLES, // 3
-      EWeekDay.JUEVES, // 4
-      EWeekDay.VIERNES, // 5
-      EWeekDay.SABADO, // 6
+      EWeekDay.DOMINGO,
+      EWeekDay.LUNES,
+      EWeekDay.MARTES,
+      EWeekDay.MIERCOLES,
+      EWeekDay.JUEVES,
+      EWeekDay.VIERNES,
+      EWeekDay.SABADO,
     ];
 
     const eWeekDay = jsToEWeekDayMap[date.getDay()];

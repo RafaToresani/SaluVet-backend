@@ -87,7 +87,7 @@ export class AppointmentForCreationDto {
 
   @ApiProperty({
     description: 'hora de inicio de la cita en minutos',
-    example: 600, // en minutos
+    example: 600,
   })
   @IsNotEmpty()
   @IsNumber({}, { message: 'La hora de inicio debe ser un número' })
