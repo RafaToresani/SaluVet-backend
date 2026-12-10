@@ -13,11 +13,11 @@ Línea base de `npm test`: 286 tests en 17 suites, todos en verde.
 
 ## 2. Limpieza de specs y tests de integración
 
-- [ ] 2.1 `appointments.service.spec.ts`: pasar las horas en minutos a constantes con nombre, reemplazar el comentario del congelamiento de `Date` por un nombre que lo explique y borrar el resto. Verificar que `npm test -- appointments.service` pasa con la misma cantidad de tests.
-- [ ] 2.2 `schedule-config.service.spec.ts`: pasar `8 // 8 AM`, `480 // 8 * 60` y similares a valores con nombre o calculados (`8 * 60`). Verificar que `npm test -- schedule-config` pasa.
-- [ ] 2.3 Borrar los comentarios de `clinical-services`, `medical-records`, `owners`, `pets`, `users.service` y `users.controller` (`*.spec.ts`). Donde un comentario indica qué llamada cubre un `mockResolvedValueOnce`, renombrar el mock si hace falta. Verificar que `npm test` da 286 tests en verde.
-- [ ] 2.4 `test/integration/test-env.ts` y `helpers/test-app.ts`: borrar los JSDoc y renombrar una función solo si su nombre no alcanza. Verificar con `npm run build` y con `npm run test:db:up` → `npm run test:integration` → `npm run test:db:down`.
-- [ ] 2.5 Correr `npx prettier --write` sobre los archivos tocados. Verificar que `npm run lint:check` termina en cero, sin errores ni warnings.
+- [x] 2.1 `appointments.service.spec.ts`: pasar las horas en minutos a constantes con nombre, reemplazar el comentario del congelamiento de `Date` por un nombre que lo explique y borrar el resto. Verificar que `npm test -- appointments.service` pasa con la misma cantidad de tests.
+- [x] 2.2 `schedule-config.service.spec.ts`: pasar `8 // 8 AM`, `480 // 8 * 60` y similares a valores con nombre o calculados (`8 * 60`). Verificar que `npm test -- schedule-config` pasa.
+- [x] 2.3 Borrar los comentarios de `clinical-services`, `medical-records`, `owners`, `pets`, `users.service` y `users.controller` (`*.spec.ts`). Donde un comentario indica qué llamada cubre un `mockResolvedValueOnce`, renombrar el mock si hace falta. Verificar que `npm test` da 286 tests en verde.
+- [x] 2.4 `test/integration/test-env.ts` y `helpers/test-app.ts`: borrar los JSDoc y renombrar una función solo si su nombre no alcanza. Verificar con `npm run build` y con `npm run test:db:up` → `npm run test:integration` → `npm run test:db:down`.
+- [x] 2.5 Correr `npx prettier --write` sobre los archivos tocados. Verificar que `npm run lint:check` termina en cero, sin errores ni warnings.
 
 ## 3. Documentación
 

@@ -1,8 +1,8 @@
 import { execSync } from 'child_process';
-import { applyTestEnv, assertTestDatabase } from './test-env';
+import { applyTestEnvDefaults, assertTestDatabase } from './test-env';
 
 export default function globalSetup(): void {
-  applyTestEnv();
+  applyTestEnvDefaults();
   assertTestDatabase();
   execSync('npx prisma migrate deploy', {
     stdio: 'inherit',

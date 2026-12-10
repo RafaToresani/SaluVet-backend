@@ -15,10 +15,6 @@ export async function createTestApp(): Promise<INestApplication<App>> {
   return app;
 }
 
-/**
- * Truncates every table except the Prisma migrations table and runs the
- * application seed again, leaving the database in its initial known state.
- */
 export async function resetDatabase(app: INestApplication<App>): Promise<void> {
   const prisma = app.get(PrismaService);
   const tables = await prisma.$queryRaw<{ name: string }[]>`

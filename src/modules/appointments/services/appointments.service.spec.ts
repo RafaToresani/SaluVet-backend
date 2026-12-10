@@ -24,17 +24,25 @@ import {
   ScheduleConfigDay,
 } from 'generated/prisma';
 
-// Los tests usan fechas fijas de 2026: se congela solo `Date`, en una fecha
-// anterior a todas ellas, para que las validaciones de "no en el pasado"
-// no dependan del día en que se ejecuta la suite.
-const FIXED_NOW = new Date('2025-06-01T12:00:00Z');
+const NOW_BEFORE_ALL_TEST_DATES = new Date('2025-06-01T12:00:00Z');
+const THURSDAY = new Date('2026-01-01');
+const KNOWN_SUNDAY = new Date('2023-08-06T00:00:00Z');
+
+const minutesOfDay = (hours: number, minutes = 0): number =>
+  hours * 60 + minutes;
+const EIGHT_AM = minutesOfDay(8);
+const TEN_AM = minutesOfDay(10);
+const TEN_THIRTY_AM = minutesOfDay(10, 30);
+const ELEVEN_AM = minutesOfDay(11);
+const SIX_PM = minutesOfDay(18);
+const ONE_HOUR = 60;
 
 describe('AppointmentsService', () => {
   let service: AppointmentsService;
 
   beforeAll(() => {
     jest.useFakeTimers({
-      now: FIXED_NOW,
+      now: NOW_BEFORE_ALL_TEST_DATES,
       doNotFake: [
         'hrtime',
         'nextTick',
@@ -298,18 +306,14 @@ describe('AppointmentsService', () => {
   });
   describe('rescheduleAppointment', () => {
     it('should reschedule appointment successfully', async () => {
-      // Mock turno original
       prismaMock.appointment.findUnique.mockResolvedValue(appointmentMock);
 
-      // Mock config de agenda
       scheduleConfigServiceMock.getScheduleConfigByVetId.mockResolvedValue(
         scheduleConfigMock,
       );
 
-      // Mock solapamiento (no hay otros turnos)
       prismaMock.appointment.findMany.mockResolvedValue([]);
 
-      // Mock actualización
       const updatedAppointment = {
         ...appointmentMock,
         date: new Date('2026-01-02'),
@@ -318,7 +322,6 @@ describe('AppointmentsService', () => {
 
       prismaMock.appointment.update.mockResolvedValue(updatedAppointment);
 
-      // Mock de getAppointmentByIdToResponse
       const getAppointmentByIdToResponseSpy = jest
         .spyOn(service, 'getAppointmentByIdToResponse')
         .mockResolvedValue(
@@ -466,37 +469,34 @@ describe('AppointmentsService', () => {
       ).rejects.toThrow('Configuración de agenda no encontrada');
     });
     it('should throw if appointment overlaps with another', async () => {
-      // Turno original (válido)
       prismaMock.appointment.findUnique.mockResolvedValue({
         ...appointmentMock,
-        startTime: 600, // 10:00
-        duration: 60,
-        date: new Date('2026-01-01'),
+        startTime: TEN_AM,
+        duration: ONE_HOUR,
+        date: THURSDAY,
       });
 
-      // Agenda con disponibilidad suficiente
       scheduleConfigServiceMock.getScheduleConfigByVetId.mockResolvedValue({
         ...scheduleConfigMock,
         days: scheduleConfigMock.days.map((day: ScheduleConfigDay) =>
-          day.weekday === service['getWeekDay'](new Date('2026-01-01'))
-            ? { ...day, startTime: 480, endTime: 1080, isActive: true } // 08:00 - 18:00
+          day.weekday === service['getWeekDay'](THURSDAY)
+            ? { ...day, startTime: EIGHT_AM, endTime: SIX_PM, isActive: true }
             : day,
         ),
       });
 
-      // Otro turno que se solapa con el nuevo horario propuesto (10:00-11:00)
       prismaMock.appointment.findMany.mockResolvedValue([
         {
           id: 'otro-turno',
-          startTime: 630, // 10:30
-          duration: 60, // hasta las 11:30
+          startTime: TEN_THIRTY_AM,
+          duration: ONE_HOUR,
         },
       ]);
 
       await expect(
         service.rescheduleAppointment(appointmentMock.id, {
-          newDate: new Date('2026-01-01'),
-          newStartTime: 600, // 10:00
+          newDate: THURSDAY,
+          newStartTime: TEN_AM,
         }),
       ).rejects.toThrow(
         'Ya existe un turno que se solapa con el horario solicitado',
@@ -714,7 +714,7 @@ describe('AppointmentsService', () => {
 
     it('should throw NotFoundException if no appointments found', async () => {
       petsServiceMock.getPetById.mockResolvedValue({ id: petId });
-      prismaMock.appointment.findMany.mockResolvedValue(null); // este caso aplica si findMany retorna null (aunque normalmente devuelve array vacío)
+      prismaMock.appointment.findMany.mockResolvedValue(null);
       await expect(service.getAppointmentsByPetId(petId)).rejects.toThrow(
         'No se encontraron citas para esta mascota',
       );
@@ -786,7 +786,7 @@ describe('AppointmentsService', () => {
 
   describe('validateAvailability', () => {
     it('should pass validation if all conditions are met', () => {
-      const date = new Date('2026-01-01'); // Jueves
+      const date = THURSDAY;
       const startTime = 600;
       const duration = 60;
 
@@ -801,8 +801,8 @@ describe('AppointmentsService', () => {
     });
 
     it('should throw NotFoundException if dayConfig is not found', () => {
-      const date = new Date('2026-01-01'); // Jueves
-      const weekday = service['getWeekDay'](date); // Debería ser JUEVES (4)
+      const date = THURSDAY;
+      const weekday = service['getWeekDay'](date);
 
       const customConfig = {
         ...scheduleConfigMock,
@@ -815,7 +815,7 @@ describe('AppointmentsService', () => {
     });
 
     it('should throw BadRequestException if day is inactive', () => {
-      const date = new Date('2026-01-01'); // Jueves
+      const date = THURSDAY;
       const weekday = service['getWeekDay'](date);
 
       const config = {
@@ -862,12 +862,11 @@ describe('AppointmentsService', () => {
 
     it('should throw if new appointment overlaps with an existing one', async () => {
       prismaMock.appointment.findMany.mockResolvedValue([
-        { startTime: 600, duration: 60 }, // 10:00 - 11:00
+        { startTime: TEN_AM, duration: ONE_HOUR },
       ]);
 
-      // New appointment from 10:30 to 11:30 overlaps
       await expect(
-        service['validateNoOverlap'](vetId, date, 630, duration),
+        service['validateNoOverlap'](vetId, date, TEN_THIRTY_AM, duration),
       ).rejects.toThrow(
         'Ya existe un turno que se solapa con el horario solicitado',
       );
@@ -875,23 +874,21 @@ describe('AppointmentsService', () => {
 
     it('should pass if new appointment is just after existing one', async () => {
       prismaMock.appointment.findMany.mockResolvedValue([
-        { startTime: 600, duration: 60 }, // 10:00 - 11:00
+        { startTime: TEN_AM, duration: ONE_HOUR },
       ]);
 
-      // New appointment from 11:00 to 12:00 no overlap
       await expect(
-        service['validateNoOverlap'](vetId, date, 660, duration),
+        service['validateNoOverlap'](vetId, date, ELEVEN_AM, duration),
       ).resolves.not.toThrow();
     });
 
     it('should pass if new appointment is just before existing one', async () => {
       prismaMock.appointment.findMany.mockResolvedValue([
-        { startTime: 660, duration: 60 }, // 11:00 - 12:00
+        { startTime: ELEVEN_AM, duration: ONE_HOUR },
       ]);
 
-      // New appointment from 10:00 to 11:00 no overlap
       await expect(
-        service['validateNoOverlap'](vetId, date, 600, duration),
+        service['validateNoOverlap'](vetId, date, TEN_AM, duration),
       ).resolves.not.toThrow();
     });
   });
@@ -910,13 +907,9 @@ describe('AppointmentsService', () => {
       ];
 
       daysJs.forEach((jsDay, index) => {
-        // Construir fecha arbitraria que tenga getDay() === jsDay
-        // Por ejemplo, 2023-08-06 es domingo (0)
-        const baseDate = new Date('2023-08-06T00:00:00Z');
-        const testDate = new Date(baseDate);
-        // Ajustamos días para tener el día correcto (mod 7)
+        const testDate = new Date(KNOWN_SUNDAY);
         testDate.setDate(
-          baseDate.getDate() + ((jsDay + 7 - baseDate.getDay()) % 7),
+          KNOWN_SUNDAY.getDate() + ((jsDay + 7 - KNOWN_SUNDAY.getDay()) % 7),
         );
 
         const result = service['getWeekDay'](testDate);
@@ -926,7 +919,7 @@ describe('AppointmentsService', () => {
   });
   describe('getAppointmentById', () => {
     it('should return appointment if found', async () => {
-      const appointmentMock = { id: '1', date: new Date(), startTime: 600 }; // tu mock básico
+      const appointmentMock = { id: '1', date: new Date(), startTime: 600 };
 
       prismaMock.appointment.findUnique.mockResolvedValue(appointmentMock);
 

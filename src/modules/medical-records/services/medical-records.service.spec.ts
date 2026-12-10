@@ -169,7 +169,7 @@ describe('MedicalRecordsService', () => {
     });
 
     it('should keep existing fields if no updates are provided', async () => {
-      const partialDto = { id: '1' }; // Sin diagnosis, treatment, notes
+      const partialDto = { id: '1' };
       const record = {
         ...medicalRecordsMock,
         vetId,
@@ -355,7 +355,7 @@ describe('MedicalRecordsService', () => {
       prismaMock.vaccines.findUnique.mockResolvedValue(vaccineMock);
       prismaMock.vaccines.update.mockResolvedValue(vaccineMock);
 
-      const partialDto = { id: vaccineId }; // sin name ni description
+      const partialDto = { id: vaccineId };
 
       await expect(
         service.updateVaccine(userId, partialDto),

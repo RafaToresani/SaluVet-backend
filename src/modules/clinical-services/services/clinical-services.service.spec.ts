@@ -31,12 +31,16 @@ describe('ClinicalServicesService', () => {
 
   describe('createClinicalService', () => {
     it('should create a clinical service', async () => {
-      prismaMock.clinicalService.findUnique.mockResolvedValueOnce(null); // Para getClinicalServiceByName
+      const serviceWithSameName = null;
+      const createdServiceById = clinicalServiceMock;
+      prismaMock.clinicalService.findUnique.mockResolvedValueOnce(
+        serviceWithSameName,
+      );
       prismaMock.clinicalService.create.mockResolvedValue(clinicalServiceMock);
       prismaMock.clinicalService.findUnique.mockResolvedValueOnce(
-        clinicalServiceMock,
-      ); // Para getClinicalServiceById
-      prismaMock.user.findMany.mockResolvedValue([]); // No importa, pero lo necesita
+        createdServiceById,
+      );
+      prismaMock.user.findMany.mockResolvedValue([]);
       prismaMock.userClinicalService.createMany.mockResolvedValue({ count: 0 });
 
       const result = await service.createClinicalService(
@@ -55,7 +59,7 @@ describe('ClinicalServicesService', () => {
     it('should throw an error if the service already exists', async () => {
       prismaMock.clinicalService.findUnique.mockResolvedValue(
         clinicalServiceMock,
-      ); // Simula que ya existe
+      );
 
       await expect(
         service.createClinicalService(createClinicalServiceDtoMock),
@@ -102,9 +106,11 @@ describe('ClinicalServicesService', () => {
 
   describe('updateClinicalService', () => {
     it('should update the clinical service correctly', async () => {
+      const serviceById = clinicalServiceMock;
+      const serviceWithSameName = null;
       prismaMock.clinicalService.findUnique
-        .mockResolvedValueOnce(clinicalServiceMock) // getClinicalServiceById
-        .mockResolvedValueOnce(null); // getClinicalServiceByName
+        .mockResolvedValueOnce(serviceById)
+        .mockResolvedValueOnce(serviceWithSameName);
 
       prismaMock.clinicalService.update.mockResolvedValue({
         ...clinicalServiceMock,
@@ -125,7 +131,7 @@ describe('ClinicalServicesService', () => {
     });
 
     it('should throw if service does not exist', async () => {
-      prismaMock.clinicalService.findUnique.mockResolvedValue(null); // getClinicalServiceById
+      prismaMock.clinicalService.findUnique.mockResolvedValue(null);
 
       await expect(
         service.updateClinicalService(updateClinicalServiceDtoMock),
@@ -133,9 +139,14 @@ describe('ClinicalServicesService', () => {
     });
 
     it('should throw if service name is already taken by another', async () => {
+      const serviceById = clinicalServiceMock;
+      const otherServiceWithSameName = {
+        ...clinicalServiceMock,
+        id: 'otro-id',
+      };
       prismaMock.clinicalService.findUnique
-        .mockResolvedValueOnce(clinicalServiceMock) // getClinicalServiceById
-        .mockResolvedValueOnce({ ...clinicalServiceMock, id: 'otro-id' }); // getClinicalServiceByName
+        .mockResolvedValueOnce(serviceById)
+        .mockResolvedValueOnce(otherServiceWithSameName);
 
       await expect(
         service.updateClinicalService(updateClinicalServiceDtoMock),
@@ -270,7 +281,7 @@ describe('ClinicalServicesService', () => {
           if (
             where.userId_clinicalServiceId.clinicalServiceId === 'service-2'
           ) {
-            return Promise.resolve(null); // simulamos que no existe
+            return Promise.resolve(null);
           }
           return Promise.resolve({
             ...userClinicalServiceMock,

@@ -74,7 +74,6 @@ describe('OwnersService', () => {
 
       const result = await service.searchOwners(metaQueryDtoMock);
 
-      // Como no mockeamos el mapper, usamos directamente el resultado mapeado:
       const expectedData = [ownerToResponseWithPets(ownerMock, ownerMock.pets)];
 
       expect(result.data).toEqual(expectedData);

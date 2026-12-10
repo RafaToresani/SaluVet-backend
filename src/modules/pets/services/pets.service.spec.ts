@@ -139,7 +139,7 @@ describe('PetsService', () => {
     const petsMock = [petMock];
 
     beforeEach(() => {
-      jest.clearAllMocks(); // opcional, para limpiar llamadas anteriores
+      jest.clearAllMocks();
     });
 
     it('should return paginated pets without filters', async () => {

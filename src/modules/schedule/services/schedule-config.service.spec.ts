@@ -48,9 +48,11 @@ describe('ScheduleConfigService', () => {
         (fn: (tx: typeof txMock) => unknown) => fn(txMock),
       );
 
+      const startHour = 8;
+      const endHour = 18;
       configServiceMock.get = jest.fn((key) => {
-        if (key === 'scheduleConfig.startTime') return 8; // 8 AM
-        if (key === 'scheduleConfig.endTime') return 18; // 6 PM
+        if (key === 'scheduleConfig.startTime') return startHour;
+        if (key === 'scheduleConfig.endTime') return endHour;
         return null;
       });
 
@@ -68,8 +70,8 @@ describe('ScheduleConfigService', () => {
         expect.objectContaining({
           data: expect.objectContaining({
             scheduleId: scheduleConfigMock.id,
-            startTime: 480, // 8 * 60
-            endTime: 1080, // 18 * 60
+            startTime: startHour * 60,
+            endTime: endHour * 60,
           }) as Record<string, unknown>,
         }),
       );
