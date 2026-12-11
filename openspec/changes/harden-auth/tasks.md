@@ -9,8 +9,8 @@ Línea base: `npm test` con 287 tests en 18 suites, y `npm run test:integration`
 
 ## 2. Refresh tokens
 
-- [ ] 2.1 Crear `auth/services/refresh-tokens.service.ts` con emitir, rotar (atómico, con detección de reuso que revoca la familia) y revocar. Registrarlo en `AuthModule`. Sumar `refreshToken` a `test/mocks/prisma.mock.ts` y un mock del servicio en `test/mocks/auth/`.
-- [ ] 2.2 Escribir `refresh-tokens.service.spec.ts`: emisión (se guarda el hash, no el valor), rotación vigente, vencido, revocado, desconocido, reuso que revoca la familia, reclamo perdido en una carrera, y revocación. Verificar con `npm test` (línea base más los tests nuevos).
+- [x] 2.1 Crear `auth/services/refresh-tokens.service.ts` con emitir, rotar (atómico, con detección de reuso que revoca la familia) y revocar. Registrarlo en `AuthModule`. Sumar `refreshToken` a `test/mocks/prisma.mock.ts` y un mock del servicio en `test/mocks/auth/`.
+- [x] 2.2 Escribir `refresh-tokens.service.spec.ts`: emisión (se guarda el hash, no el valor), rotación vigente, vencido, revocado, desconocido, reuso que revoca la familia, reclamo perdido en una carrera, y revocación. Verificar con `npm test` (línea base más los tests nuevos).
 
 ## 3. AuthService, controller y DTOs
 

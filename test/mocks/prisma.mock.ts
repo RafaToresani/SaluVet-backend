@@ -83,6 +83,11 @@ export const prismaMock = {
     delete: jest.fn(),
     count: jest.fn(),
   },
+  refreshToken: {
+    create: jest.fn(),
+    findUnique: jest.fn(),
+    updateMany: jest.fn(),
+  },
   $transaction: jest.fn(),
 };
 
