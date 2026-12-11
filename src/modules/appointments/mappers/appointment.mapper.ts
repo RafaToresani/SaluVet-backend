@@ -4,11 +4,11 @@ import {
   Owner,
   Pet,
   User,
-} from '../../../generated/prisma';
-import { AppointmentResponse } from '../../modules/appointments/dtos/appointment.response';
-import { ownerToResponse } from './owner.mappers';
-import { petToPetResponse } from './pet.mapper';
-import { clinicalServiceToClinicalServiceResponse } from './clinical-service.mappers';
+} from '../../../../generated/prisma';
+import { AppointmentResponse } from '../dtos/appointment.response';
+import { ownerToResponse } from '../../owners/mappers/owner.mapper';
+import { petToPetResponse } from '../../pets/mappers/pet.mapper';
+import { clinicalServiceToClinicalServiceResponse } from '../../clinical-services/mappers/clinical-service.mapper';
 
 export function appointmentToAppointmentResponse(
   appointment: Appointment & {

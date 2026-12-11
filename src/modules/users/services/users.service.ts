@@ -11,7 +11,7 @@ import { PrismaService } from '../../../config/prisma/prisma.service';
 import * as bcrypt from 'bcrypt';
 import { RegisterDto } from '../../auth/dtos/register.dto';
 import { UserResponse } from '../dto/user.response';
-import { userToUserResponse } from '../../../common/mappers/user.mapper';
+import { userToUserResponse } from '../mappers/user.mapper';
 import { UserForUpdateDto } from '../dto/userForUpdateDto.dto';
 import { UpdatePasswordDto } from '../dto/updatePasswordDto.dto';
 import { UserForUpdateDtoBySuperAdminDto } from '../dto/userForUpdateDtoBySuperAdminDto.dto';

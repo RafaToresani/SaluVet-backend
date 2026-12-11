@@ -22,7 +22,7 @@ import {
 import { ClinicalServicesService } from '../../clinical-services/services/clinical-services.service';
 import { ScheduleConfigService } from '../../schedule/services/schedule-config.service';
 import { AppointmentResponse } from '../dtos/appointment.response';
-import { appointmentToAppointmentResponse } from '../../../common/mappers/appointments.mappers';
+import { appointmentToAppointmentResponse } from '../mappers/appointment.mapper';
 import { RescheduleAppointmentDto } from '../dtos/rescheduleAppointmentDto.dto';
 
 @Injectable()

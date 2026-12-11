@@ -1,5 +1,5 @@
-import { ClinicalService } from '../../../generated/prisma';
-import { ClinicalServiceResponse } from '../../modules/clinical-services/dto/clinical-service.response';
+import { ClinicalService } from '../../../../generated/prisma';
+import { ClinicalServiceResponse } from '../dto/clinical-service.response';
 
 export function clinicalServiceToClinicalServiceResponse(
   request: ClinicalService,

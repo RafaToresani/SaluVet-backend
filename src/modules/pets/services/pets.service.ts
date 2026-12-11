@@ -7,7 +7,7 @@ import {
   Pet,
   Prisma,
 } from '../../../../generated/prisma';
-import { petToPetResponse } from '../../../common/mappers/pet.mapper';
+import { petToPetResponse } from '../mappers/pet.mapper';
 import { PetResponse } from '../dtos/pet.response';
 import { PetForUpdateDto } from '../dtos/petForUpdateDto.dto';
 import {

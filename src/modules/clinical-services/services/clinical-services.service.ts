@@ -3,7 +3,7 @@ import { PrismaService } from '../../../config/prisma/prisma.service';
 import { ClinicalServiceForCreationDto } from '../dto/clinicalServiceForCreationDto.dto';
 import { ClinicalServiceResponse } from '../dto/clinical-service.response';
 import { ClinicalService, EUserRole } from '../../../../generated/prisma';
-import { clinicalServiceToClinicalServiceResponse } from '../../../common/mappers/clinical-service.mappers';
+import { clinicalServiceToClinicalServiceResponse } from '../mappers/clinical-service.mapper';
 import { ClinicalServiceForUpdateDto } from '../dto/clinicalServiceForUpdateDto.dto';
 
 @Injectable()

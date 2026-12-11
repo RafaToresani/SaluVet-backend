@@ -19,7 +19,7 @@ import { RolesGuard } from '../../../common/guards/roles.guard';
 import { Roles } from '../../../common/decorators/role.decorator';
 import { EUserRole } from '../../../../generated/prisma';
 import { PetForUpdateDto } from '../dtos/petForUpdateDto.dto';
-import { petToPetResponse } from '../../../common/mappers/pet.mapper';
+import { petToPetResponse } from '../mappers/pet.mapper';
 import { MetaQueryDto } from '../../../common/utils/pagination/metaQueryDto.dto';
 import { PaginatedResponse } from '../../../common/utils/pagination/paginated.response';
 

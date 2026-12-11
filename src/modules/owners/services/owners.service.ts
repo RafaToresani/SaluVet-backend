@@ -6,7 +6,7 @@ import { OwnerResponse } from '../dtos/owner.response';
 import {
   ownerToResponse,
   ownerToResponseWithPets,
-} from '../../../common/mappers/owner.mappers';
+} from '../mappers/owner.mapper';
 import { OwnerForUpdateDto } from '../dtos/ownerForUpdateDto.dto';
 import {
   MetaQueryDto,

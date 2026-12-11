@@ -1,5 +1,5 @@
-import { User } from '../../../generated/prisma';
-import { UserResponse } from '../../modules/users/dto/user.response';
+import { User } from '../../../../generated/prisma';
+import { UserResponse } from '../dto/user.response';
 
 export function userToUserResponse(user: User): UserResponse {
   return {
