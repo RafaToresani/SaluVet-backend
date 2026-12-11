@@ -69,7 +69,8 @@ export class AppModule {
 
     const filePath = path.join(
       __dirname,
-      'common',
+      'modules',
+      'clinical-services',
       'seeds',
       'clinical-services.json',
     );
