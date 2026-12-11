@@ -1,13 +1,13 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../config/prisma/prisma.service';
-import { OwnerForCreationDto } from '../dtos/ownerForCreationDto.dto';
+import { CreateOwnerDto } from '../dtos/create-owner.dto';
 import { Owner, Prisma } from '../../../../generated/prisma';
 import { OwnerResponse } from '../dtos/owner.response';
 import {
   ownerToResponse,
   ownerToResponseWithPets,
 } from '../mappers/owner.mapper';
-import { OwnerForUpdateDto } from '../dtos/ownerForUpdateDto.dto';
+import { UpdateOwnerDto } from '../dtos/update-owner.dto';
 import {
   MetaQueryDto,
   SortOrder,
@@ -22,7 +22,7 @@ import { buildPaginatedResponse } from '../../../common/utils/pagination/buildPa
 export class OwnersService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async createOwner(owner: OwnerForCreationDto): Promise<OwnerResponse> {
+  async createOwner(owner: CreateOwnerDto): Promise<OwnerResponse> {
     if (await this.findOwnerByDni(owner.dni))
       throw new BadRequestException('El dni ingresado ya está registrado.');
     if (await this.findOwnerByPhone(owner.phone))
@@ -85,7 +85,7 @@ export class OwnersService {
     return buildPaginatedResponse(ownersWithPets, meta);
   }
 
-  async updateOwner(request: OwnerForUpdateDto): Promise<OwnerResponse> {
+  async updateOwner(request: UpdateOwnerDto): Promise<OwnerResponse> {
     const ownerToUpdate = await this.findOwnerById(request.id);
     if (!ownerToUpdate) throw new BadRequestException('El dueño no existe.');
 

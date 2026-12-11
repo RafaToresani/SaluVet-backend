@@ -1,8 +1,8 @@
 import { ApiProperty, PartialType } from '@nestjs/swagger';
-import { OwnerForCreationDto } from './ownerForCreationDto.dto';
+import { CreateOwnerDto } from './create-owner.dto';
 import { IsNotEmpty, IsString } from 'class-validator';
 
-export class OwnerForUpdateDto extends PartialType(OwnerForCreationDto) {
+export class UpdateOwnerDto extends PartialType(CreateOwnerDto) {
   @ApiProperty({
     description: 'ID del dueño',
     example: '1234567890',

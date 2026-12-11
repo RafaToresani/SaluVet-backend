@@ -3,7 +3,7 @@ import { Type } from 'class-transformer';
 import { IsOptional, IsString } from 'class-validator';
 import { MetaQueryDto } from '../../../common/utils/pagination/metaQueryDto.dto';
 
-export class OwnerForSearchDto {
+export class SearchOwnerDto {
   @ApiPropertyOptional({
     description: 'El término de búsqueda',
   })

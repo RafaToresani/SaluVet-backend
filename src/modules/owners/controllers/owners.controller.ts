@@ -16,13 +16,13 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { OwnersService } from '../services/owners.service';
-import { OwnerForCreationDto } from '../dtos/ownerForCreationDto.dto';
+import { CreateOwnerDto } from '../dtos/create-owner.dto';
 import { OwnerResponse } from '../dtos/owner.response';
 import { Roles } from '../../../common/decorators/role.decorator';
 import { JwtAuthGuard } from '../../../common/guards/auth.guard';
 import { EUserRole } from '../../../../generated/prisma';
 import { RolesGuard } from '../../../common/guards/roles.guard';
-import { OwnerForUpdateDto } from '../dtos/ownerForUpdateDto.dto';
+import { UpdateOwnerDto } from '../dtos/update-owner.dto';
 import { MetaQueryDto } from '../../../common/utils/pagination/metaQueryDto.dto';
 import { PaginatedResponse } from '../../../common/utils/pagination/paginated.response';
 
@@ -38,9 +38,7 @@ export class OwnersController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.RECEPCIONISTA, EUserRole.SUPERADMIN)
-  async createOwner(
-    @Body() owner: OwnerForCreationDto,
-  ): Promise<OwnerResponse> {
+  async createOwner(@Body() owner: CreateOwnerDto): Promise<OwnerResponse> {
     return await this.ownersService.createOwner(owner);
   }
 
@@ -64,7 +62,7 @@ export class OwnersController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.RECEPCIONISTA, EUserRole.SUPERADMIN)
-  async updateOwner(@Body() owner: OwnerForUpdateDto): Promise<OwnerResponse> {
+  async updateOwner(@Body() owner: UpdateOwnerDto): Promise<OwnerResponse> {
     return await this.ownersService.updateOwner(owner);
   }
 
