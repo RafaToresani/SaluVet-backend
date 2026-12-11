@@ -21,12 +21,16 @@ El repo SHALL tener `docs/conventions.md`, en español con términos técnicos e
 `docs/conventions.md` SHALL prohibir `any`, magic strings, non-null assertions (`!`) y comentarios. Para cada una SHALL indicar el enforcement actual del lint y la brecha del código existente.
 
 #### Scenario: Regla sin enforcement
-- **WHEN** el documento prohíbe magic strings o comentarios
+- **WHEN** el documento prohíbe magic strings
 - **THEN** aclara que ninguna regla de lint los hace cumplir
 
 #### Scenario: Regla con enforcement
 - **WHEN** el documento prohíbe `any` o `!`
 - **THEN** aclara que `@typescript-eslint/no-explicit-any` y `@typescript-eslint/no-non-null-assertion` están en `error` y que no hay brecha
+
+#### Scenario: Comentarios con enforcement
+- **WHEN** el documento prohíbe los comentarios
+- **THEN** aclara que una regla local de lint en `error` los rechaza en `src/` y `test/`, nombra las directivas de herramientas exceptuadas y dice que no hay brecha
 
 #### Scenario: Brecha explícita
 - **WHEN** el documento prohíbe una regla que el código aún incumple
