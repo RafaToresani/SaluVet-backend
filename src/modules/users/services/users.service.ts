@@ -105,13 +105,22 @@ export class UsersService {
       },
     });
     if (!userFound) throw new NotFoundException('Usuario no encontrado');
-    const user = await this.prisma.user.update({
-      where: {
-        id,
-      },
-      data: {
-        isActive: !userFound.isActive,
-      },
+    const user = await this.prisma.$transaction(async (tx) => {
+      const updated = await tx.user.update({
+        where: {
+          id,
+        },
+        data: {
+          isActive: !userFound.isActive,
+        },
+      });
+      if (!updated.isActive) {
+        await tx.refreshToken.updateMany({
+          where: { userId: id, revokedAt: null },
+          data: { revokedAt: new Date() },
+        });
+      }
+      return updated;
     });
     return userToUserResponse(user);
   }

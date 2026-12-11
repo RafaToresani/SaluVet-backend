@@ -24,7 +24,7 @@ Línea base: `npm test` con 287 tests en 18 suites, y `npm run test:integration`
 
 ## 5. Desactivar usuarios
 
-- [ ] 5.1 `UsersService.toggleActive`: en una `$transaction`, cambiar `isActive` y, al pasar a inactivo, revocar los refresh tokens del usuario. Al reactivar no se toca nada. Actualizar `users.service.spec.ts` con ambos casos y el mock de Prisma. Verificar con `npm test`.
+- [x] 5.1 `UsersService.toggleActive`: en una `$transaction`, cambiar `isActive` y, al pasar a inactivo, revocar los refresh tokens del usuario. Al reactivar no se toca nada. Actualizar `users.service.spec.ts` con ambos casos y el mock de Prisma. Verificar con `npm test`.
 
 ## 6. Integración
 

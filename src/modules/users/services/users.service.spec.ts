@@ -196,6 +196,12 @@ describe('UsersService', () => {
   });
 
   describe('toggleActive', () => {
+    beforeEach(() => {
+      prismaMock.$transaction.mockImplementation(
+        (cb: (tx: typeof prismaMock) => unknown) => cb(prismaMock),
+      );
+    });
+
     it('should toggle the active status of a user', async () => {
       const user = userVeterinarioMock;
       prismaMock.user.findUnique.mockResolvedValue(user);
@@ -206,6 +212,30 @@ describe('UsersService', () => {
       const result = await service.toggleActive(user.id);
       expect(result.id).toEqual(user.id);
       expect(result.isActive).toEqual(!user.isActive);
+    });
+
+    it('should revoke all the refresh tokens of the user when deactivating', async () => {
+      const user = { ...userVeterinarioMock, isActive: true };
+      prismaMock.user.findUnique.mockResolvedValue(user);
+      prismaMock.user.update.mockResolvedValue({ ...user, isActive: false });
+      prismaMock.refreshToken.updateMany.mockResolvedValue({ count: 2 });
+
+      await service.toggleActive(user.id);
+
+      expect(prismaMock.refreshToken.updateMany).toHaveBeenCalledWith({
+        where: { userId: user.id, revokedAt: null },
+        data: { revokedAt: expect.any(Date) as Date },
+      });
+    });
+
+    it('should not touch the refresh tokens when reactivating', async () => {
+      const user = { ...userVeterinarioMock, isActive: false };
+      prismaMock.user.findUnique.mockResolvedValue(user);
+      prismaMock.user.update.mockResolvedValue({ ...user, isActive: true });
+
+      await service.toggleActive(user.id);
+
+      expect(prismaMock.refreshToken.updateMany).not.toHaveBeenCalled();
     });
 
     it('should throw an error if the user does not exist', async () => {
