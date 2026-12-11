@@ -1,4 +1,4 @@
-import { applyTestEnv, assertTestDatabase } from './test-env';
+import { applyTestEnvDefaults, assertTestDatabase } from './test-env';
 
-applyTestEnv();
+applyTestEnvDefaults();
 assertTestDatabase();

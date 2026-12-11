@@ -102,21 +102,17 @@ describe('UsersController', () => {
 
   describe('updateUser', () => {
     it('should call UsersService.updateUser and return the updated user', async () => {
-      // Mockear respuesta del service
       usersServiceMock.updateUser.mockResolvedValue(userRecepcionistaMock);
 
-      // Llamar al método del controller con parámetros
       const result = await controller.updateUser(
         userVeterinarioMock.id,
         updateUserDtoMock,
       );
 
-      // Validar que el resultado tiene los datos esperados
       expect(result.role).toEqual(userRecepcionistaMock.role);
       expect(result.name).toEqual(userRecepcionistaMock.name);
       expect(result.email).toEqual(userRecepcionistaMock.email);
 
-      // Confirmar que el service fue llamado con los argumentos correctos
       expect(usersServiceMock.updateUser).toHaveBeenCalledWith(
         userVeterinarioMock.id,
         updateUserDtoMock,

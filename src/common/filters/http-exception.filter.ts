@@ -30,7 +30,6 @@ export class HttpExceptionFilter implements ExceptionFilter {
       }
     }
 
-    // Si querés, loguealo
     console.error(`[Error] ${request.method} ${request.url}`, exception);
 
     response.status(statusCode).json({

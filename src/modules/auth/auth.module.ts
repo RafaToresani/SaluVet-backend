@@ -6,7 +6,7 @@ import { PassportModule } from '@nestjs/passport';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 
-import { JwtStrategy } from './strategies/jwt.strategy'; // Asegurate de que el path sea correcto
+import { JwtStrategy } from './strategies/jwt.strategy';
 
 @Module({
   imports: [
@@ -25,6 +25,6 @@ import { JwtStrategy } from './strategies/jwt.strategy'; // Asegurate de que el 
     UsersModule,
   ],
   controllers: [AuthController],
-  providers: [AuthService, JwtStrategy], // <- FALTABA ESTO
+  providers: [AuthService, JwtStrategy],
 })
 export class AuthModule {}

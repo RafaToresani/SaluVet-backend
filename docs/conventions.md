@@ -6,11 +6,12 @@ Enforcement actual (`eslint.config.mjs`, base `recommendedTypeChecked`):
 
 | Regla | Lint |
 |---|---|
+| `local/no-comments` (regla local en `eslint.config.mjs`) | `error` |
 | `@typescript-eslint/no-explicit-any` | `error` |
 | `@typescript-eslint/no-non-null-assertion` | `error` |
 | `@typescript-eslint/no-floating-promises` | `warn` |
 | `@typescript-eslint/no-unsafe-argument` | `warn` |
-| Magic strings, comentarios, imports con alias | sin regla |
+| Magic strings, imports con alias | sin regla |
 
 ## Tipos
 
@@ -35,8 +36,9 @@ Enforcement actual (`eslint.config.mjs`, base `recommendedTypeChecked`):
 ## Comentarios
 
 - **Prohibidos.** El código se explica con nombres y estructura. Tampoco se deja código comentado.
-- Enforcement: ninguno. La limpieza y la regla de lint van en [#58](https://github.com/RafaToresani/SaluVet-backend/issues/58).
-- Brecha: cabeceras con la ruta del archivo (`src/common/guards/auth.guard.ts:1`, `roles.guard.ts:1`, `response.interceptor.ts:1`, `swagger-custom.ts:1`, `jwt.strategy.ts:1`), comentarios explicativos (`http-exception.filter.ts:33`, `schedule-config.service.ts:31` y `:40`), un JSDoc (`authenticated-request.ts:4`) y código comentado (`auth.controller.ts:17`, `auth.service.ts:31`).
+- Enforcement: `local/no-comments` en `error`, definida en `eslint.config.mjs`, para todo `src/` y `test/`, specs incluidas. Rechaza `//`, `/* */` y JSDoc. Solo exceptúa las directivas que leen las herramientas: `eslint-disable*`, `eslint-enable`, `@ts-expect-error` y `/// <reference>`.
+- Si un comentario parece necesario, el dato va en un nombre: una constante (`TEN_AM = minutesOfDay(10)` en vez de `600 // 10:00`), una variable o una función.
+- Brecha: ninguna.
 
 ## Imports
 

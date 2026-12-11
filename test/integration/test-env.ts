@@ -15,18 +15,12 @@ export const TEST_SUPERADMIN = {
   password: TEST_ENV_DEFAULTS.SUPERADMIN_PASSWORD,
 };
 
-/**
- * Sets the integration-test environment. Variables already present in
- * process.env (for example DATABASE_URL in CI) are kept, and the development
- * `.env` file is never used because process.env wins over it.
- */
-export function applyTestEnv(): void {
+export function applyTestEnvDefaults(): void {
   for (const [key, value] of Object.entries(TEST_ENV_DEFAULTS)) {
     process.env[key] ??= value;
   }
 }
 
-/** Refuses to run against a database that is not explicitly a test one. */
 export function assertTestDatabase(): void {
   const url = process.env.DATABASE_URL ?? '';
   const databaseName = url.split('?')[0].split('/').pop() ?? '';

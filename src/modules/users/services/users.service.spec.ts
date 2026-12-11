@@ -126,12 +126,11 @@ describe('UsersService', () => {
         role: EUserRole.VETERINARIO,
       };
 
-      // Mocks de funciones llamadas internamente
       jest.spyOn(service, 'superAdminExists').mockResolvedValue(false);
       jest.spyOn(service, 'findByEmail').mockResolvedValue(null);
       prismaMock.user.create.mockResolvedValue({
         ...createUserDto,
-        password: 'hashedpassword', // Simula password hasheado
+        password: 'hashedpassword',
       });
       scheduleConfigServiceMock.initializeScheduleConfig.mockResolvedValue(
         undefined,
@@ -244,7 +243,7 @@ describe('UsersService', () => {
     it('should throw an error if the email already exists', async () => {
       const user = userVeterinarioMock;
 
-      prismaMock.user.findUnique.mockResolvedValue(user); // Para userFound
+      prismaMock.user.findUnique.mockResolvedValue(user);
 
       const existingUserWithEmail = {
         ...user,
@@ -268,7 +267,7 @@ describe('UsersService', () => {
     const user = userVeterinarioMock;
 
     it('should update the user', async () => {
-      prismaMock.user.findUnique.mockResolvedValue(user); // userFound
+      prismaMock.user.findUnique.mockResolvedValue(user);
       prismaMock.user.update.mockResolvedValue({
         ...user,
         name: 'Nuevo Nombre',
@@ -330,7 +329,7 @@ describe('UsersService', () => {
     it('should update the password of a user', async () => {
       prismaMock.user.findUnique.mockResolvedValue(user);
       prismaMock.user.update.mockResolvedValue(user);
-      jest.spyOn(bcrypt, 'compare').mockResolvedValue(true as never); // old password match
+      jest.spyOn(bcrypt, 'compare').mockResolvedValue(true as never);
       jest
         .spyOn(bcrypt, 'hash')
         .mockResolvedValue('hashedNewPassword' as never);
@@ -360,7 +359,7 @@ describe('UsersService', () => {
 
     it('should throw if old password does not match', async () => {
       prismaMock.user.findUnique.mockResolvedValue(user);
-      jest.spyOn(bcrypt, 'compare').mockResolvedValue(false as never); // no match
+      jest.spyOn(bcrypt, 'compare').mockResolvedValue(false as never);
 
       await expect(
         service.updatePassword(user.id, {
