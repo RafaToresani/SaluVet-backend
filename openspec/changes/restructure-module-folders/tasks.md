@@ -17,7 +17,7 @@ Línea base de `npm test`: 286 tests en 17 suites, todos en verde. Cada grupo te
 
 ## 3. Common y seed
 
-- [ ] 3.1 `git mv src/common/interfaces src/common/types` y actualizar los 3 imports. Verificar con build y tests.
+- [x] 3.1 `git mv src/common/interfaces src/common/types` y actualizar los 3 imports. Verificar con build y tests.
 - [ ] 3.2 Mover el seed a `src/modules/clinical-services/seeds/clinical-services.json`. Ajustar el `include` de `nest-cli.json` y el `path.join` de `app.module.ts`. Verificar que tras `npm run build` existe `dist/modules/clinical-services/seeds/clinical-services.json` y no existe `dist/common/seeds/`.
 
 ## 4. Documentación
