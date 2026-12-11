@@ -57,8 +57,8 @@ Los specs de Auth SHALL verificar el comportamiento de `login` en cada una de su
 
 #### Scenario: Credenciales válidas
 - **WHEN** el usuario existe, está activo y la contraseña coincide
-- **THEN** `login` devuelve un objeto con `accessToken`
-- **AND** el token es el generado para ese usuario
+- **THEN** `login` devuelve un objeto con `accessToken` y `refreshToken`
+- **AND** el access token es el generado para ese usuario y el refresh token es el emitido para esa sesión
 
 ### Requirement: Cobertura de generateToken
 Los specs de Auth SHALL verificar que `generateToken` firma un payload con la identidad del usuario y sin datos sensibles.
