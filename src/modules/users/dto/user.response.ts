@@ -1,4 +1,4 @@
-import { EUserRole } from 'generated/prisma';
+import { EUserRole } from '../../../../generated/prisma';
 
 export interface UserResponse {
   id: string;

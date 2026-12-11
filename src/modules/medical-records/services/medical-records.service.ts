@@ -4,19 +4,23 @@ import {
   NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
-import { PrismaService } from 'src/config/prisma/prisma.service';
+import { PrismaService } from '../../../config/prisma/prisma.service';
 import {
   MedicalRecordForCreationDto,
   VaccineForCreationDto,
 } from '../dtos/medicalRecordForCreationDto.dto';
 import { MedicalRecordResponse } from '../dtos/medical-record.response';
-import { AppointmentsService } from 'src/modules/appointments/services/appointments.service';
-import { UsersService } from 'src/modules/users/services/users.service';
-import { PetsService } from 'src/modules/pets/services/pets.service';
+import { AppointmentsService } from '../../appointments/services/appointments.service';
+import { UsersService } from '../../users/services/users.service';
+import { PetsService } from '../../pets/services/pets.service';
 import { MedicalRecordForUpdateDto } from '../dtos/medicalRecordForUpdateDto.dto';
-import { Appointment, MedicalRecords, User } from 'generated/prisma';
+import {
+  Appointment,
+  MedicalRecords,
+  User,
+} from '../../../../generated/prisma';
 import { VaccineForUpdateDto } from '../dtos/vaccineForUpdateDto.dto';
-import { medicalRecordsToResponse } from 'src/common/mappers/medical-records.mappers';
+import { medicalRecordsToResponse } from '../../../common/mappers/medical-records.mappers';
 
 @Injectable()
 export class MedicalRecordsService {

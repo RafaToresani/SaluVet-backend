@@ -7,12 +7,12 @@ import {
   ApiQuery,
   ApiResponse,
 } from '@nestjs/swagger';
-import { JwtAuthGuard } from 'src/common/guards/auth.guard';
+import { JwtAuthGuard } from '../../../common/guards/auth.guard';
 import { ScheduleConfigForUpdateDto } from '../dtos/scheduleConfigForUpdateDto.dto';
-import { UserId } from 'src/common/decorators/user-id.decorator';
-import { Roles } from 'src/common/decorators/role.decorator';
-import { EUserRole } from 'generated/prisma';
-import { RolesGuard } from 'src/common/guards/roles.guard';
+import { UserId } from '../../../common/decorators/user-id.decorator';
+import { Roles } from '../../../common/decorators/role.decorator';
+import { EUserRole } from '../../../../generated/prisma';
+import { RolesGuard } from '../../../common/guards/roles.guard';
 
 @Controller('schedule-config')
 export class ScheduleConfigController {

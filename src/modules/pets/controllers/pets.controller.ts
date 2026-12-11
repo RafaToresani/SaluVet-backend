@@ -14,14 +14,14 @@ import { PetsService } from '../services/pets.service';
 import { PetForCreationDto } from '../dtos/petForCreationDto.dto';
 import { PetResponse } from '../dtos/pet.response';
 import { ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { JwtAuthGuard } from 'src/common/guards/auth.guard';
-import { RolesGuard } from 'src/common/guards/roles.guard';
-import { Roles } from 'src/common/decorators/role.decorator';
-import { EUserRole } from 'generated/prisma';
+import { JwtAuthGuard } from '../../../common/guards/auth.guard';
+import { RolesGuard } from '../../../common/guards/roles.guard';
+import { Roles } from '../../../common/decorators/role.decorator';
+import { EUserRole } from '../../../../generated/prisma';
 import { PetForUpdateDto } from '../dtos/petForUpdateDto.dto';
-import { petToPetResponse } from 'src/common/mappers/pet.mapper';
-import { MetaQueryDto } from 'src/common/utils/pagination/metaQueryDto.dto';
-import { PaginatedResponse } from 'src/common/utils/pagination/paginated.response';
+import { petToPetResponse } from '../../../common/mappers/pet.mapper';
+import { MetaQueryDto } from '../../../common/utils/pagination/metaQueryDto.dto';
+import { PaginatedResponse } from '../../../common/utils/pagination/paginated.response';
 
 @Controller('pets')
 export class PetsController {

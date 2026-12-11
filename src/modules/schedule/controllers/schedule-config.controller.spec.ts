@@ -1,8 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ScheduleConfigController } from './schedule-config.controller';
 import { ScheduleConfigService } from '../services/schedule-config.service';
-import { scheduleConfigMock } from 'test/mocks/schedule-config/schedule-config.mock';
-import { scheduleConfigServiceMock } from 'test/mocks/schedule-config/schedule-config.service.mock';
+import { scheduleConfigMock } from '../../../../test/mocks/schedule-config/schedule-config.mock';
+import { scheduleConfigServiceMock } from '../../../../test/mocks/schedule-config/schedule-config.service.mock';
 import { ForbiddenException, NotFoundException } from '@nestjs/common';
 
 describe('ScheduleConfigController', () => {

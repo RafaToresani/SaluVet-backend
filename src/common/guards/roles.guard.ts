@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 
-import { EUserRole } from 'generated/prisma';
+import { EUserRole } from '../../../generated/prisma';
 import { ROLES_KEY } from '../decorators/role.decorator';
 import { AuthenticatedRequest } from '../interfaces/authenticated-request';
 

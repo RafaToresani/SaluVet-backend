@@ -9,9 +9,10 @@ Enforcement actual (`eslint.config.mjs`, base `recommendedTypeChecked`):
 | `local/no-comments` (regla local en `eslint.config.mjs`) | `error` |
 | `@typescript-eslint/no-explicit-any` | `error` |
 | `@typescript-eslint/no-non-null-assertion` | `error` |
+| `no-restricted-imports` (aliases `src/`, `test/`, `generated/`) | `error` |
 | `@typescript-eslint/no-floating-promises` | `warn` |
 | `@typescript-eslint/no-unsafe-argument` | `warn` |
-| Magic strings, imports con alias | sin regla |
+| Magic strings | sin regla |
 
 ## Tipos
 
@@ -42,9 +43,9 @@ Enforcement actual (`eslint.config.mjs`, base `recommendedTypeChecked`):
 
 ## Imports
 
-- **Siempre relativos** (`./x`, `../x`). No usar el alias `src/...`.
-- Enforcement: ninguno. La migración y la regla de lint van en [#57](https://github.com/RafaToresani/SaluVet-backend/issues/57).
-- Brecha: 32 archivos de `src/` usan el alias, sobre todo `src/common/mappers/` y los imports entre módulos.
+- **Siempre relativos** (`./x`, `../x`), también para el cliente de Prisma (`../../../generated/prisma`) y para los mocks de `test/mocks/` desde un spec. No usar los aliases `src/...`, `test/...` ni `generated/...`.
+- Enforcement: `no-restricted-imports` en `error` rechaza los imports y re-exports que empiezan con `src/`, `test/` o `generated/`. Además, `tsconfig.json` no declara `baseUrl` ni `paths`, así que un alias tampoco compila.
+- Brecha: ninguna.
 
 ## Barrels
 

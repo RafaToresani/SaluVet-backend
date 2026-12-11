@@ -1,4 +1,4 @@
-import { EAppointmentStatus } from 'generated/prisma';
+import { EAppointmentStatus } from '../../../generated/prisma';
 import { clinicalServiceMock } from '../clinical-services/clinical-services.mock';
 import { petMock } from '../pets/pets.mock';
 import { userVeterinarioMock } from '../users/users.mock';

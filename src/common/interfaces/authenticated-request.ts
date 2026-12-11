@@ -1,5 +1,5 @@
 import { Request } from 'express';
-import { EUserRole } from 'generated/prisma';
+import { EUserRole } from '../../../generated/prisma';
 
 export interface AuthenticatedUser {
   userId: string;

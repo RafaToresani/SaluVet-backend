@@ -3,10 +3,10 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { PrismaService } from 'src/config/prisma/prisma.service';
+import { PrismaService } from '../../../config/prisma/prisma.service';
 import { AppointmentForCreationDto } from '../dtos/appointmentForCreationDto.dto';
-import { PetsService } from 'src/modules/pets/services/pets.service';
-import { UsersService } from 'src/modules/users/services/users.service';
+import { PetsService } from '../../pets/services/pets.service';
+import { UsersService } from '../../users/services/users.service';
 import {
   Appointment,
   ClinicalService,
@@ -18,11 +18,11 @@ import {
   ScheduleConfig,
   ScheduleConfigDay,
   User,
-} from 'generated/prisma';
-import { ClinicalServicesService } from 'src/modules/clinical-services/services/clinical-services.service';
-import { ScheduleConfigService } from 'src/modules/schedule/services/schedule-config.service';
+} from '../../../../generated/prisma';
+import { ClinicalServicesService } from '../../clinical-services/services/clinical-services.service';
+import { ScheduleConfigService } from '../../schedule/services/schedule-config.service';
 import { AppointmentResponse } from '../dtos/appointment.response';
-import { appointmentToAppointmentResponse } from 'src/common/mappers/appointments.mappers';
+import { appointmentToAppointmentResponse } from '../../../common/mappers/appointments.mappers';
 import { RescheduleAppointmentDto } from '../dtos/rescheduleAppointmentDto.dto';
 
 @Injectable()

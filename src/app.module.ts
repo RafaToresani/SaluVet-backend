@@ -4,7 +4,7 @@ import { UsersModule } from './modules/users/users.module';
 import { PrismaModule } from './config/prisma/prisma.module';
 import configuration from './config/configuration';
 import { UsersService } from './modules/users/services/users.service';
-import { EUserRole } from 'generated/prisma';
+import { EUserRole } from '../generated/prisma';
 import { AuthModule } from './modules/auth/auth.module';
 import { RegisterDto } from './modules/auth/dtos/register.dto';
 import { OwnersModule } from './modules/owners/owners.module';

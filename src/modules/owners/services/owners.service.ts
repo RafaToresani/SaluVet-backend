@@ -1,22 +1,22 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
-import { PrismaService } from 'src/config/prisma/prisma.service';
+import { PrismaService } from '../../../config/prisma/prisma.service';
 import { OwnerForCreationDto } from '../dtos/ownerForCreationDto.dto';
-import { Owner, Prisma } from 'generated/prisma';
+import { Owner, Prisma } from '../../../../generated/prisma';
 import { OwnerResponse } from '../dtos/owner.response';
 import {
   ownerToResponse,
   ownerToResponseWithPets,
-} from 'src/common/mappers/owner.mappers';
+} from '../../../common/mappers/owner.mappers';
 import { OwnerForUpdateDto } from '../dtos/ownerForUpdateDto.dto';
 import {
   MetaQueryDto,
   SortOrder,
-} from 'src/common/utils/pagination/metaQueryDto.dto';
+} from '../../../common/utils/pagination/metaQueryDto.dto';
 import {
   PaginatedMeta,
   PaginatedResponse,
-} from 'src/common/utils/pagination/paginated.response';
-import { buildPaginatedResponse } from 'src/common/utils/pagination/buildPaginatedResponse';
+} from '../../../common/utils/pagination/paginated.response';
+import { buildPaginatedResponse } from '../../../common/utils/pagination/buildPaginatedResponse';
 
 @Injectable()
 export class OwnersService {

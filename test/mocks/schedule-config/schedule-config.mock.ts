@@ -1,4 +1,4 @@
-import { EWeekDay } from 'generated/prisma';
+import { EWeekDay } from '../../../generated/prisma';
 import { userVeterinarioMock } from '../users/users.mock';
 
 export const scheduleConfigMondayMock = {

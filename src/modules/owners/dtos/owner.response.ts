@@ -1,4 +1,4 @@
-import { PetResponse } from 'src/modules/pets/dtos/pet.response';
+import { PetResponse } from '../../pets/dtos/pet.response';
 
 export interface OwnerResponse {
   id: string;

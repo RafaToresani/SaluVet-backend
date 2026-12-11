@@ -1,14 +1,14 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ClinicalServicesService } from './clinical-services.service';
-import { prismaMock } from 'test/mocks/prisma.mock';
-import { PrismaService } from 'src/config/prisma/prisma.service';
+import { prismaMock } from '../../../../test/mocks/prisma.mock';
+import { PrismaService } from '../../../config/prisma/prisma.service';
 import {
   clinicalServiceMock,
   createClinicalServiceDtoMock,
   updateClinicalServiceDtoMock,
   userClinicalServiceMock,
-} from 'test/mocks/clinical-services/clinical-services.mock';
-import { clinicalServiceToClinicalServiceResponse } from 'src/common/mappers/clinical-service.mappers';
+} from '../../../../test/mocks/clinical-services/clinical-services.mock';
+import { clinicalServiceToClinicalServiceResponse } from '../../../common/mappers/clinical-service.mappers';
 
 describe('ClinicalServicesService', () => {
   let service: ClinicalServicesService;

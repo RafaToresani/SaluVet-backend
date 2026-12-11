@@ -1,5 +1,5 @@
-import { Owner, Pet } from 'generated/prisma';
-import { OwnerResponse } from 'src/modules/owners/dtos/owner.response';
+import { Owner, Pet } from '../../../generated/prisma';
+import { OwnerResponse } from '../../modules/owners/dtos/owner.response';
 import { petToPetResponse } from './pet.mapper';
 
 export function ownerToResponse(owner: Owner): OwnerResponse {

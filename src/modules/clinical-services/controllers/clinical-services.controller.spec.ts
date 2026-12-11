@@ -1,13 +1,13 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ClinicalServicesController } from './clinical-services.controller';
 import { ClinicalServicesService } from '../services/clinical-services.service';
-import { clinicalServicesServiceMock } from 'test/mocks/clinical-services/clinical-services.service.mock';
+import { clinicalServicesServiceMock } from '../../../../test/mocks/clinical-services/clinical-services.service.mock';
 import {
   clinicalServiceMock,
   createClinicalServiceDtoMock,
   updateClinicalServiceDtoMock,
   userClinicalServiceMock,
-} from 'test/mocks/clinical-services/clinical-services.mock';
+} from '../../../../test/mocks/clinical-services/clinical-services.mock';
 import { BadRequestException } from '@nestjs/common';
 
 describe('ClinicalServicesController', () => {

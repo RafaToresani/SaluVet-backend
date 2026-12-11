@@ -4,8 +4,8 @@ import {
   Owner,
   Pet,
   User,
-} from 'generated/prisma';
-import { AppointmentResponse } from 'src/modules/appointments/dtos/appointment.response';
+} from '../../../generated/prisma';
+import { AppointmentResponse } from '../../modules/appointments/dtos/appointment.response';
 import { ownerToResponse } from './owner.mappers';
 import { petToPetResponse } from './pet.mapper';
 import { clinicalServiceToClinicalServiceResponse } from './clinical-service.mappers';

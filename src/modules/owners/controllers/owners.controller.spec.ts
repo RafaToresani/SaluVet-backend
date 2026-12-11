@@ -1,13 +1,13 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { OwnersController } from './owners.controller';
 import { OwnersService } from '../services/owners.service';
-import { ownersServiceMock } from 'test/mocks/owner/owners.service.mock';
+import { ownersServiceMock } from '../../../../test/mocks/owner/owners.service.mock';
 import {
   metaQueryDtoMock,
   ownerCreateDto,
   ownerMock,
   ownerUpdateDto,
-} from 'test/mocks/owner/owners.mock';
+} from '../../../../test/mocks/owner/owners.mock';
 import { BadRequestException } from '@nestjs/common';
 
 describe('OwnersController', () => {

@@ -1,6 +1,6 @@
-import { ScheduleConfig, ScheduleConfigDay } from 'generated/prisma';
-import { ScheduleConfigDayResponse } from 'src/modules/schedule/dtos/schedule-config-day.response';
-import { ScheduleConfigResponse } from 'src/modules/schedule/dtos/schedule-config.response';
+import { ScheduleConfig, ScheduleConfigDay } from '../../../generated/prisma';
+import { ScheduleConfigDayResponse } from '../../modules/schedule/dtos/schedule-config-day.response';
+import { ScheduleConfigResponse } from '../../modules/schedule/dtos/schedule-config.response';
 
 export function scheduleConfigToScheduleConfigResponse(
   scheduleConfig: ScheduleConfig & { days: ScheduleConfigDay[] },

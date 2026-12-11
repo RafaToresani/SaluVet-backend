@@ -1,19 +1,24 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
-import { PrismaService } from 'src/config/prisma/prisma.service';
+import { PrismaService } from '../../../config/prisma/prisma.service';
 import { PetForCreationDto } from '../dtos/petForCreationDto.dto';
-import { EPetGender, EPetSpecies, Pet, Prisma } from 'generated/prisma';
-import { petToPetResponse } from 'src/common/mappers/pet.mapper';
+import {
+  EPetGender,
+  EPetSpecies,
+  Pet,
+  Prisma,
+} from '../../../../generated/prisma';
+import { petToPetResponse } from '../../../common/mappers/pet.mapper';
 import { PetResponse } from '../dtos/pet.response';
 import { PetForUpdateDto } from '../dtos/petForUpdateDto.dto';
 import {
   MetaQueryDto,
   SortOrder,
-} from 'src/common/utils/pagination/metaQueryDto.dto';
+} from '../../../common/utils/pagination/metaQueryDto.dto';
 import {
   PaginatedMeta,
   PaginatedResponse,
-} from 'src/common/utils/pagination/paginated.response';
-import { buildPaginatedResponse } from 'src/common/utils/pagination/buildPaginatedResponse';
+} from '../../../common/utils/pagination/paginated.response';
+import { buildPaginatedResponse } from '../../../common/utils/pagination/buildPaginatedResponse';
 
 @Injectable()
 export class PetsService {

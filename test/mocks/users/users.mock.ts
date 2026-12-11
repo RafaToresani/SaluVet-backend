@@ -1,4 +1,4 @@
-import { EUserRole } from 'generated/prisma';
+import { EUserRole } from '../../../generated/prisma';
 
 export const userVeterinarioMock = {
   id: '1',

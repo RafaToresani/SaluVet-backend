@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsDate, IsEnum, IsNotEmpty, IsString } from 'class-validator';
-import { EPetGender, EPetSpecies } from 'generated/prisma';
+import { EPetGender, EPetSpecies } from '../../../../generated/prisma';
 
 export class PetForCreationDto {
   @ApiProperty({

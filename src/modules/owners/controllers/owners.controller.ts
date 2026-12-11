@@ -18,13 +18,13 @@ import {
 import { OwnersService } from '../services/owners.service';
 import { OwnerForCreationDto } from '../dtos/ownerForCreationDto.dto';
 import { OwnerResponse } from '../dtos/owner.response';
-import { Roles } from 'src/common/decorators/role.decorator';
-import { JwtAuthGuard } from 'src/common/guards/auth.guard';
-import { EUserRole } from 'generated/prisma';
-import { RolesGuard } from 'src/common/guards/roles.guard';
+import { Roles } from '../../../common/decorators/role.decorator';
+import { JwtAuthGuard } from '../../../common/guards/auth.guard';
+import { EUserRole } from '../../../../generated/prisma';
+import { RolesGuard } from '../../../common/guards/roles.guard';
 import { OwnerForUpdateDto } from '../dtos/ownerForUpdateDto.dto';
-import { MetaQueryDto } from 'src/common/utils/pagination/metaQueryDto.dto';
-import { PaginatedResponse } from 'src/common/utils/pagination/paginated.response';
+import { MetaQueryDto } from '../../../common/utils/pagination/metaQueryDto.dto';
+import { PaginatedResponse } from '../../../common/utils/pagination/paginated.response';
 
 @Controller('owners')
 @ApiTags('Owners')

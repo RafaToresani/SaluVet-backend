@@ -99,12 +99,7 @@
       "swagger-custom.ts",
       "./src/common/*"
     ],
-    "testEnvironment": "node",
-    "moduleNameMapper": {
-      "^src/(.*)$": "<rootDir>/$1",
-      "^test/(.*)$": "<rootDir>/../test/$1",
-      "^generated/(.*)$": "<rootDir>/../generated/$1"
-    }
+    "testEnvironment": "node"
   },
   "engines": {
     "node": ">=24 <25"

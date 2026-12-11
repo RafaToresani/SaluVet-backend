@@ -1,6 +1,6 @@
-import { EPetSpecies, EPetGender } from 'generated/prisma';
-import { PetForCreationDto } from 'src/modules/pets/dtos/petForCreationDto.dto';
-import { PetForUpdateDto } from 'src/modules/pets/dtos/petForUpdateDto.dto';
+import { EPetSpecies, EPetGender } from '../../../generated/prisma';
+import { PetForCreationDto } from '../../../src/modules/pets/dtos/petForCreationDto.dto';
+import { PetForUpdateDto } from '../../../src/modules/pets/dtos/petForUpdateDto.dto';
 
 export const petMock = {
   id: '123',

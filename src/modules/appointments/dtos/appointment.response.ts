@@ -1,7 +1,7 @@
-import { EAppointmentStatus } from 'generated/prisma';
-import { ClinicalServiceResponse } from 'src/modules/clinical-services/dto/clinical-service.response';
-import { OwnerResponse } from 'src/modules/owners/dtos/owner.response';
-import { PetResponse } from 'src/modules/pets/dtos/pet.response';
+import { EAppointmentStatus } from '../../../../generated/prisma';
+import { ClinicalServiceResponse } from '../../clinical-services/dto/clinical-service.response';
+import { OwnerResponse } from '../../owners/dtos/owner.response';
+import { PetResponse } from '../../pets/dtos/pet.response';
 
 export class AppointmentResponse {
   id: string;

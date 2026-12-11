@@ -3,10 +3,10 @@ import { UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import { AuthService } from './auth.service';
-import { UsersService } from 'src/modules/users/services/users.service';
-import { usersServiceMock } from 'test/mocks/users/users.service.mock';
-import { jwtServiceMock } from 'test/mocks/auth/jwt.service.mock';
-import { userVeterinarioMock } from 'test/mocks/users/users.mock';
+import { UsersService } from '../../users/services/users.service';
+import { usersServiceMock } from '../../../../test/mocks/users/users.service.mock';
+import { jwtServiceMock } from '../../../../test/mocks/auth/jwt.service.mock';
+import { userVeterinarioMock } from '../../../../test/mocks/users/users.mock';
 import { LoginDto } from '../dtos/login.dto';
 
 describe('AuthService', () => {
