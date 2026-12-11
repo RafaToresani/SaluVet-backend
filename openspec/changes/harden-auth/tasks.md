@@ -20,7 +20,7 @@ Línea base: `npm test` con 287 tests en 18 suites, y `npm run test:integration`
 
 ## 4. Estrategia JWT
 
-- [ ] 4.1 Borrar el `console.log` de `JwtStrategy.validate` y agregar `jwt.strategy.spec.ts`, que verifique que `validate` devuelve `userId`, `email` y `role`, y que no escribe en `console`. Verificar con `grep -n "console" src/modules/auth/strategies/jwt.strategy.ts`, que no devuelve nada, y con `npm test`.
+- [x] 4.1 Borrar el `console.log` de `JwtStrategy.validate` y agregar `jwt.strategy.spec.ts`, que verifique que `validate` devuelve `userId`, `email` y `role`, y que no escribe en `console`. Verificar con `grep -n "console" src/modules/auth/strategies/jwt.strategy.ts`, que no devuelve nada, y con `npm test`.
 
 ## 5. Desactivar usuarios
 
