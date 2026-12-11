@@ -17,7 +17,7 @@ Línea base de `npm test`: 286 tests en 17 suites, todos en verde.
 
 ## 3. Documentación
 
-- [ ] 3.1 `docs/conventions.md`: en la tabla, "imports con alias" pasa a `no-restricted-imports` en `error`; en "Imports", prohibir `src/...`, `test/...` y `generated/...`, con enforcement en `error` y brecha "ninguna". Verificar con `grep -n "57\|32 archivos" docs/conventions.md` que no quedan menciones a la brecha vieja.
+- [x] 3.1 `docs/conventions.md`: en la tabla, "imports con alias" pasa a `no-restricted-imports` en `error`; en "Imports", prohibir `src/...`, `test/...` y `generated/...`, con enforcement en `error` y brecha "ninguna". Verificar con `grep -n "57\|32 archivos" docs/conventions.md` que no quedan menciones a la brecha vieja.
 
 ## 4. Validar
 
