@@ -3,7 +3,7 @@ import { PetsService } from './pets.service';
 import { PrismaService } from '../../../config/prisma/prisma.service';
 import { EPetGender, Pet } from '../../../../generated/prisma';
 import { BadRequestException } from '@nestjs/common';
-import { SortOrder } from '../../../common/utils/pagination/metaQueryDto.dto';
+import { SortOrder } from '../../../common/utils/pagination/dtos/meta-query.dto';
 import { UpdatePetDto } from '../dtos/update-pet.dto';
 import {
   petMock,

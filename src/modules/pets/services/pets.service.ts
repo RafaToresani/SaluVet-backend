@@ -13,12 +13,12 @@ import { UpdatePetDto } from '../dtos/update-pet.dto';
 import {
   MetaQueryDto,
   SortOrder,
-} from '../../../common/utils/pagination/metaQueryDto.dto';
+} from '../../../common/utils/pagination/dtos/meta-query.dto';
 import {
   PaginatedMeta,
   PaginatedResponse,
 } from '../../../common/utils/pagination/paginated.response';
-import { buildPaginatedResponse } from '../../../common/utils/pagination/buildPaginatedResponse';
+import { buildPaginatedResponse } from '../../../common/utils/pagination/build-paginated-response';
 
 @Injectable()
 export class PetsService {

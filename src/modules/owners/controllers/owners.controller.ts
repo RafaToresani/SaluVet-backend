@@ -23,7 +23,7 @@ import { JwtAuthGuard } from '../../../common/guards/auth.guard';
 import { EUserRole } from '../../../../generated/prisma';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 import { UpdateOwnerDto } from '../dtos/update-owner.dto';
-import { MetaQueryDto } from '../../../common/utils/pagination/metaQueryDto.dto';
+import { MetaQueryDto } from '../../../common/utils/pagination/dtos/meta-query.dto';
 import { PaginatedResponse } from '../../../common/utils/pagination/paginated.response';
 
 @Controller('owners')

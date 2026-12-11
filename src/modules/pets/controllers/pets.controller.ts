@@ -20,7 +20,7 @@ import { Roles } from '../../../common/decorators/role.decorator';
 import { EUserRole } from '../../../../generated/prisma';
 import { UpdatePetDto } from '../dtos/update-pet.dto';
 import { petToPetResponse } from '../mappers/pet.mapper';
-import { MetaQueryDto } from '../../../common/utils/pagination/metaQueryDto.dto';
+import { MetaQueryDto } from '../../../common/utils/pagination/dtos/meta-query.dto';
 import { PaginatedResponse } from '../../../common/utils/pagination/paginated.response';
 
 @Controller('pets')
