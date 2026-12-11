@@ -22,7 +22,7 @@ Línea base de `npm test`: 286 tests en 17 suites, todos en verde. Cada grupo te
 
 ## 4. Documentación
 
-- [ ] 4.1 En `docs/architecture.md`, actualizar "Estructura actual": `common` deja de listar `interfaces`, `mappers` y `seeds`, y pasa a listar `types`. Quitar de Brechas las 6 filas cerradas; queda solo la del envelope. Verificar con `grep -n "restructure-module-folders\|common/mappers\|common/seeds" docs/architecture.md`, que no devuelve nada.
+- [x] 4.1 En `docs/architecture.md`, actualizar "Estructura actual": `common` deja de listar `interfaces`, `mappers` y `seeds`, y pasa a listar `types`. Quitar de Brechas las 6 filas cerradas; queda solo la del envelope. Verificar con `grep -n "restructure-module-folders\|common/mappers\|common/seeds" docs/architecture.md`, que no devuelve nada.
 
 ## 5. Sensor de lint (commit aparte)
 

@@ -5,7 +5,7 @@ El documento SHALL listar dónde el código actual no cumple la estructura objet
 
 #### Scenario: Brecha citada
 - **WHEN** se lee la sección de brechas
-- **THEN** cada brecha tiene una ruta verificable (por ejemplo, `src/common/interceptors/response.interceptor.ts:21` para el `message` fijo del envelope)
+- **THEN** cada brecha tiene una ruta verificable (por ejemplo, `src/common/interceptors/response.interceptor.ts:20` para el `message` fijo del envelope)
 
 ## ADDED Requirements
 

@@ -9,7 +9,7 @@ Las reglas de tipos, imports y barrels están en [conventions.md](conventions.md
 | Carpeta | Propósito |
 |---|---|
 | `src/modules/<módulo>/` | Un módulo de NestJS por dominio: `appointments`, `auth`, `clinical-services`, `medical-records`, `owners`, `pets`, `schedule`, `users`. |
-| `src/common/` | Código transversal: `decorators`, `guards`, `filters`, `interceptors`, `interfaces`, `utils` (paginación, Swagger). Hoy también `mappers` y `seeds` (ver Brechas). |
+| `src/common/` | Código transversal: `decorators`, `guards`, `filters`, `interceptors`, `types`, `utils` (paginación, Swagger). |
 | `src/config/` | `configuration.ts` (variables de entorno), `configure-app.ts` (pipeline global) y `prisma/` (`PrismaService`). |
 | `prisma/` | `schema.prisma` (modelo y enums de dominio) y `migrations/`. |
 | `generated/prisma/` | Cliente de Prisma generado por `npx prisma generate`. **No se edita a mano.** |
@@ -113,7 +113,7 @@ Formato: contexto / decisión / consecuencias. **Inferida** marca una decisión 
 ### Estructura objetivo por módulo
 - **Contexto:** los mappers en `common` invierten la dependencia, los nombres de archivo son inconsistentes y no había una regla escrita (#53).
 - **Decisión:** la estructura y los principios de este documento. Se descartaron DDD y CQRS: para un monolito de 8 módulos serían abstracción especulativa.
-- **Consecuencias:** el código nuevo tiene un lugar claro. El existente se corrige de a poco (ver Brechas).
+- **Consecuencias:** el código nuevo tiene un lugar claro. El existente se alineó en #67.
 
 ## Brechas
 
@@ -121,10 +121,4 @@ El código actual no cumple la estructura objetivo en estos puntos. No se corrig
 
 | Brecha | Evidencia | Ticket |
 |---|---|---|
-| Los mappers viven en `common` e importan de `modules`. | `src/common/mappers/pet.mapper.ts:2`, `user.mapper.ts:2`, `owner.mappers.ts:2` (7 archivos) | `restructure-module-folders` (a crear) |
-| `dto/` en lugar de `dtos/`. | `src/modules/users/dto/`, `src/modules/clinical-services/dto/` | `restructure-module-folders` (a crear) |
-| Nombres de DTO en camelCase y con `Dto.dto`. | `src/modules/pets/dtos/petForCreationDto.dto.ts`, `src/common/utils/pagination/metaQueryDto.dto.ts` | `restructure-module-folders` (a crear) |
-| Nombres de mapper mezclan singular y plural. | `pet.mapper.ts` y `owner.mappers.ts` en `src/common/mappers/` | `restructure-module-folders` (a crear) |
-| `common/interfaces/` en lugar de `common/types/`. | `src/common/interfaces/api.response.ts` | `restructure-module-folders` (a crear) |
-| El seed es un dato, no código compartido, y vive en `common`. | `src/common/seeds/clinical-services.json`, cargado en `src/app.module.ts:74` y copiado por `nest-cli.json` | `restructure-module-folders` (a crear) |
-| El envelope no aparece en Swagger y su `message` es un literal fijo. | `src/common/interceptors/response.interceptor.ts:21`; `@ApiResponse` sin `type` en `pets.controller.ts:32` | a decidir |
+| El envelope no aparece en Swagger y su `message` es un literal fijo. | `src/common/interceptors/response.interceptor.ts:20`; `@ApiResponse` sin `type` en `pets.controller.ts:32` | a decidir |
