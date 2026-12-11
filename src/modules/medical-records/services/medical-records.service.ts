@@ -6,20 +6,20 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../../../config/prisma/prisma.service';
 import {
-  MedicalRecordForCreationDto,
-  VaccineForCreationDto,
-} from '../dtos/medicalRecordForCreationDto.dto';
+  CreateMedicalRecordDto,
+  CreateVaccineDto,
+} from '../dtos/create-medical-record.dto';
 import { MedicalRecordResponse } from '../dtos/medical-record.response';
 import { AppointmentsService } from '../../appointments/services/appointments.service';
 import { UsersService } from '../../users/services/users.service';
 import { PetsService } from '../../pets/services/pets.service';
-import { MedicalRecordForUpdateDto } from '../dtos/medicalRecordForUpdateDto.dto';
+import { UpdateMedicalRecordDto } from '../dtos/update-medical-record.dto';
 import {
   Appointment,
   MedicalRecords,
   User,
 } from '../../../../generated/prisma';
-import { VaccineForUpdateDto } from '../dtos/vaccineForUpdateDto.dto';
+import { UpdateVaccineDto } from '../dtos/update-vaccine.dto';
 import { medicalRecordsToResponse } from '../mappers/medical-record.mapper';
 
 @Injectable()
@@ -33,7 +33,7 @@ export class MedicalRecordsService {
 
   async createMedicalRecord(
     vetId: string,
-    medicalRecordForCreationDto: MedicalRecordForCreationDto,
+    medicalRecordForCreationDto: CreateMedicalRecordDto,
   ): Promise<void> {
     const { appointmentId, diagnosis, treatment, notes, vaccines } =
       medicalRecordForCreationDto;
@@ -90,7 +90,7 @@ export class MedicalRecordsService {
 
   async updateMedicalRecord(
     vetId: string,
-    medicalRecordForUpdateDto: MedicalRecordForUpdateDto,
+    medicalRecordForUpdateDto: UpdateMedicalRecordDto,
   ): Promise<void> {
     const { id, diagnosis, treatment, notes } = medicalRecordForUpdateDto;
 
@@ -153,7 +153,7 @@ export class MedicalRecordsService {
   async createVaccine(
     userId: string,
     medicalRecordId: string,
-    vaccineForCreationDto: VaccineForCreationDto,
+    vaccineForCreationDto: CreateVaccineDto,
   ) {
     const medicalRecord = await this.findMedicalRecordById(medicalRecordId);
     if (!medicalRecord)
@@ -178,10 +178,7 @@ export class MedicalRecordsService {
     return vaccine;
   }
 
-  async updateVaccine(
-    userId: string,
-    vaccineForUpdateDto: VaccineForUpdateDto,
-  ) {
+  async updateVaccine(userId: string, vaccineForUpdateDto: UpdateVaccineDto) {
     const { id, name, description } = vaccineForUpdateDto;
 
     const vaccine = await this.prisma.vaccines.findUnique({

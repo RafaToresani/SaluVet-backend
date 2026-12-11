@@ -7,8 +7,8 @@ import {
   medicalRecordsMock,
 } from '../../../../test/mocks/medical-records/medical-records.mock';
 import { NotFoundException, UnauthorizedException } from '@nestjs/common';
-import { MedicalRecordForUpdateDto } from '../dtos/medicalRecordForUpdateDto.dto';
-import { VaccineForUpdateDto } from '../dtos/vaccineForUpdateDto.dto';
+import { UpdateMedicalRecordDto } from '../dtos/update-medical-record.dto';
+import { UpdateVaccineDto } from '../dtos/update-vaccine.dto';
 
 describe('MedicalRecordsController', () => {
   let controller: MedicalRecordsController;
@@ -81,7 +81,7 @@ describe('MedicalRecordsController', () => {
   });
   describe('updateMedicalRecord', () => {
     const userId = 'vet-1';
-    const dto: MedicalRecordForUpdateDto = {
+    const dto: UpdateMedicalRecordDto = {
       id: 'mr-1',
       diagnosis: 'Nuevo diagnóstico',
       treatment: 'Nuevo tratamiento',
@@ -118,7 +118,7 @@ describe('MedicalRecordsController', () => {
   });
   describe('updateVaccine', () => {
     const userId = 'vet-1';
-    const dto: VaccineForUpdateDto = {
+    const dto: UpdateVaccineDto = {
       id: 'vaccine-1',
       name: 'Vacuna Actualizada',
       description: 'Descripción actualizada',

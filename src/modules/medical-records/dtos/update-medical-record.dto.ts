@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
-export class MedicalRecordForUpdateDto {
+export class UpdateMedicalRecordDto {
   @ApiProperty({
     description: 'El ID del historial médico',
     example: '123e4567-e89b-12d3-a456-426614174000',

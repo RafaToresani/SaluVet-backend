@@ -2,7 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsArray, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 import { Type } from 'class-transformer';
 
-export class MedicalRecordForCreationDto {
+export class CreateMedicalRecordDto {
   @ApiProperty({
     description: 'El ID de la cita',
     example: '123e4567-e89b-12d3-a456-426614174000',
@@ -41,11 +41,11 @@ export class MedicalRecordForCreationDto {
   })
   @IsOptional()
   @IsArray()
-  @Type(() => VaccineForCreationDto)
-  vaccines?: VaccineForCreationDto[];
+  @Type(() => CreateVaccineDto)
+  vaccines?: CreateVaccineDto[];
 }
 
-export class VaccineForCreationDto {
+export class CreateVaccineDto {
   @ApiProperty({
     description: 'El nombre de la vacuna',
     example: 'Vacuna contra la gripe',
