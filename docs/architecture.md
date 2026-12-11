@@ -113,7 +113,7 @@ Formato: contexto / decisión / consecuencias. **Inferida** marca una decisión 
 ### Estructura objetivo por módulo
 - **Contexto:** los mappers en `common` invierten la dependencia, los nombres de archivo son inconsistentes y no había una regla escrita (#53).
 - **Decisión:** la estructura y los principios de este documento. Se descartaron DDD y CQRS: para un monolito de 8 módulos serían abstracción especulativa.
-- **Consecuencias:** el código nuevo tiene un lugar claro. El existente se alineó en #67.
+- **Consecuencias:** el código nuevo tiene un lugar claro. El existente se alineó en #67, y el lint hace cumplir los nombres de archivo y la ubicación de DTOs y mappers (ver [conventions.md](conventions.md)).
 
 ## Brechas
 

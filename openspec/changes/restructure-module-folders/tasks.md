@@ -26,9 +26,9 @@ Línea base de `npm test`: 286 tests en 17 suites, todos en verde. Cada grupo te
 
 ## 5. Sensor de lint (commit aparte)
 
-- [ ] 5.1 `npm i -D eslint-plugin-check-file` y configurar en `eslint.config.mjs`, en `error`, `filename-naming-convention`, `folder-naming-convention` y `folder-match-with-fex`, como dice design.md. Verificar que `npm run lint:check` termina en cero.
-- [ ] 5.2 Probar el sensor con archivos temporales: `src/modules/pets/dtos/petForCreationDto.dto.ts`, `src/modules/pets/dto/x.dto.ts`, `src/common/x.mapper.ts` y una carpeta `src/modules/fooBar/` tienen que fallar, y `create-pet.dto.ts` no. Borrar los temporales y verificar con `git status` que no queda ninguno.
-- [ ] 5.3 En `docs/conventions.md`, sumar a la tabla de enforcement una fila para nombres y ubicación de archivos (`eslint-plugin-check-file`, `error`), con un enlace a `docs/architecture.md` y sin copiar la estructura. Verificar leyendo la tabla.
+- [x] 5.1 `npm i -D eslint-plugin-check-file` y configurar en `eslint.config.mjs`, en `error`, `filename-naming-convention`, `folder-naming-convention` y `folder-match-with-fex`, como dice design.md. Verificar que `npm run lint:check` termina en cero.
+- [x] 5.2 Probar el sensor con archivos temporales: `src/modules/pets/dtos/petForCreationDto.dto.ts`, `src/modules/pets/dto/x.dto.ts`, `src/common/x.mapper.ts` y una carpeta `src/modules/fooBar/` tienen que fallar, y `create-pet.dto.ts` no. Borrar los temporales y verificar con `git status` que no queda ninguno.
+- [x] 5.3 En `docs/conventions.md`, sumar a la tabla de enforcement una fila para nombres y ubicación de archivos (`eslint-plugin-check-file`, `error`), con un enlace a `docs/architecture.md` y sin copiar la estructura. Verificar leyendo la tabla.
 
 ## 6. Validar
 
