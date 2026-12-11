@@ -32,7 +32,7 @@ Línea base: `npm test` con 287 tests en 18 suites, y `npm run test:integration`
 
 ## 7. Documentación
 
-- [ ] 7.1 `docs/architecture.md`: agregar en Decisiones la entrada de sesiones (contexto, decisión y consecuencias), con la ventana de 15 minutos, y actualizar el recorrido del request si menciona el JWT. Verificar con `grep -n "refresh" docs/architecture.md` y releyendo la sección.
+- [x] 7.1 `docs/architecture.md`: agregar en Decisiones la entrada de sesiones (contexto, decisión y consecuencias), con la ventana de 15 minutos, y actualizar el recorrido del request si menciona el JWT. Verificar con `grep -n "refresh" docs/architecture.md` y releyendo la sección.
 
 ## 8. Validar
 
