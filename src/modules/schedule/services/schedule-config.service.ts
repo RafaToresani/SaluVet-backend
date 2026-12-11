@@ -14,7 +14,7 @@ import {
 import { PrismaService } from '../../../config/prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
 import { ScheduleConfigResponse } from '../dtos/schedule-config.response';
-import { scheduleConfigToScheduleConfigResponse } from '../../../common/mappers/schedule.mappers';
+import { scheduleConfigToScheduleConfigResponse } from '../mappers/schedule-config.mapper';
 import {
   ScheduleConfigDayForUpdateDto,
   ScheduleConfigForUpdateDto,

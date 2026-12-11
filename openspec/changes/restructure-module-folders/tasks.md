@@ -4,8 +4,8 @@ Línea base de `npm test`: 286 tests en 17 suites, todos en verde. Cada grupo te
 
 ## 1. Mappers a cada módulo
 
-- [ ] 1.1 Mover con `git mv` `pet.mapper.ts`, `user.mapper.ts`, `owner.mappers.ts` (pasa a `owner.mapper.ts`), `clinical-service.mappers.ts` (pasa a `clinical-service.mapper.ts`) y `appointments.mappers.ts` (pasa a `appointment.mapper.ts`) a `mappers/` de su módulo, según la tabla de design.md. Actualizar los imports de los archivos movidos y de quienes los usan. Verificar con build, tests y lint.
-- [ ] 1.2 Partir `medical-records.mappers.ts` en `medical-records/mappers/medical-record.mapper.ts` y `vaccine.mapper.ts`, y `schedule.mappers.ts` en `schedule/mappers/schedule-config.mapper.ts` y `schedule-config-day.mapper.ts`, sin cambiar la lógica. Borrar `src/common/mappers/`. Verificar que `grep -rn "modules/" src/common` no devuelve nada, y correr build, tests y lint.
+- [x] 1.1 Mover con `git mv` `pet.mapper.ts`, `user.mapper.ts`, `owner.mappers.ts` (pasa a `owner.mapper.ts`), `clinical-service.mappers.ts` (pasa a `clinical-service.mapper.ts`) y `appointments.mappers.ts` (pasa a `appointment.mapper.ts`) a `mappers/` de su módulo, según la tabla de design.md. Actualizar los imports de los archivos movidos y de quienes los usan. Verificar con build, tests y lint.
+- [x] 1.2 Partir `medical-records.mappers.ts` en `medical-records/mappers/medical-record.mapper.ts` y `vaccine.mapper.ts`, y `schedule.mappers.ts` en `schedule/mappers/schedule-config.mapper.ts` y `schedule-config-day.mapper.ts`, sin cambiar la lógica. Borrar `src/common/mappers/`. Verificar que `grep -rn "modules/" src/common` no devuelve nada, y correr build, tests y lint.
 - [ ] 1.3 Crear `auth/mappers/auth.mapper.ts` con `toAuthResponse(accessToken)` y usarlo en `AuthService.login`. Sumar un spec `auth.mapper.spec.ts` que verifique el `AuthResponse`. Verificar con `npm test` (línea base + el nuevo test) y lint.
 
 ## 2. Carpetas y nombres de DTOs

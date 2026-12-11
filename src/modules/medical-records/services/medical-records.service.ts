@@ -20,7 +20,7 @@ import {
   User,
 } from '../../../../generated/prisma';
 import { VaccineForUpdateDto } from '../dtos/vaccineForUpdateDto.dto';
-import { medicalRecordsToResponse } from '../../../common/mappers/medical-records.mappers';
+import { medicalRecordsToResponse } from '../mappers/medical-record.mapper';
 
 @Injectable()
 export class MedicalRecordsService {

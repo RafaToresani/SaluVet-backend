@@ -3,9 +3,9 @@ import {
   MedicalRecords,
   User,
   Vaccines,
-} from '../../../generated/prisma';
-import { MedicalRecordResponse } from '../../modules/medical-records/dtos/medical-record.response';
-import { VaccineResponse } from '../../modules/medical-records/dtos/vaccine.response';
+} from '../../../../generated/prisma';
+import { MedicalRecordResponse } from '../dtos/medical-record.response';
+import { vaccineToResponse } from './vaccine.mapper';
 
 export function medicalRecordsToResponse(
   medicalRecord: MedicalRecords,
@@ -23,14 +23,5 @@ export function medicalRecordsToResponse(
     notes: medicalRecord.notes || 'No se definió',
     date: medicalRecord.date,
     vaccines: vaccines.map((vaccine) => vaccineToResponse(vaccine)),
-  };
-}
-
-export function vaccineToResponse(vaccine: Vaccines): VaccineResponse {
-  return {
-    id: vaccine.id,
-    name: vaccine.name,
-    description: vaccine.description || 'No se definió',
-    date: vaccine.date,
   };
 }
