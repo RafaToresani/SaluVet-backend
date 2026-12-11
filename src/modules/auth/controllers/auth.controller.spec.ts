@@ -45,4 +45,37 @@ describe('AuthController', () => {
       await expect(controller.login(loginDto)).rejects.toBe(error);
     });
   });
+
+  describe('refresh', () => {
+    const refreshTokenDto = { refreshToken: 'refresh-token' };
+
+    it('should delegate to AuthService and return its result', async () => {
+      const response = { accessToken: 'a', refreshToken: 'b' };
+      authServiceMock.refresh.mockResolvedValue(response);
+
+      const result = await controller.refresh(refreshTokenDto);
+
+      expect(authServiceMock.refresh).toHaveBeenCalledWith(refreshTokenDto);
+      expect(result).toBe(response);
+    });
+
+    it('should propagate the error thrown by AuthService', async () => {
+      const error = new UnauthorizedException('Refresh token inválido');
+      authServiceMock.refresh.mockRejectedValue(error);
+
+      await expect(controller.refresh(refreshTokenDto)).rejects.toBe(error);
+    });
+  });
+
+  describe('logout', () => {
+    it('should delegate to AuthService', async () => {
+      authServiceMock.logout.mockResolvedValue(undefined);
+
+      await controller.logout({ refreshToken: 'refresh-token' });
+
+      expect(authServiceMock.logout).toHaveBeenCalledWith({
+        refreshToken: 'refresh-token',
+      });
+    });
+  });
 });

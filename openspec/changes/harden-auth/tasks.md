@@ -14,9 +14,9 @@ Línea base: `npm test` con 287 tests en 18 suites, y `npm run test:integration`
 
 ## 3. AuthService, controller y DTOs
 
-- [ ] 3.1 Crear `dtos/refresh-token.dto.ts`, sumar `refreshToken` a `AuthResponse` y cambiar `toAuthResponse(accessToken, refreshToken)`. Actualizar `auth.mapper.spec.ts`. Verificar con build y tests.
-- [ ] 3.2 `AuthService`: `login` emite también el refresh token; agregar `refresh` (usuario inexistente o inactivo responde `401`, rol actual en el access token) y `logout`. Actualizar `auth.service.spec.ts` con los casos de login y los nuevos. Verificar con `npm test`.
-- [ ] 3.3 `AuthController`: `POST /auth/refresh` y `POST /auth/logout` con `@HttpCode(200)` y sin `JwtAuthGuard`, con decoradores de Swagger. Actualizar `authServiceMock` y `auth.controller.spec.ts` (delegación y propagación de errores). Verificar con `npm test` y lint.
+- [x] 3.1 Crear `dtos/refresh-token.dto.ts`, sumar `refreshToken` a `AuthResponse` y cambiar `toAuthResponse(accessToken, refreshToken)`. Actualizar `auth.mapper.spec.ts`. Verificar con build y tests.
+- [x] 3.2 `AuthService`: `login` emite también el refresh token; agregar `refresh` (usuario inexistente o inactivo responde `401`, rol actual en el access token) y `logout`. Actualizar `auth.service.spec.ts` con los casos de login y los nuevos. Verificar con `npm test`.
+- [x] 3.3 `AuthController`: `POST /auth/refresh` y `POST /auth/logout` con `@HttpCode(200)` y sin `JwtAuthGuard`, con decoradores de Swagger. Actualizar `authServiceMock` y `auth.controller.spec.ts` (delegación y propagación de errores). Verificar con `npm test` y lint.
 
 ## 4. Estrategia JWT
 
