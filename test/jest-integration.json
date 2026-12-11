@@ -6,10 +6,6 @@
   "transform": {
     "^.+[.](t|j)s$": "ts-jest"
   },
-  "moduleNameMapper": {
-    "^src/(.*)$": "<rootDir>/../src/$1",
-    "^generated/(.*)$": "<rootDir>/../generated/$1"
-  },
   "setupFiles": ["<rootDir>/integration/setup-env.ts"],
   "globalSetup": "<rootDir>/integration/global-setup.ts",
   "maxWorkers": 1,

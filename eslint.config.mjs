@@ -64,6 +64,17 @@ export default tseslint.config(
     },
     rules: {
       'local/no-comments': 'error',
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^(src|test|generated)/',
+              message: 'Use a relative path instead of a path alias.',
+            },
+          ],
+        },
+      ],
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-non-null-assertion': 'error',
       '@typescript-eslint/no-floating-promises': 'warn',

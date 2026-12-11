@@ -11,9 +11,9 @@ Línea base de `npm test`: 286 tests en 17 suites, todos en verde.
 
 ## 2. Enforcement
 
-- [ ] 2.1 En `eslint.config.mjs`, agregar `no-restricted-imports` en `error` con un `pattern` por regex `^(src|test|generated)/` y un mensaje que pida la ruta relativa. Verificar que `npm run lint:check` termina en cero.
-- [ ] 2.2 Probar el sensor: en un archivo temporal de `src/`, confirmar que `import ... from 'src/...'`, `'generated/prisma'`, `'test/...'` y `export ... from 'src/...'` fallan, y que `'./x'` y `'@nestjs/common'` no. Borrar el archivo y verificar con `git status` que no queda.
-- [ ] 2.3 Quitar `baseUrl` y `paths` de `tsconfig.json`. Quitar los tres `moduleNameMapper` de la config de Jest en `package.json` y los dos de `test/jest-integration.json`. Verificar con `npm run build`, `npm test` (línea base) y `npm run lint:check`.
+- [x] 2.1 En `eslint.config.mjs`, agregar `no-restricted-imports` en `error` con un `pattern` por regex `^(src|test|generated)/` y un mensaje que pida la ruta relativa. Verificar que `npm run lint:check` termina en cero.
+- [x] 2.2 Probar el sensor: en un archivo temporal de `src/`, confirmar que `import ... from 'src/...'`, `'generated/prisma'`, `'test/...'` y `export ... from 'src/...'` fallan, y que `'./x'` y `'@nestjs/common'` no. Borrar el archivo y verificar con `git status` que no queda.
+- [x] 2.3 Quitar `baseUrl` y `paths` de `tsconfig.json`. Quitar los tres `moduleNameMapper` de la config de Jest en `package.json` y los dos de `test/jest-integration.json`. Verificar con `npm run build`, `npm test` (línea base) y `npm run lint:check`.
 
 ## 3. Documentación
 
