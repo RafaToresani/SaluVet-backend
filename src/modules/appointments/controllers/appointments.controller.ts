@@ -9,13 +9,13 @@ import {
 } from '@nestjs/common';
 import { AppointmentsService } from '../services/appointments.service';
 import { ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { AppointmentForCreationDto } from '../dtos/appointmentForCreationDto.dto';
+import { CreateAppointmentDto } from '../dtos/create-appointment.dto';
 import { JwtAuthGuard } from '../../../common/guards/auth.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 import { EAppointmentStatus, EUserRole } from '../../../../generated/prisma';
 import { Roles } from '../../../common/decorators/role.decorator';
 import { UseGuards } from '@nestjs/common';
-import { RescheduleAppointmentDto } from '../dtos/rescheduleAppointmentDto.dto';
+import { RescheduleAppointmentDto } from '../dtos/reschedule-appointment.dto';
 import { AppointmentResponse } from '../dtos/appointment.response';
 import { UserId } from '../../../common/decorators/user-id.decorator';
 
@@ -34,7 +34,7 @@ export class AppointmentsController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.RECEPCIONISTA, EUserRole.SUPERADMIN)
-  createAppointment(@Body() appointmentDto: AppointmentForCreationDto) {
+  createAppointment(@Body() appointmentDto: CreateAppointmentDto) {
     return this.appointmentsService.createAppointment(appointmentDto);
   }
 

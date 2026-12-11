@@ -5,7 +5,7 @@ import {
   CallHandler,
 } from '@nestjs/common';
 import { Observable, map } from 'rxjs';
-import { ApiResponse } from '../interfaces/api.response';
+import { ApiResponse } from '../types/api.response';
 
 @Injectable()
 export class ResponseInterceptor implements NestInterceptor {

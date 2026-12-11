@@ -1,30 +1,30 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../config/prisma/prisma.service';
-import { PetForCreationDto } from '../dtos/petForCreationDto.dto';
+import { CreatePetDto } from '../dtos/create-pet.dto';
 import {
   EPetGender,
   EPetSpecies,
   Pet,
   Prisma,
 } from '../../../../generated/prisma';
-import { petToPetResponse } from '../../../common/mappers/pet.mapper';
+import { petToPetResponse } from '../mappers/pet.mapper';
 import { PetResponse } from '../dtos/pet.response';
-import { PetForUpdateDto } from '../dtos/petForUpdateDto.dto';
+import { UpdatePetDto } from '../dtos/update-pet.dto';
 import {
   MetaQueryDto,
   SortOrder,
-} from '../../../common/utils/pagination/metaQueryDto.dto';
+} from '../../../common/utils/pagination/dtos/meta-query.dto';
 import {
   PaginatedMeta,
   PaginatedResponse,
 } from '../../../common/utils/pagination/paginated.response';
-import { buildPaginatedResponse } from '../../../common/utils/pagination/buildPaginatedResponse';
+import { buildPaginatedResponse } from '../../../common/utils/pagination/build-paginated-response';
 
 @Injectable()
 export class PetsService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async createPet(createPetDto: PetForCreationDto): Promise<PetResponse> {
+  async createPet(createPetDto: CreatePetDto): Promise<PetResponse> {
     await this.validateOwnerExists(createPetDto.ownerId);
     if (await this.getPetOwnerByName(createPetDto.name, createPetDto.ownerId)) {
       throw new BadRequestException(
@@ -93,7 +93,7 @@ export class PetsService {
     });
   }
 
-  async updatePet(updatePetDto: PetForUpdateDto): Promise<PetResponse> {
+  async updatePet(updatePetDto: UpdatePetDto): Promise<PetResponse> {
     const { id, ...rest } = updatePetDto;
 
     const foundPet = await this.getPetById(id);
@@ -109,7 +109,7 @@ export class PetsService {
 
     const data = Object.fromEntries(
       Object.entries(rest).filter(([, value]) => value !== undefined),
-    ) as Partial<PetForUpdateDto>;
+    ) as Partial<UpdatePetDto>;
     const updatedPet = await this.prisma.pet.update({
       where: { id },
       data,

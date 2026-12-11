@@ -14,11 +14,11 @@ import {
 import { PrismaService } from '../../../config/prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
 import { ScheduleConfigResponse } from '../dtos/schedule-config.response';
-import { scheduleConfigToScheduleConfigResponse } from '../../../common/mappers/schedule.mappers';
+import { scheduleConfigToScheduleConfigResponse } from '../mappers/schedule-config.mapper';
 import {
-  ScheduleConfigDayForUpdateDto,
-  ScheduleConfigForUpdateDto,
-} from '../dtos/scheduleConfigForUpdateDto.dto';
+  UpdateScheduleConfigDayDto,
+  UpdateScheduleConfigDto,
+} from '../dtos/update-schedule-config.dto';
 
 @Injectable()
 export class ScheduleConfigService {
@@ -61,7 +61,7 @@ export class ScheduleConfigService {
 
   async updateScheduleConfig(
     vetId: string,
-    request: ScheduleConfigForUpdateDto,
+    request: UpdateScheduleConfigDto,
   ): Promise<ScheduleConfigResponse> {
     const userFound = await this.userExists(vetId);
     if (!userFound) throw new NotFoundException('Usuario no encontrado');
@@ -143,7 +143,7 @@ export class ScheduleConfigService {
   }
 
   private validateDayUpdate(
-    dayToUpdate: ScheduleConfigDayForUpdateDto,
+    dayToUpdate: UpdateScheduleConfigDayDto,
     currentDay: ScheduleConfigDay,
   ) {
     const { startTime, endTime, weekday } = dayToUpdate;

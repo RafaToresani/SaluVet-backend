@@ -11,16 +11,16 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { PetsService } from '../services/pets.service';
-import { PetForCreationDto } from '../dtos/petForCreationDto.dto';
+import { CreatePetDto } from '../dtos/create-pet.dto';
 import { PetResponse } from '../dtos/pet.response';
 import { ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../common/guards/auth.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 import { Roles } from '../../../common/decorators/role.decorator';
 import { EUserRole } from '../../../../generated/prisma';
-import { PetForUpdateDto } from '../dtos/petForUpdateDto.dto';
-import { petToPetResponse } from '../../../common/mappers/pet.mapper';
-import { MetaQueryDto } from '../../../common/utils/pagination/metaQueryDto.dto';
+import { UpdatePetDto } from '../dtos/update-pet.dto';
+import { petToPetResponse } from '../mappers/pet.mapper';
+import { MetaQueryDto } from '../../../common/utils/pagination/dtos/meta-query.dto';
 import { PaginatedResponse } from '../../../common/utils/pagination/paginated.response';
 
 @Controller('pets')
@@ -34,9 +34,7 @@ export class PetsController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.RECEPCIONISTA, EUserRole.SUPERADMIN)
-  async createPet(
-    @Body() createPetDto: PetForCreationDto,
-  ): Promise<PetResponse> {
+  async createPet(@Body() createPetDto: CreatePetDto): Promise<PetResponse> {
     return await this.petsService.createPet(createPetDto);
   }
 
@@ -76,7 +74,7 @@ export class PetsController {
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.RECEPCIONISTA, EUserRole.SUPERADMIN)
-  async updatePet(@Body() updatePetDto: PetForUpdateDto): Promise<PetResponse> {
+  async updatePet(@Body() updatePetDto: UpdatePetDto): Promise<PetResponse> {
     return await this.petsService.updatePet(updatePetDto);
   }
 

@@ -12,7 +12,7 @@ import { PetsModule } from './modules/pets/pets.module';
 import { ScheduleModule } from './modules/schedule/schedule.module';
 import { ClinicalServicesModule } from './modules/clinical-services/clinical-services.module';
 import { ClinicalServicesService } from './modules/clinical-services/services/clinical-services.service';
-import { ClinicalServiceForCreationDto } from './modules/clinical-services/dto/clinicalServiceForCreationDto.dto';
+import { CreateClinicalServiceDto } from './modules/clinical-services/dtos/create-clinical-service.dto';
 import { AppointmentsModule } from './modules/appointments/appointments.module';
 import { MedicalRecordsModule } from './modules/medical-records/medical-records.module';
 import * as fs from 'fs';
@@ -69,12 +69,13 @@ export class AppModule {
 
     const filePath = path.join(
       __dirname,
-      'common',
+      'modules',
+      'clinical-services',
       'seeds',
       'clinical-services.json',
     );
     const fileContent = fs.readFileSync(filePath, 'utf-8');
-    const services = JSON.parse(fileContent) as ClinicalServiceForCreationDto[];
+    const services = JSON.parse(fileContent) as CreateClinicalServiceDto[];
 
     await this.clinicalService.bulkCreate(services);
   }

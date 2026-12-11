@@ -1,7 +1,7 @@
 import {
   MetaQueryDto,
   SortOrder,
-} from '../../../src/common/utils/pagination/metaQueryDto.dto';
+} from '../../../src/common/utils/pagination/dtos/meta-query.dto';
 import { petMock } from '../pets/pets.mock';
 
 export const ownerMock = {

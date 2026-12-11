@@ -10,6 +10,7 @@ Enforcement actual (`eslint.config.mjs`, base `recommendedTypeChecked`):
 | `@typescript-eslint/no-explicit-any` | `error` |
 | `@typescript-eslint/no-non-null-assertion` | `error` |
 | `no-restricted-imports` (aliases `src/`, `test/`, `generated/`) | `error` |
+| `eslint-plugin-check-file` (nombres en kebab-case, DTOs en `dtos/`, mappers en `mappers/`) | `error` |
 | `@typescript-eslint/no-floating-promises` | `warn` |
 | `@typescript-eslint/no-unsafe-argument` | `warn` |
 | Magic strings | sin regla |
@@ -45,6 +46,12 @@ Enforcement actual (`eslint.config.mjs`, base `recommendedTypeChecked`):
 
 - **Siempre relativos** (`./x`, `../x`), también para el cliente de Prisma (`../../../generated/prisma`) y para los mocks de `test/mocks/` desde un spec. No usar los aliases `src/...`, `test/...` ni `generated/...`.
 - Enforcement: `no-restricted-imports` en `error` rechaza los imports y re-exports que empiezan con `src/`, `test/` o `generated/`. Además, `tsconfig.json` no declara `baseUrl` ni `paths`, así que un alias tampoco compila.
+- Brecha: ninguna.
+
+## Nombres de archivo
+
+- Archivos `.ts` y carpetas de `src/` y `test/` en kebab-case, con sufijo por rol (`create-pet.dto.ts`, `pet.mapper.ts`). Todo `*.dto.ts` va en `dtos/` y todo `*.mapper.ts` en `mappers/`. La estructura de carpetas de un módulo está en [architecture.md](architecture.md).
+- Enforcement: `eslint-plugin-check-file` en `error` (`filename-naming-convention`, `folder-naming-convention` y `folder-match-with-fex`).
 - Brecha: ninguna.
 
 ## Barrels

@@ -1,17 +1,17 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../config/prisma/prisma.service';
-import { ClinicalServiceForCreationDto } from '../dto/clinicalServiceForCreationDto.dto';
-import { ClinicalServiceResponse } from '../dto/clinical-service.response';
+import { CreateClinicalServiceDto } from '../dtos/create-clinical-service.dto';
+import { ClinicalServiceResponse } from '../dtos/clinical-service.response';
 import { ClinicalService, EUserRole } from '../../../../generated/prisma';
-import { clinicalServiceToClinicalServiceResponse } from '../../../common/mappers/clinical-service.mappers';
-import { ClinicalServiceForUpdateDto } from '../dto/clinicalServiceForUpdateDto.dto';
+import { clinicalServiceToClinicalServiceResponse } from '../mappers/clinical-service.mapper';
+import { UpdateClinicalServiceDto } from '../dtos/update-clinical-service.dto';
 
 @Injectable()
 export class ClinicalServicesService {
   constructor(private readonly prisma: PrismaService) {}
 
   async createClinicalService(
-    request: ClinicalServiceForCreationDto,
+    request: CreateClinicalServiceDto,
   ): Promise<ClinicalServiceResponse> {
     const clinicalService = await this.getClinicalServiceByName(request.name);
     if (clinicalService) {
@@ -48,7 +48,7 @@ export class ClinicalServicesService {
   }
 
   async updateClinicalService(
-    request: ClinicalServiceForUpdateDto,
+    request: UpdateClinicalServiceDto,
   ): Promise<ClinicalServiceResponse> {
     const clinicalService = await this.getClinicalServiceById(request.id);
     if (!clinicalService) {
@@ -152,7 +152,7 @@ export class ClinicalServicesService {
     return this.prisma.clinicalService.count();
   }
 
-  async bulkCreate(services: ClinicalServiceForCreationDto[]): Promise<void> {
+  async bulkCreate(services: CreateClinicalServiceDto[]): Promise<void> {
     await this.prisma.clinicalService.createMany({
       data: services,
     });

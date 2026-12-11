@@ -1,5 +1,6 @@
 // @ts-check
 import eslint from '@eslint/js';
+import checkFile from 'eslint-plugin-check-file';
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
@@ -79,6 +80,25 @@ export default tseslint.config(
       '@typescript-eslint/no-non-null-assertion': 'error',
       '@typescript-eslint/no-floating-promises': 'warn',
       '@typescript-eslint/no-unsafe-argument': 'warn',
+    },
+  },
+  {
+    files: ['src/**/*.ts', 'test/**/*.ts'],
+    plugins: { 'check-file': checkFile },
+    rules: {
+      'check-file/filename-naming-convention': [
+        'error',
+        { '**/*.ts': 'KEBAB_CASE' },
+        { ignoreMiddleExtensions: true },
+      ],
+      'check-file/folder-naming-convention': [
+        'error',
+        { 'src/**/': 'KEBAB_CASE', 'test/**/': 'KEBAB_CASE' },
+      ],
+      'check-file/folder-match-with-fex': [
+        'error',
+        { '*.dto.ts': '**/dtos/', '*.mapper.ts': '**/mappers/' },
+      ],
     },
   },
 );

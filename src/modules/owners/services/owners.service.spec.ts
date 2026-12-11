@@ -8,7 +8,7 @@ import {
   metaQueryDtoMock,
   ownerUpdateDto,
 } from '../../../../test/mocks/owner/owners.mock';
-import { ownerToResponseWithPets } from '../../../common/mappers/owner.mappers';
+import { ownerToResponseWithPets } from '../mappers/owner.mapper';
 
 describe('OwnersService', () => {
   let service: OwnersService;

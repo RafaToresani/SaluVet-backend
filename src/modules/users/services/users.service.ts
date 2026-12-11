@@ -10,11 +10,11 @@ import { EUserRole, User } from '../../../../generated/prisma';
 import { PrismaService } from '../../../config/prisma/prisma.service';
 import * as bcrypt from 'bcrypt';
 import { RegisterDto } from '../../auth/dtos/register.dto';
-import { UserResponse } from '../dto/user.response';
-import { userToUserResponse } from '../../../common/mappers/user.mapper';
-import { UserForUpdateDto } from '../dto/userForUpdateDto.dto';
-import { UpdatePasswordDto } from '../dto/updatePasswordDto.dto';
-import { UserForUpdateDtoBySuperAdminDto } from '../dto/userForUpdateDtoBySuperAdminDto.dto';
+import { UserResponse } from '../dtos/user.response';
+import { userToUserResponse } from '../mappers/user.mapper';
+import { UpdateUserDto } from '../dtos/update-user.dto';
+import { UpdatePasswordDto } from '../dtos/update-password.dto';
+import { UpdateUserBySuperAdminDto } from '../dtos/update-user-by-super-admin.dto';
 import { ConfigService } from '@nestjs/config';
 import { ScheduleConfigService } from '../../schedule/services/schedule-config.service';
 import { ClinicalServicesService } from '../../clinical-services/services/clinical-services.service';
@@ -118,7 +118,7 @@ export class UsersService {
 
   async updateUser(
     userId: string,
-    request: UserForUpdateDto,
+    request: UpdateUserDto,
   ): Promise<UserResponse> {
     const userFound = await this.prisma.user.findUnique({
       where: {
@@ -145,7 +145,7 @@ export class UsersService {
 
   async updateUserBySuperadmin(
     id: string,
-    request: UserForUpdateDtoBySuperAdminDto,
+    request: UpdateUserBySuperAdminDto,
   ): Promise<UserResponse> {
     const userFound = await this.prisma.user.findUnique({
       where: {

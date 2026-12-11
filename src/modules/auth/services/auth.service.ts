@@ -5,6 +5,7 @@ import { JwtService } from '@nestjs/jwt';
 import { LoginDto } from '../dtos/login.dto';
 import * as bcrypt from 'bcrypt';
 import { AuthResponse } from '../dtos/auth.response';
+import { toAuthResponse } from '../mappers/auth.mapper';
 
 @Injectable()
 export class AuthService {
@@ -23,9 +24,7 @@ export class AuthService {
     );
     if (!isPasswordValid)
       throw new UnauthorizedException('Credenciales incorrectas');
-    return {
-      accessToken: this.generateToken(user),
-    };
+    return toAuthResponse(this.generateToken(user));
   }
 
   generateToken(user: User): string {

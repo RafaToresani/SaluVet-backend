@@ -10,17 +10,17 @@ import {
 } from '@nestjs/common';
 import { MedicalRecordsService } from '../services/medical-records.service';
 import {
-  MedicalRecordForCreationDto,
-  VaccineForCreationDto,
-} from '../dtos/medicalRecordForCreationDto.dto';
+  CreateMedicalRecordDto,
+  CreateVaccineDto,
+} from '../dtos/create-medical-record.dto';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 import { JwtAuthGuard } from '../../../common/guards/auth.guard';
 import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { UserId } from '../../../common/decorators/user-id.decorator';
 import { Roles } from '../../../common/decorators/role.decorator';
 import { EUserRole } from '../../../../generated/prisma';
-import { MedicalRecordForUpdateDto } from '../dtos/medicalRecordForUpdateDto.dto';
-import { VaccineForUpdateDto } from '../dtos/vaccineForUpdateDto.dto';
+import { UpdateMedicalRecordDto } from '../dtos/update-medical-record.dto';
+import { UpdateVaccineDto } from '../dtos/update-vaccine.dto';
 
 @Controller('medical-records')
 export class MedicalRecordsController {
@@ -33,11 +33,11 @@ export class MedicalRecordsController {
   @Roles(EUserRole.VETERINARIO)
   async createMedicalRecord(
     @UserId() userId: string,
-    @Body() medicalRecordForCreationDto: MedicalRecordForCreationDto,
+    @Body() createMedicalRecordDto: CreateMedicalRecordDto,
   ) {
     return this.medicalRecordsService.createMedicalRecord(
       userId,
-      medicalRecordForCreationDto,
+      createMedicalRecordDto,
     );
   }
 
@@ -60,11 +60,11 @@ export class MedicalRecordsController {
   @Roles(EUserRole.VETERINARIO)
   async updateMedicalRecord(
     @UserId() userId: string,
-    @Body() medicalRecordForUpdateDto: MedicalRecordForUpdateDto,
+    @Body() updateMedicalRecordDto: UpdateMedicalRecordDto,
   ) {
     return this.medicalRecordsService.updateMedicalRecord(
       userId,
-      medicalRecordForUpdateDto,
+      updateMedicalRecordDto,
     );
   }
 
@@ -76,12 +76,12 @@ export class MedicalRecordsController {
   async createVaccine(
     @UserId() userId: string,
     @Query('medicalRecordId') medicalRecordId: string,
-    @Body() vaccineForCreationDto: VaccineForCreationDto,
+    @Body() createVaccineDto: CreateVaccineDto,
   ) {
     return this.medicalRecordsService.createVaccine(
       userId,
       medicalRecordId,
-      vaccineForCreationDto,
+      createVaccineDto,
     );
   }
 
@@ -92,12 +92,9 @@ export class MedicalRecordsController {
   @Roles(EUserRole.VETERINARIO)
   async updateVaccine(
     @UserId() userId: string,
-    @Body() vaccineForUpdateDto: VaccineForUpdateDto,
+    @Body() updateVaccineDto: UpdateVaccineDto,
   ) {
-    return this.medicalRecordsService.updateVaccine(
-      userId,
-      vaccineForUpdateDto,
-    );
+    return this.medicalRecordsService.updateVaccine(userId, updateVaccineDto);
   }
 
   @Delete('vaccines')

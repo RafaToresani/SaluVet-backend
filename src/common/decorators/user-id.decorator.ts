@@ -1,5 +1,5 @@
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
-import { AuthenticatedRequest } from '../interfaces/authenticated-request';
+import { AuthenticatedRequest } from '../types/authenticated-request';
 
 export const UserId = createParamDecorator(
   (data: unknown, ctx: ExecutionContext) => {

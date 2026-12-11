@@ -8,7 +8,7 @@ import {
   updateClinicalServiceDtoMock,
   userClinicalServiceMock,
 } from '../../../../test/mocks/clinical-services/clinical-services.mock';
-import { clinicalServiceToClinicalServiceResponse } from '../../../common/mappers/clinical-service.mappers';
+import { clinicalServiceToClinicalServiceResponse } from '../mappers/clinical-service.mapper';
 
 describe('ClinicalServicesService', () => {
   let service: ClinicalServicesService;

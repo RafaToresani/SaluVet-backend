@@ -21,12 +21,12 @@ import {
 import { JwtAuthGuard } from '../../../common/guards/auth.guard';
 import { Roles } from '../../../common/decorators/role.decorator';
 import { EUserRole } from '../../../../generated/prisma';
-import { UserResponse } from '../dto/user.response';
-import { GetUsersQueryDto } from '../dto/getUsersQueryDto.dto';
-import { UserForUpdateDto } from '../dto/userForUpdateDto.dto';
+import { UserResponse } from '../dtos/user.response';
+import { GetUsersQueryDto } from '../dtos/get-users-query.dto';
+import { UpdateUserDto } from '../dtos/update-user.dto';
 import { UserId } from '../../../common/decorators/user-id.decorator';
-import { UpdatePasswordDto } from '../dto/updatePasswordDto.dto';
-import { UserForUpdateDtoBySuperAdminDto } from '../dto/userForUpdateDtoBySuperAdminDto.dto';
+import { UpdatePasswordDto } from '../dtos/update-password.dto';
+import { UpdateUserBySuperAdminDto } from '../dtos/update-user-by-super-admin.dto';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 
 @Controller('users')
@@ -138,7 +138,7 @@ export class UsersController {
   @Roles(EUserRole.SUPERADMIN)
   updateUserBySuperadmin(
     @Param('id') id: string,
-    @Body() request: UserForUpdateDtoBySuperAdminDto,
+    @Body() request: UpdateUserBySuperAdminDto,
   ): Promise<UserResponse> {
     return this.usersService.updateUserBySuperadmin(id, request);
   }
@@ -174,14 +174,14 @@ export class UsersController {
   @ApiResponse({ status: 400, description: 'Datos inválidos' })
   @ApiResponse({ status: 401, description: 'No autorizado' })
   @ApiBody({
-    type: UserForUpdateDto,
+    type: UpdateUserDto,
     description: 'Datos para actualizar el usuario',
   })
   @ApiBearerAuth('JWT-auth')
   @UseGuards(JwtAuthGuard)
   updateUser(
     @UserId() userId: string,
-    @Body() request: UserForUpdateDto,
+    @Body() request: UpdateUserDto,
   ): Promise<UserResponse> {
     return this.usersService.updateUser(userId, request);
   }
