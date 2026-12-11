@@ -6,7 +6,7 @@ import { TEST_SUPERADMIN } from './test-env';
 
 interface LoginBody {
   success: boolean;
-  data: { accessToken?: string } | null;
+  data: { accessToken?: string; refreshToken?: string } | null;
 }
 
 describe('POST /api/v1/auth/login (integration)', () => {
@@ -24,7 +24,7 @@ describe('POST /api/v1/auth/login (integration)', () => {
     await app.close();
   });
 
-  it('returns an accessToken for the seeded superadmin', async () => {
+  it('returns an accessToken and a refreshToken for the seeded superadmin', async () => {
     const res = await request(app.getHttpServer())
       .post('/api/v1/auth/login')
       .send(TEST_SUPERADMIN)
@@ -33,6 +33,7 @@ describe('POST /api/v1/auth/login (integration)', () => {
     const body = res.body as LoginBody;
     expect(body.success).toBe(true);
     expect(body.data?.accessToken).toEqual(expect.any(String));
+    expect(body.data?.refreshToken).toEqual(expect.any(String));
   });
 
   it('rejects a wrong password without returning a token', async () => {
@@ -43,6 +44,7 @@ describe('POST /api/v1/auth/login (integration)', () => {
     expect(res.status).toBeGreaterThanOrEqual(400);
     expect(res.status).toBeLessThan(500);
     expect(JSON.stringify(res.body)).not.toContain('accessToken');
+    expect(JSON.stringify(res.body)).not.toContain('refreshToken');
   });
 
   it('rejects properties that are not allowed (validation is configured)', async () => {

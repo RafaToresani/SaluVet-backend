@@ -28,7 +28,7 @@ Línea base: `npm test` con 287 tests en 18 suites, y `npm run test:integration`
 
 ## 6. Integración
 
-- [ ] 6.1 Actualizar `auth-login.int-spec.ts` para que `login` devuelva `refreshToken`. Escribir `auth-sessions.int-spec.ts`: refresh con rotación, reuso que revoca la familia, logout, usuario desactivado que no puede renovar y cuyos tokens quedan revocados, y rol cambiado que aparece en el access token nuevo. Verificar con `npm run test:db:up`, `npm run test:integration` y `npm run test:db:down`.
+- [x] 6.1 Actualizar `auth-login.int-spec.ts` para que `login` devuelva `refreshToken`. Escribir `auth-sessions.int-spec.ts`: refresh con rotación, reuso que revoca la familia, logout, usuario desactivado que no puede renovar y cuyos tokens quedan revocados, y rol cambiado que aparece en el access token nuevo. Verificar con `npm run test:db:up`, `npm run test:integration` y `npm run test:db:down`.
 
 ## 7. Documentación
 
