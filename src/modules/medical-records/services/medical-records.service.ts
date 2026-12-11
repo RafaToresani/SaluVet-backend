@@ -33,10 +33,10 @@ export class MedicalRecordsService {
 
   async createMedicalRecord(
     vetId: string,
-    medicalRecordForCreationDto: CreateMedicalRecordDto,
+    createMedicalRecordDto: CreateMedicalRecordDto,
   ): Promise<void> {
     const { appointmentId, diagnosis, treatment, notes, vaccines } =
-      medicalRecordForCreationDto;
+      createMedicalRecordDto;
 
     const appointment =
       await this.appointmentsService.getAppointmentById(appointmentId);
@@ -90,9 +90,9 @@ export class MedicalRecordsService {
 
   async updateMedicalRecord(
     vetId: string,
-    medicalRecordForUpdateDto: UpdateMedicalRecordDto,
+    updateMedicalRecordDto: UpdateMedicalRecordDto,
   ): Promise<void> {
-    const { id, diagnosis, treatment, notes } = medicalRecordForUpdateDto;
+    const { id, diagnosis, treatment, notes } = updateMedicalRecordDto;
 
     const medicalRecord = await this.findMedicalRecordById(id);
     if (!medicalRecord)
@@ -153,7 +153,7 @@ export class MedicalRecordsService {
   async createVaccine(
     userId: string,
     medicalRecordId: string,
-    vaccineForCreationDto: CreateVaccineDto,
+    createVaccineDto: CreateVaccineDto,
   ) {
     const medicalRecord = await this.findMedicalRecordById(medicalRecordId);
     if (!medicalRecord)
@@ -166,8 +166,8 @@ export class MedicalRecordsService {
 
     const vaccine = await this.prisma.vaccines.create({
       data: {
-        name: vaccineForCreationDto.name,
-        description: vaccineForCreationDto.description || '',
+        name: createVaccineDto.name,
+        description: createVaccineDto.description || '',
         date: new Date(),
         medicalRecords: {
           connect: { id: medicalRecordId },
@@ -178,8 +178,8 @@ export class MedicalRecordsService {
     return vaccine;
   }
 
-  async updateVaccine(userId: string, vaccineForUpdateDto: UpdateVaccineDto) {
-    const { id, name, description } = vaccineForUpdateDto;
+  async updateVaccine(userId: string, updateVaccineDto: UpdateVaccineDto) {
+    const { id, name, description } = updateVaccineDto;
 
     const vaccine = await this.prisma.vaccines.findUnique({
       where: { id },

@@ -33,11 +33,11 @@ export class MedicalRecordsController {
   @Roles(EUserRole.VETERINARIO)
   async createMedicalRecord(
     @UserId() userId: string,
-    @Body() medicalRecordForCreationDto: CreateMedicalRecordDto,
+    @Body() createMedicalRecordDto: CreateMedicalRecordDto,
   ) {
     return this.medicalRecordsService.createMedicalRecord(
       userId,
-      medicalRecordForCreationDto,
+      createMedicalRecordDto,
     );
   }
 
@@ -60,11 +60,11 @@ export class MedicalRecordsController {
   @Roles(EUserRole.VETERINARIO)
   async updateMedicalRecord(
     @UserId() userId: string,
-    @Body() medicalRecordForUpdateDto: UpdateMedicalRecordDto,
+    @Body() updateMedicalRecordDto: UpdateMedicalRecordDto,
   ) {
     return this.medicalRecordsService.updateMedicalRecord(
       userId,
-      medicalRecordForUpdateDto,
+      updateMedicalRecordDto,
     );
   }
 
@@ -76,12 +76,12 @@ export class MedicalRecordsController {
   async createVaccine(
     @UserId() userId: string,
     @Query('medicalRecordId') medicalRecordId: string,
-    @Body() vaccineForCreationDto: CreateVaccineDto,
+    @Body() createVaccineDto: CreateVaccineDto,
   ) {
     return this.medicalRecordsService.createVaccine(
       userId,
       medicalRecordId,
-      vaccineForCreationDto,
+      createVaccineDto,
     );
   }
 
@@ -92,12 +92,9 @@ export class MedicalRecordsController {
   @Roles(EUserRole.VETERINARIO)
   async updateVaccine(
     @UserId() userId: string,
-    @Body() vaccineForUpdateDto: UpdateVaccineDto,
+    @Body() updateVaccineDto: UpdateVaccineDto,
   ) {
-    return this.medicalRecordsService.updateVaccine(
-      userId,
-      vaccineForUpdateDto,
-    );
+    return this.medicalRecordsService.updateVaccine(userId, updateVaccineDto);
   }
 
   @Delete('vaccines')

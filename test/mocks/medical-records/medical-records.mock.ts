@@ -27,7 +27,7 @@ export const medicalRecordsDtoMock = {
   vaccines: [vaccineDtoMock],
 };
 
-export const medicalRecordsForUpdateDtoMock = {
+export const updateMedicalRecordDtoMock = {
   medicalRecordsId: medicalRecordsMock.id,
   diagnosis: 'Diagnosis II',
   treatment: 'Treatment II',
