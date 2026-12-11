@@ -1,9 +1,9 @@
 import { IsEnum, IsOptional } from 'class-validator';
-import { UserForUpdateDto } from './userForUpdateDto.dto';
+import { UpdateUserDto } from './update-user.dto';
 import { EUserRole } from '../../../../generated/prisma';
 import { ApiProperty } from '@nestjs/swagger';
 
-export class UserForUpdateDtoBySuperAdminDto extends UserForUpdateDto {
+export class UpdateUserBySuperAdminDto extends UpdateUserDto {
   @IsEnum(EUserRole)
   @IsOptional()
   @ApiProperty({

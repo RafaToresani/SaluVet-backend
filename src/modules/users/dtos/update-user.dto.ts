@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsOptional, IsString } from 'class-validator';
 
-export class UserForUpdateDto {
+export class UpdateUserDto {
   @IsString()
   @IsOptional()
   @ApiProperty({ example: 'John Doe', description: 'The name of the user' })
