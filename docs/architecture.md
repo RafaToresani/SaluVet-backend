@@ -29,7 +29,7 @@ errores en cualquier paso → HttpExceptionFilter
 ```
 
 - **Pipeline global** (`src/config/configure-app.ts`): prefijo `api/<versión>`, `LoggingInterceptor`, `ResponseInterceptor`, `HttpExceptionFilter` y `ValidationPipe` con `whitelist`, `forbidNonWhitelisted` y `transform`. Los tests de integración lo reutilizan.
-- **Guards por ruta:** `@UseGuards(JwtAuthGuard, RolesGuard)` y `@Roles(...)`. `JwtAuthGuard` (`src/common/guards/auth.guard.ts`) usa la `JwtStrategy` de `auth`; `RolesGuard` compara el rol del token con los de `@Roles`.
+- **Guards por ruta:** `@UseGuards(JwtAuthGuard, RolesGuard)` y `@Roles(...)`. `JwtAuthGuard` (`src/common/guards/auth.guard.ts`) usa la `JwtStrategy` de `auth`; `RolesGuard` compara el rol del token con los de `@Roles`. El token solo dura 15 minutos (ver Sesiones en Decisiones).
 - **Controller:** recibe el DTO validado y delega. No accede a datos.
 - **Service:** reglas de negocio y acceso a datos con `PrismaService`, sin repositorios intermedios.
 - **Mapper:** función pura que convierte la entidad de Prisma en el `*.response` que se expone. Nunca se devuelve la entidad tal cual: por ejemplo, el hash de la contraseña no sale.
@@ -104,6 +104,11 @@ Formato: contexto / decisión / consecuencias. **Inferida** marca una decisión 
   - Swagger no muestra la envoltura.
 
   Las alternativas (sacar el envelope y usar errores RFC 9457, o mantenerlo tipado en Swagger) cambian el contrato de la API y se deciden en un ticket aparte.
+
+### Sesiones: access token corto y refresh token rotativo
+- **Contexto:** el JWT se validaba solo por firma y vencimiento, así que un usuario desactivado o con otro rol conservaba el acceso hasta que vencía el token (#83).
+- **Decisión:** el access token dura 15 minutos (`JWT_EXPIRES_IN`). Junto con él, `login` devuelve un refresh token opaco de 7 días (`JWT_REFRESH_EXPIRES_IN_DAYS`), guardado como hash SHA-256 en `refresh_tokens`. `POST /auth/refresh` lo rota: cada uso lo invalida y, si se reusa uno ya usado, se revoca toda la sesión. `POST /auth/logout` lo revoca, y desactivar a un usuario revoca todos los suyos. Al renovar se vuelve a leer al usuario: si está inactivo responde `401` y el access token nuevo lleva su rol actual.
+- **Consecuencias:** no se consulta la base en cada request. A cambio, un access token vigente conserva el acceso y el rol anteriores hasta 15 minutos después de desactivar al usuario o cambiarle el rol. Sin ventana de gracia: un cliente que pierde la respuesta de un refresh debe iniciar sesión de nuevo. Los refresh tokens vencidos no se limpian y las sesiones no se revocan al cambiar la contraseña ni el rol; van en tickets aparte.
 
 ### Mappers como funciones puras — inferida
 - **Contexto:** las entidades de Prisma incluyen campos que no se exponen (contraseña) y relaciones anidadas.
