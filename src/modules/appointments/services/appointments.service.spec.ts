@@ -3,7 +3,7 @@ import { AppointmentsService } from './appointments.service';
 import { prismaMock } from '../../../../test/mocks/prisma.mock';
 import { PrismaService } from '../../../config/prisma/prisma.service';
 import { AppointmentResponse } from '../dtos/appointment.response';
-import { RescheduleAppointmentDto } from '../dtos/rescheduleAppointmentDto.dto';
+import { RescheduleAppointmentDto } from '../dtos/reschedule-appointment.dto';
 import { ClinicalServicesService } from '../../clinical-services/services/clinical-services.service';
 import { clinicalServicesServiceMock } from '../../../../test/mocks/clinical-services/clinical-services.service.mock';
 import { PetsService } from '../../pets/services/pets.service';

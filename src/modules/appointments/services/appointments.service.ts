@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../../../config/prisma/prisma.service';
-import { AppointmentForCreationDto } from '../dtos/appointmentForCreationDto.dto';
+import { CreateAppointmentDto } from '../dtos/create-appointment.dto';
 import { PetsService } from '../../pets/services/pets.service';
 import { UsersService } from '../../users/services/users.service';
 import {
@@ -23,7 +23,7 @@ import { ClinicalServicesService } from '../../clinical-services/services/clinic
 import { ScheduleConfigService } from '../../schedule/services/schedule-config.service';
 import { AppointmentResponse } from '../dtos/appointment.response';
 import { appointmentToAppointmentResponse } from '../mappers/appointment.mapper';
-import { RescheduleAppointmentDto } from '../dtos/rescheduleAppointmentDto.dto';
+import { RescheduleAppointmentDto } from '../dtos/reschedule-appointment.dto';
 
 @Injectable()
 export class AppointmentsService {
@@ -36,7 +36,7 @@ export class AppointmentsService {
   ) {}
 
   async createAppointment(
-    request: AppointmentForCreationDto,
+    request: CreateAppointmentDto,
   ): Promise<AppointmentResponse> {
     const {
       petId,

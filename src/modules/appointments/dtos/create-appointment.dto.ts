@@ -10,7 +10,7 @@ import {
   Max,
 } from 'class-validator';
 
-export class AppointmentForCreationDto {
+export class CreateAppointmentDto {
   @ApiProperty({
     description: 'id de la mascota',
     example: '123e4567-e89b-12d3-a456-426614174000',
@@ -41,7 +41,7 @@ export class AppointmentForCreationDto {
   })
   @IsNotEmpty()
   @IsArray()
-  services: AppointmentServicesForCreationDto[];
+  services: CreateAppointmentServiceDto[];
 
   @ApiProperty({
     description: 'tiempo de agregado opcional para la cita',
@@ -96,7 +96,7 @@ export class AppointmentForCreationDto {
   startTime: number;
 }
 
-export class AppointmentServicesForCreationDto {
+export class CreateAppointmentServiceDto {
   @ApiProperty({
     description: 'id del servicio',
     example: '123e4567-e89b-12d3-a456-426614174000',
