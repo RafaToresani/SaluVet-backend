@@ -10,14 +10,14 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ClinicalServicesService } from '../services/clinical-services.service';
-import { ClinicalServiceForCreationDto } from '../dto/clinicalServiceForCreationDto.dto';
-import { ClinicalServiceResponse } from '../dto/clinical-service.response';
+import { ClinicalServiceForCreationDto } from '../dtos/clinicalServiceForCreationDto.dto';
+import { ClinicalServiceResponse } from '../dtos/clinical-service.response';
 import { Roles } from '../../../common/decorators/role.decorator';
 import { JwtAuthGuard } from '../../../common/guards/auth.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 import { EUserRole } from '../../../../generated/prisma';
 import { ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { ClinicalServiceForUpdateDto } from '../dto/clinicalServiceForUpdateDto.dto';
+import { ClinicalServiceForUpdateDto } from '../dtos/clinicalServiceForUpdateDto.dto';
 
 @Controller('clinical-services')
 export class ClinicalServicesController {

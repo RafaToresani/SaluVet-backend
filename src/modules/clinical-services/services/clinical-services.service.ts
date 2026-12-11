@@ -1,10 +1,10 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../config/prisma/prisma.service';
-import { ClinicalServiceForCreationDto } from '../dto/clinicalServiceForCreationDto.dto';
-import { ClinicalServiceResponse } from '../dto/clinical-service.response';
+import { ClinicalServiceForCreationDto } from '../dtos/clinicalServiceForCreationDto.dto';
+import { ClinicalServiceResponse } from '../dtos/clinical-service.response';
 import { ClinicalService, EUserRole } from '../../../../generated/prisma';
 import { clinicalServiceToClinicalServiceResponse } from '../mappers/clinical-service.mapper';
-import { ClinicalServiceForUpdateDto } from '../dto/clinicalServiceForUpdateDto.dto';
+import { ClinicalServiceForUpdateDto } from '../dtos/clinicalServiceForUpdateDto.dto';
 
 @Injectable()
 export class ClinicalServicesService {

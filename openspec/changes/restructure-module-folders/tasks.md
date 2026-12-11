@@ -10,7 +10,7 @@ Línea base de `npm test`: 286 tests en 17 suites, todos en verde. Cada grupo te
 
 ## 2. Carpetas y nombres de DTOs
 
-- [ ] 2.1 `git mv` de `users/dto/` a `users/dtos/` y de `clinical-services/dto/` a `clinical-services/dtos/`. Actualizar los imports. Verificar con `find src -type d -name dto`, que no devuelve nada, y con build y tests.
+- [x] 2.1 `git mv` de `users/dto/` a `users/dtos/` y de `clinical-services/dto/` a `clinical-services/dtos/`. Actualizar los imports. Verificar con `find src -type d -name dto`, que no devuelve nada, y con build y tests.
 - [ ] 2.2 Renombrar los archivos y las clases de DTO de `appointments`, `clinical-services`, `medical-records`, `owners`, `pets`, `schedule` y `users` según la tabla de design.md, un commit por módulo. Actualizar imports, usos y los mocks de `test/mocks/`. Verificar en cada commit con build, tests y lint.
 - [ ] 2.3 En `common/utils/pagination/`, mover `metaQueryDto.dto.ts` a `dtos/meta-query.dto.ts` y renombrar `buildPaginatedResponse.ts` a `build-paginated-response.ts`. Actualizar los imports, incluido `test/mocks/owner/owners.mock.ts`. Verificar con build y tests.
 - [ ] 2.4 Verificar que `grep -rnE "ForCreationDto|ForUpdateDto|ForSearchDto|Dto\.dto" src test` no devuelve nada, y que `find src test -name "*[A-Z]*.ts"` tampoco.

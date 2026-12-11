@@ -21,12 +21,12 @@ import {
 import { JwtAuthGuard } from '../../../common/guards/auth.guard';
 import { Roles } from '../../../common/decorators/role.decorator';
 import { EUserRole } from '../../../../generated/prisma';
-import { UserResponse } from '../dto/user.response';
-import { GetUsersQueryDto } from '../dto/getUsersQueryDto.dto';
-import { UserForUpdateDto } from '../dto/userForUpdateDto.dto';
+import { UserResponse } from '../dtos/user.response';
+import { GetUsersQueryDto } from '../dtos/getUsersQueryDto.dto';
+import { UserForUpdateDto } from '../dtos/userForUpdateDto.dto';
 import { UserId } from '../../../common/decorators/user-id.decorator';
-import { UpdatePasswordDto } from '../dto/updatePasswordDto.dto';
-import { UserForUpdateDtoBySuperAdminDto } from '../dto/userForUpdateDtoBySuperAdminDto.dto';
+import { UpdatePasswordDto } from '../dtos/updatePasswordDto.dto';
+import { UserForUpdateDtoBySuperAdminDto } from '../dtos/userForUpdateDtoBySuperAdminDto.dto';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 
 @Controller('users')

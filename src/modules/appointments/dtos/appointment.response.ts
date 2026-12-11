@@ -1,5 +1,5 @@
 import { EAppointmentStatus } from '../../../../generated/prisma';
-import { ClinicalServiceResponse } from '../../clinical-services/dto/clinical-service.response';
+import { ClinicalServiceResponse } from '../../clinical-services/dtos/clinical-service.response';
 import { OwnerResponse } from '../../owners/dtos/owner.response';
 import { PetResponse } from '../../pets/dtos/pet.response';
 
