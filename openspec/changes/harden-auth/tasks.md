@@ -36,9 +36,9 @@ Línea base: `npm test` con 287 tests en 18 suites, y `npm run test:integration`
 
 ## 8. Validar
 
-- [ ] 8.1 `openspec validate harden-auth --strict`.
-- [ ] 8.2 Pasos del CI: `npm run lint:check`, `npm run build`, `npm test` (línea base más los tests nuevos) y `npm run test:db:up` → `npm run test:integration` → `npm run test:db:down`.
-- [ ] 8.3 `grep -rn "eslint-disable" src test` y `grep -n "console" src/modules/auth/strategies/jwt.strategy.ts` no devuelven nada.
+- [x] 8.1 `openspec validate harden-auth --strict`.
+- [x] 8.2 Pasos del CI: `npm run lint:check`, `npm run build`, `npm test` (línea base más los tests nuevos) y `npm run test:db:up` → `npm run test:integration` → `npm run test:db:down`.
+- [x] 8.3 `grep -rn "eslint-disable" src test` y `grep -n "console" src/modules/auth/strategies/jwt.strategy.ts` no devuelven nada.
 
 ## Workflow follow-up
 

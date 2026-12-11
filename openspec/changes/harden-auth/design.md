@@ -77,6 +77,7 @@ Se borra el `console.log` de `JwtStrategy.validate`. Sumar logging estructurado 
 
 - [Un access token vigente conserva acceso y rol hasta 15 minutos] → Es la limitación elegida con B. Se documenta en `docs/architecture.md`.
 - [Un cliente que pierde la respuesta de un refresh queda con un token usado y pierde la sesión] → Aceptado: sin ventana de gracia. Hay que iniciar sesión de nuevo.
+- [En dos refresh simultáneos con el mismo token, el perdedor ve el token como usado y revoca la familia, y puede dejar sin sesión también al ganador] → Es el mismo caso que un reuso y se trata igual, por seguridad. Un cliente bien hecho no refresca en paralelo.
 - [La tabla crece con tokens usados y vencidos] → Fuera de alcance. Se anota como sugerencia: limpiarlos con una tarea programada.
 - [La migración se aplica en producción antes que el código nuevo] → Es solo una tabla nueva, así que el código viejo no se rompe. Hay que migrar antes de desplegar.
 - [Cambia la respuesta de `login`] → No hay frontend. Swagger refleja el cambio.
