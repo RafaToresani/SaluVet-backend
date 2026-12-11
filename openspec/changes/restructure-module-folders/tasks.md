@@ -32,9 +32,9 @@ Línea base de `npm test`: 286 tests en 17 suites, todos en verde. Cada grupo te
 
 ## 6. Validar
 
-- [ ] 6.1 `openspec validate restructure-module-folders --strict`.
+- [x] 6.1 `openspec validate restructure-module-folders --strict`.
 - [ ] 6.2 Pasos del CI: `npm run lint:check`, `npm run build`, `npm test` (línea base más el test de 1.3) y `npm run test:db:up` → `npm run test:integration` → `npm run test:db:down`.
-- [ ] 6.3 Verificar que `grep -rn "eslint-disable" src test` no devuelve nada.
+- [x] 6.3 Verificar que `grep -rn "eslint-disable" src test` no devuelve nada.
 
 ## Workflow follow-up
 
