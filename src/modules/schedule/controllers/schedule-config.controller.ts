@@ -8,7 +8,7 @@ import {
   ApiResponse,
 } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../common/guards/auth.guard';
-import { ScheduleConfigForUpdateDto } from '../dtos/scheduleConfigForUpdateDto.dto';
+import { UpdateScheduleConfigDto } from '../dtos/update-schedule-config.dto';
 import { UserId } from '../../../common/decorators/user-id.decorator';
 import { Roles } from '../../../common/decorators/role.decorator';
 import { EUserRole } from '../../../../generated/prisma';
@@ -78,7 +78,7 @@ export class ScheduleConfigController {
   @Roles(EUserRole.VETERINARIO)
   async updateScheduleConfig(
     @UserId() userId: string,
-    @Body() request: ScheduleConfigForUpdateDto,
+    @Body() request: UpdateScheduleConfigDto,
   ): Promise<ScheduleConfigResponse> {
     return this.scheduleConfigService.updateScheduleConfig(userId, request);
   }

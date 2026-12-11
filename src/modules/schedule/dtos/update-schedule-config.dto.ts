@@ -10,7 +10,7 @@ import { EWeekDay } from '../../../../generated/prisma';
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 
-export class ScheduleConfigDayForUpdateDto {
+export class UpdateScheduleConfigDayDto {
   @ApiProperty({
     enum: EWeekDay,
     description: 'Día de la semana',
@@ -44,14 +44,14 @@ export class ScheduleConfigDayForUpdateDto {
   endTime?: number;
 }
 
-export class ScheduleConfigForUpdateDto {
+export class UpdateScheduleConfigDto {
   @ApiProperty({
     description: 'Días de la semana y horarios disponibles',
-    type: [ScheduleConfigDayForUpdateDto],
+    type: [UpdateScheduleConfigDayDto],
   })
   @IsOptional()
   @IsArray()
   @ValidateNested({ each: true })
-  @Type(() => ScheduleConfigDayForUpdateDto)
-  days?: ScheduleConfigDayForUpdateDto[];
+  @Type(() => UpdateScheduleConfigDayDto)
+  days?: UpdateScheduleConfigDayDto[];
 }
