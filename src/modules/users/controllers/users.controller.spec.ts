@@ -1,16 +1,16 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { UsersController } from './users.controller';
 import { UsersService } from '../services/users.service';
-import { usersServiceMock } from 'test/mocks/users/users.service.mock';
+import { usersServiceMock } from '../../../../test/mocks/users/users.service.mock';
 import {
   createUserDtoMock,
   updatePasswordDtoMock,
   updateUserDtoMock,
   userRecepcionistaMock,
   userVeterinarioMock,
-} from 'test/mocks/users/users.mock';
+} from '../../../../test/mocks/users/users.mock';
 import { ConflictException, NotFoundException } from '@nestjs/common';
-import { EUserRole } from 'generated/prisma';
+import { EUserRole } from '../../../../generated/prisma';
 
 describe('UsersController', () => {
   let controller: UsersController;

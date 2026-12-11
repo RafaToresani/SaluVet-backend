@@ -1,11 +1,11 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { MedicalRecordsController } from './medical-records.controller';
 import { MedicalRecordsService } from '../services/medical-records.service';
-import { medicalRecordsServiceMock } from 'test/mocks/medical-records/medical-records.service.mock';
+import { medicalRecordsServiceMock } from '../../../../test/mocks/medical-records/medical-records.service.mock';
 import {
   medicalRecordsDtoMock,
   medicalRecordsMock,
-} from 'test/mocks/medical-records/medical-records.mock';
+} from '../../../../test/mocks/medical-records/medical-records.mock';
 import { NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { MedicalRecordForUpdateDto } from '../dtos/medicalRecordForUpdateDto.dto';
 import { VaccineForUpdateDto } from '../dtos/vaccineForUpdateDto.dto';

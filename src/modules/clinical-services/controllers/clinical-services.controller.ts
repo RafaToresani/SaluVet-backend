@@ -12,10 +12,10 @@ import {
 import { ClinicalServicesService } from '../services/clinical-services.service';
 import { ClinicalServiceForCreationDto } from '../dto/clinicalServiceForCreationDto.dto';
 import { ClinicalServiceResponse } from '../dto/clinical-service.response';
-import { Roles } from 'src/common/decorators/role.decorator';
-import { JwtAuthGuard } from 'src/common/guards/auth.guard';
-import { RolesGuard } from 'src/common/guards/roles.guard';
-import { EUserRole } from 'generated/prisma';
+import { Roles } from '../../../common/decorators/role.decorator';
+import { JwtAuthGuard } from '../../../common/guards/auth.guard';
+import { RolesGuard } from '../../../common/guards/roles.guard';
+import { EUserRole } from '../../../../generated/prisma';
 import { ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { ClinicalServiceForUpdateDto } from '../dto/clinicalServiceForUpdateDto.dto';
 

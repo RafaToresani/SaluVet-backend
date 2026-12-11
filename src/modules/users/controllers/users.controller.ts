@@ -9,7 +9,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { UsersService } from '../services/users.service';
-import { RegisterDto } from 'src/modules/auth/dtos/register.dto';
+import { RegisterDto } from '../../auth/dtos/register.dto';
 import {
   ApiBearerAuth,
   ApiBody,
@@ -18,16 +18,16 @@ import {
   ApiResponse,
   ApiParam,
 } from '@nestjs/swagger';
-import { JwtAuthGuard } from 'src/common/guards/auth.guard';
-import { Roles } from 'src/common/decorators/role.decorator';
-import { EUserRole } from 'generated/prisma';
+import { JwtAuthGuard } from '../../../common/guards/auth.guard';
+import { Roles } from '../../../common/decorators/role.decorator';
+import { EUserRole } from '../../../../generated/prisma';
 import { UserResponse } from '../dto/user.response';
 import { GetUsersQueryDto } from '../dto/getUsersQueryDto.dto';
 import { UserForUpdateDto } from '../dto/userForUpdateDto.dto';
-import { UserId } from 'src/common/decorators/user-id.decorator';
+import { UserId } from '../../../common/decorators/user-id.decorator';
 import { UpdatePasswordDto } from '../dto/updatePasswordDto.dto';
 import { UserForUpdateDtoBySuperAdminDto } from '../dto/userForUpdateDtoBySuperAdminDto.dto';
-import { RolesGuard } from 'src/common/guards/roles.guard';
+import { RolesGuard } from '../../../common/guards/roles.guard';
 
 @Controller('users')
 export class UsersController {

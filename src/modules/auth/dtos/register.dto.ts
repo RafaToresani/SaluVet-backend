@@ -6,7 +6,7 @@ import {
   IsString,
   MinLength,
 } from 'class-validator';
-import { EUserRole } from 'generated/prisma';
+import { EUserRole } from '../../../../generated/prisma';
 
 export class RegisterDto {
   @ApiProperty({

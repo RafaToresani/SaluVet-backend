@@ -1,4 +1,4 @@
-import { EWeekDay } from 'generated/prisma';
+import { EWeekDay } from '../../../../generated/prisma';
 
 export class ScheduleConfigDayResponse {
   id: string;

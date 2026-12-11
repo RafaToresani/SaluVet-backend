@@ -1,16 +1,16 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ScheduleConfigService } from './schedule-config.service';
-import { prismaMock } from 'test/mocks/prisma.mock';
-import { PrismaService } from 'src/config/prisma/prisma.service';
-import { configServiceMock } from 'test/mocks/config/config-service.service.mock';
+import { prismaMock } from '../../../../test/mocks/prisma.mock';
+import { PrismaService } from '../../../config/prisma/prisma.service';
+import { configServiceMock } from '../../../../test/mocks/config/config-service.service.mock';
 import { ConfigService } from '@nestjs/config';
 import {
   scheduleConfigMock,
   scheduleConfigMondayMock,
   scheduleConfigTuesdayMock,
-} from 'test/mocks/schedule-config/schedule-config.mock';
-import { userVeterinarioMock } from 'test/mocks/users/users.mock';
-import { EUserRole, EWeekDay } from 'generated/prisma';
+} from '../../../../test/mocks/schedule-config/schedule-config.mock';
+import { userVeterinarioMock } from '../../../../test/mocks/users/users.mock';
+import { EUserRole, EWeekDay } from '../../../../generated/prisma';
 
 describe('ScheduleConfigService', () => {
   let service: ScheduleConfigService;

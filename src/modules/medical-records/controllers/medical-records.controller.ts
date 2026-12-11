@@ -13,12 +13,12 @@ import {
   MedicalRecordForCreationDto,
   VaccineForCreationDto,
 } from '../dtos/medicalRecordForCreationDto.dto';
-import { RolesGuard } from 'src/common/guards/roles.guard';
-import { JwtAuthGuard } from 'src/common/guards/auth.guard';
+import { RolesGuard } from '../../../common/guards/roles.guard';
+import { JwtAuthGuard } from '../../../common/guards/auth.guard';
 import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
-import { UserId } from 'src/common/decorators/user-id.decorator';
-import { Roles } from 'src/common/decorators/role.decorator';
-import { EUserRole } from 'generated/prisma';
+import { UserId } from '../../../common/decorators/user-id.decorator';
+import { Roles } from '../../../common/decorators/role.decorator';
+import { EUserRole } from '../../../../generated/prisma';
 import { MedicalRecordForUpdateDto } from '../dtos/medicalRecordForUpdateDto.dto';
 import { VaccineForUpdateDto } from '../dtos/vaccineForUpdateDto.dto';
 

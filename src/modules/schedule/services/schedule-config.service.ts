@@ -10,11 +10,11 @@ import {
   ScheduleConfig,
   ScheduleConfigDay,
   User,
-} from 'generated/prisma';
-import { PrismaService } from 'src/config/prisma/prisma.service';
+} from '../../../../generated/prisma';
+import { PrismaService } from '../../../config/prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
 import { ScheduleConfigResponse } from '../dtos/schedule-config.response';
-import { scheduleConfigToScheduleConfigResponse } from 'src/common/mappers/schedule.mappers';
+import { scheduleConfigToScheduleConfigResponse } from '../../../common/mappers/schedule.mappers';
 import {
   ScheduleConfigDayForUpdateDto,
   ScheduleConfigForUpdateDto,

@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
-import { EUserRole } from 'generated/prisma';
+import { EUserRole } from '../../../../generated/prisma';
 
 interface JwtPayload {
   sub: string;

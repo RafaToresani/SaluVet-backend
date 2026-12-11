@@ -1,10 +1,14 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { PetsController } from './pets.controller';
 import { PetsService } from '../services/pets.service';
-import { petsServiceMock } from 'test/mocks/pets/pets.service.mock';
-import { petCreateDto, petMock, petUpdateDto } from 'test/mocks/pets/pets.mock';
+import { petsServiceMock } from '../../../../test/mocks/pets/pets.service.mock';
+import {
+  petCreateDto,
+  petMock,
+  petUpdateDto,
+} from '../../../../test/mocks/pets/pets.mock';
 import { BadRequestException, NotFoundException } from '@nestjs/common';
-import { metaQueryDtoMock } from 'test/mocks/owner/owners.mock';
+import { metaQueryDtoMock } from '../../../../test/mocks/owner/owners.mock';
 
 describe('PetsController', () => {
   let controller: PetsController;

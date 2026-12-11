@@ -1,6 +1,6 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { UsersService } from 'src/modules/users/services/users.service';
-import { User } from 'generated/prisma';
+import { UsersService } from '../../users/services/users.service';
+import { User } from '../../../../generated/prisma';
 import { JwtService } from '@nestjs/jwt';
 import { LoginDto } from '../dtos/login.dto';
 import * as bcrypt from 'bcrypt';

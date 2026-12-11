@@ -1,7 +1,7 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsOptional, IsString } from 'class-validator';
-import { MetaQueryDto } from 'src/common/utils/pagination/metaQueryDto.dto';
+import { MetaQueryDto } from '../../../common/utils/pagination/metaQueryDto.dto';
 
 export class OwnerForSearchDto {
   @ApiPropertyOptional({

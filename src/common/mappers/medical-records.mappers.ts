@@ -1,6 +1,11 @@
-import { Appointment, MedicalRecords, User, Vaccines } from 'generated/prisma';
-import { MedicalRecordResponse } from 'src/modules/medical-records/dtos/medical-record.response';
-import { VaccineResponse } from 'src/modules/medical-records/dtos/vaccine.response';
+import {
+  Appointment,
+  MedicalRecords,
+  User,
+  Vaccines,
+} from '../../../generated/prisma';
+import { MedicalRecordResponse } from '../../modules/medical-records/dtos/medical-record.response';
+import { VaccineResponse } from '../../modules/medical-records/dtos/vaccine.response';
 
 export function medicalRecordsToResponse(
   medicalRecord: MedicalRecords,

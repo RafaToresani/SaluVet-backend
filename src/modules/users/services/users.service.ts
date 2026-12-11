@@ -6,18 +6,18 @@ import {
   NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
-import { EUserRole, User } from 'generated/prisma';
-import { PrismaService } from 'src/config/prisma/prisma.service';
+import { EUserRole, User } from '../../../../generated/prisma';
+import { PrismaService } from '../../../config/prisma/prisma.service';
 import * as bcrypt from 'bcrypt';
-import { RegisterDto } from 'src/modules/auth/dtos/register.dto';
+import { RegisterDto } from '../../auth/dtos/register.dto';
 import { UserResponse } from '../dto/user.response';
-import { userToUserResponse } from 'src/common/mappers/user.mapper';
+import { userToUserResponse } from '../../../common/mappers/user.mapper';
 import { UserForUpdateDto } from '../dto/userForUpdateDto.dto';
 import { UpdatePasswordDto } from '../dto/updatePasswordDto.dto';
 import { UserForUpdateDtoBySuperAdminDto } from '../dto/userForUpdateDtoBySuperAdminDto.dto';
 import { ConfigService } from '@nestjs/config';
-import { ScheduleConfigService } from 'src/modules/schedule/services/schedule-config.service';
-import { ClinicalServicesService } from 'src/modules/clinical-services/services/clinical-services.service';
+import { ScheduleConfigService } from '../../schedule/services/schedule-config.service';
+import { ClinicalServicesService } from '../../clinical-services/services/clinical-services.service';
 @Injectable()
 export class UsersService {
   constructor(

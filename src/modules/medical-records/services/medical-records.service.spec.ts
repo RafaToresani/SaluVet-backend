@@ -1,20 +1,20 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { MedicalRecordsService } from './medical-records.service';
-import { PrismaService } from 'src/config/prisma/prisma.service';
-import { prismaMock } from 'test/mocks/prisma.mock';
-import { PetsService } from 'src/modules/pets/services/pets.service';
-import { petsServiceMock } from 'test/mocks/pets/pets.service.mock';
-import { UsersService } from 'src/modules/users/services/users.service';
-import { usersServiceMock } from 'test/mocks/users/users.service.mock';
-import { AppointmentsService } from 'src/modules/appointments/services/appointments.service';
-import { appointmentServiceMock } from 'test/mocks/appointments/appointment.service.mock';
+import { PrismaService } from '../../../config/prisma/prisma.service';
+import { prismaMock } from '../../../../test/mocks/prisma.mock';
+import { PetsService } from '../../pets/services/pets.service';
+import { petsServiceMock } from '../../../../test/mocks/pets/pets.service.mock';
+import { UsersService } from '../../users/services/users.service';
+import { usersServiceMock } from '../../../../test/mocks/users/users.service.mock';
+import { AppointmentsService } from '../../appointments/services/appointments.service';
+import { appointmentServiceMock } from '../../../../test/mocks/appointments/appointment.service.mock';
 import {
   medicalRecordsDtoMock,
   medicalRecordsMock,
-} from 'test/mocks/medical-records/medical-records.mock';
-import { userVeterinarioMock } from 'test/mocks/users/users.mock';
-import { appointmentMock } from 'test/mocks/appointments/appointment.mock';
-import { petMock } from 'test/mocks/pets/pets.mock';
+} from '../../../../test/mocks/medical-records/medical-records.mock';
+import { userVeterinarioMock } from '../../../../test/mocks/users/users.mock';
+import { appointmentMock } from '../../../../test/mocks/appointments/appointment.mock';
+import { petMock } from '../../../../test/mocks/pets/pets.mock';
 
 describe('MedicalRecordsService', () => {
   let service: MedicalRecordsService;

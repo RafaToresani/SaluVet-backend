@@ -1,10 +1,10 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AppointmentsController } from './appointments.controller';
-import { appointmentServiceMock } from 'test/mocks/appointments/appointment.service.mock';
+import { appointmentServiceMock } from '../../../../test/mocks/appointments/appointment.service.mock';
 import { AppointmentsService } from '../services/appointments.service';
-import { appointmentDtoMock } from 'test/mocks/appointments/appointment.mock';
+import { appointmentDtoMock } from '../../../../test/mocks/appointments/appointment.mock';
 import { BadRequestException, NotFoundException } from '@nestjs/common';
-import { EAppointmentStatus } from 'generated/prisma';
+import { EAppointmentStatus } from '../../../../generated/prisma';
 
 describe('AppointmentsController', () => {
   let controller: AppointmentsController;

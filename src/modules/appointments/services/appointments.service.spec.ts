@@ -1,28 +1,28 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AppointmentsService } from './appointments.service';
-import { prismaMock } from 'test/mocks/prisma.mock';
-import { PrismaService } from 'src/config/prisma/prisma.service';
+import { prismaMock } from '../../../../test/mocks/prisma.mock';
+import { PrismaService } from '../../../config/prisma/prisma.service';
 import { AppointmentResponse } from '../dtos/appointment.response';
 import { RescheduleAppointmentDto } from '../dtos/rescheduleAppointmentDto.dto';
-import { ClinicalServicesService } from 'src/modules/clinical-services/services/clinical-services.service';
-import { clinicalServicesServiceMock } from 'test/mocks/clinical-services/clinical-services.service.mock';
-import { PetsService } from 'src/modules/pets/services/pets.service';
-import { petsServiceMock } from 'test/mocks/pets/pets.service.mock';
-import { UsersService } from 'src/modules/users/services/users.service';
-import { usersServiceMock } from 'test/mocks/users/users.service.mock';
-import { ScheduleConfigService } from 'src/modules/schedule/services/schedule-config.service';
-import { scheduleConfigServiceMock } from 'test/mocks/schedule-config/schedule-config.service.mock';
-import { clinicalServiceMock } from 'test/mocks/clinical-services/clinical-services.mock';
-import { scheduleConfigMock } from 'test/mocks/schedule-config/schedule-config.mock';
+import { ClinicalServicesService } from '../../clinical-services/services/clinical-services.service';
+import { clinicalServicesServiceMock } from '../../../../test/mocks/clinical-services/clinical-services.service.mock';
+import { PetsService } from '../../pets/services/pets.service';
+import { petsServiceMock } from '../../../../test/mocks/pets/pets.service.mock';
+import { UsersService } from '../../users/services/users.service';
+import { usersServiceMock } from '../../../../test/mocks/users/users.service.mock';
+import { ScheduleConfigService } from '../../schedule/services/schedule-config.service';
+import { scheduleConfigServiceMock } from '../../../../test/mocks/schedule-config/schedule-config.service.mock';
+import { clinicalServiceMock } from '../../../../test/mocks/clinical-services/clinical-services.mock';
+import { scheduleConfigMock } from '../../../../test/mocks/schedule-config/schedule-config.mock';
 import {
   appointmentDtoMock,
   appointmentMock,
-} from 'test/mocks/appointments/appointment.mock';
+} from '../../../../test/mocks/appointments/appointment.mock';
 import {
   EAppointmentStatus,
   EWeekDay,
   ScheduleConfigDay,
-} from 'generated/prisma';
+} from '../../../../generated/prisma';
 
 const NOW_BEFORE_ALL_TEST_DATES = new Date('2025-06-01T12:00:00Z');
 const THURSDAY = new Date('2026-01-01');

@@ -10,14 +10,14 @@ import {
 import { AppointmentsService } from '../services/appointments.service';
 import { ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { AppointmentForCreationDto } from '../dtos/appointmentForCreationDto.dto';
-import { JwtAuthGuard } from 'src/common/guards/auth.guard';
-import { RolesGuard } from 'src/common/guards/roles.guard';
-import { EAppointmentStatus, EUserRole } from 'generated/prisma';
-import { Roles } from 'src/common/decorators/role.decorator';
+import { JwtAuthGuard } from '../../../common/guards/auth.guard';
+import { RolesGuard } from '../../../common/guards/roles.guard';
+import { EAppointmentStatus, EUserRole } from '../../../../generated/prisma';
+import { Roles } from '../../../common/decorators/role.decorator';
 import { UseGuards } from '@nestjs/common';
 import { RescheduleAppointmentDto } from '../dtos/rescheduleAppointmentDto.dto';
 import { AppointmentResponse } from '../dtos/appointment.response';
-import { UserId } from 'src/common/decorators/user-id.decorator';
+import { UserId } from '../../../common/decorators/user-id.decorator';
 
 @Controller('appointments')
 export class AppointmentsController {

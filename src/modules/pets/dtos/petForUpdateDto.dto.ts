@@ -6,7 +6,7 @@ import {
   IsOptional,
   IsString,
 } from 'class-validator';
-import { EPetGender, EPetSpecies } from 'generated/prisma';
+import { EPetGender, EPetSpecies } from '../../../../generated/prisma';
 
 export class PetForUpdateDto {
   @ApiProperty({

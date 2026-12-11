@@ -2,7 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { UnauthorizedException } from '@nestjs/common';
 import { AuthController } from './auth.controller';
 import { AuthService } from '../services/auth.service';
-import { authServiceMock } from 'test/mocks/auth/auth.service.mock';
+import { authServiceMock } from '../../../../test/mocks/auth/auth.service.mock';
 import { LoginDto } from '../dtos/login.dto';
 
 describe('AuthController', () => {

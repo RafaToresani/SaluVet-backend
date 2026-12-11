@@ -1,19 +1,19 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { UsersService } from './users.service';
-import { PrismaService } from 'src/config/prisma/prisma.service';
-import { prismaMock } from 'test/mocks/prisma.mock';
+import { PrismaService } from '../../../config/prisma/prisma.service';
+import { prismaMock } from '../../../../test/mocks/prisma.mock';
 import {
   userRecepcionistaMock,
   userSuperadminMock,
   userVeterinarioMock,
-} from 'test/mocks/users/users.mock';
-import { ScheduleConfigService } from 'src/modules/schedule/services/schedule-config.service';
-import { ClinicalServicesService } from 'src/modules/clinical-services/services/clinical-services.service';
-import { scheduleConfigServiceMock } from 'test/mocks/schedules/schedule-config.service.mock';
-import { clinicalServicesServiceMock } from 'test/mocks/clinical-services/clinical-services.service.mock';
-import { configServiceMock } from 'test/mocks/config/config-service.service.mock';
+} from '../../../../test/mocks/users/users.mock';
+import { ScheduleConfigService } from '../../schedule/services/schedule-config.service';
+import { ClinicalServicesService } from '../../clinical-services/services/clinical-services.service';
+import { scheduleConfigServiceMock } from '../../../../test/mocks/schedules/schedule-config.service.mock';
+import { clinicalServicesServiceMock } from '../../../../test/mocks/clinical-services/clinical-services.service.mock';
+import { configServiceMock } from '../../../../test/mocks/config/config-service.service.mock';
 import { ConfigService } from '@nestjs/config';
-import { EUserRole, User } from 'generated/prisma';
+import { EUserRole, User } from '../../../../generated/prisma';
 import {
   BadRequestException,
   ConflictException,
