@@ -10,14 +10,14 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ClinicalServicesService } from '../services/clinical-services.service';
-import { ClinicalServiceForCreationDto } from '../dtos/clinicalServiceForCreationDto.dto';
+import { CreateClinicalServiceDto } from '../dtos/create-clinical-service.dto';
 import { ClinicalServiceResponse } from '../dtos/clinical-service.response';
 import { Roles } from '../../../common/decorators/role.decorator';
 import { JwtAuthGuard } from '../../../common/guards/auth.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 import { EUserRole } from '../../../../generated/prisma';
 import { ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { ClinicalServiceForUpdateDto } from '../dtos/clinicalServiceForUpdateDto.dto';
+import { UpdateClinicalServiceDto } from '../dtos/update-clinical-service.dto';
 
 @Controller('clinical-services')
 export class ClinicalServicesController {
@@ -39,7 +39,7 @@ export class ClinicalServicesController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.SUPERADMIN)
   async createClinicalService(
-    @Body() request: ClinicalServiceForCreationDto,
+    @Body() request: CreateClinicalServiceDto,
   ): Promise<ClinicalServiceResponse> {
     return this.clinicalServicesService.createClinicalService(request);
   }
@@ -70,7 +70,7 @@ export class ClinicalServicesController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(EUserRole.SUPERADMIN)
   async updateClinicalService(
-    @Body() request: ClinicalServiceForUpdateDto,
+    @Body() request: UpdateClinicalServiceDto,
   ): Promise<ClinicalServiceResponse> {
     return this.clinicalServicesService.updateClinicalService(request);
   }

@@ -8,14 +8,22 @@ import {
   Min,
 } from 'class-validator';
 
-export class ClinicalServiceForCreationDto {
+export class UpdateClinicalServiceDto {
+  @ApiProperty({
+    description: 'ID del servicio',
+    example: '1',
+  })
+  @IsNotEmpty()
+  @IsString()
+  id: string;
+
   @ApiProperty({
     description: 'Nombre del servicio',
     example: 'Consulta de rutina',
   })
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
-  name: string;
+  name?: string;
 
   @ApiProperty({
     description: 'Descripción del servicio',
@@ -26,19 +34,19 @@ export class ClinicalServiceForCreationDto {
   description?: string;
 
   @ApiProperty({ description: 'Precio del servicio', example: 1000 })
-  @IsNotEmpty()
+  @IsOptional()
   @IsNumber()
   @Min(0, { message: 'El precio del servicio debe ser mayor a 0' })
-  price: number;
+  price?: number;
 
   @ApiProperty({ description: 'Duración del servicio en minutos', example: 30 })
-  @IsNotEmpty()
+  @IsOptional()
   @IsNumber()
   @Min(1, { message: 'La duración del servicio debe ser mayor a 0' })
-  duration: number;
+  duration?: number;
 
   @ApiProperty({ description: 'Estado del servicio', example: true })
-  @IsNotEmpty()
+  @IsOptional()
   @IsBoolean()
-  isActive: boolean;
+  isActive?: boolean;
 }
