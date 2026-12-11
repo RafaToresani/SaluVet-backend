@@ -1,53 +1,59 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsDate, IsEnum, IsNotEmpty, IsString } from 'class-validator';
+import {
+  IsDate,
+  IsEnum,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+} from 'class-validator';
 import { EPetGender, EPetSpecies } from '../../../../generated/prisma';
 
-export class PetForCreationDto {
+export class UpdatePetDto {
   @ApiProperty({
-    description: 'El ID del dueño de la mascota',
+    description: 'El ID de la mascota',
     example: '123e4567-e89b-12d3-a456-426614174000',
   })
   @IsNotEmpty()
   @IsString()
-  ownerId: string;
+  id: string;
 
   @ApiProperty({
     description: 'El nombre de la mascota',
     example: 'Firulais',
   })
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
-  name: string;
+  name?: string;
 
   @ApiProperty({
     description: 'La especie de la mascota',
     example: EPetSpecies.PERRO,
   })
-  @IsNotEmpty()
+  @IsOptional()
   @IsEnum(EPetSpecies)
-  species: EPetSpecies;
+  species?: EPetSpecies;
 
   @ApiProperty({
     description: 'La raza de la mascota',
     example: 'Labrador',
   })
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
-  breed: string;
+  breed?: string;
 
   @ApiProperty({
     description: 'La fecha de nacimiento de la mascota',
     example: '2020-01-01',
   })
-  @IsNotEmpty()
+  @IsOptional()
   @IsDate()
-  birthdate: Date;
+  birthdate?: Date;
 
   @ApiProperty({
     description: 'El género de la mascota',
     example: EPetGender.MACHO,
   })
-  @IsNotEmpty()
+  @IsOptional()
   @IsEnum(EPetGender)
-  gender: EPetGender;
+  gender?: EPetGender;
 }

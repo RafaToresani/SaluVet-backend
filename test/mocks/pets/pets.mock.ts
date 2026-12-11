@@ -1,6 +1,6 @@
 import { EPetSpecies, EPetGender } from '../../../generated/prisma';
-import { PetForCreationDto } from '../../../src/modules/pets/dtos/petForCreationDto.dto';
-import { PetForUpdateDto } from '../../../src/modules/pets/dtos/petForUpdateDto.dto';
+import { CreatePetDto } from '../../../src/modules/pets/dtos/create-pet.dto';
+import { UpdatePetDto } from '../../../src/modules/pets/dtos/update-pet.dto';
 
 export const petMock = {
   id: '123',
@@ -14,7 +14,7 @@ export const petMock = {
   updatedAt: new Date(),
 };
 
-export const petCreateDto: PetForCreationDto = {
+export const petCreateDto: CreatePetDto = {
   ownerId: '1',
   name: 'Buddy',
   birthdate: new Date('2020-01-01'),
@@ -23,7 +23,7 @@ export const petCreateDto: PetForCreationDto = {
   gender: EPetGender.MACHO,
 };
 
-export const petUpdateDto: PetForUpdateDto = {
+export const petUpdateDto: UpdatePetDto = {
   id: '123',
   name: 'Lola',
   birthdate: new Date('2020-01-02'),

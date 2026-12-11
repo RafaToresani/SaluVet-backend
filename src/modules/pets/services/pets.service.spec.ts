@@ -4,7 +4,7 @@ import { PrismaService } from '../../../config/prisma/prisma.service';
 import { EPetGender, Pet } from '../../../../generated/prisma';
 import { BadRequestException } from '@nestjs/common';
 import { SortOrder } from '../../../common/utils/pagination/metaQueryDto.dto';
-import { PetForUpdateDto } from '../dtos/petForUpdateDto.dto';
+import { UpdatePetDto } from '../dtos/update-pet.dto';
 import {
   petMock,
   petCreateDto,
@@ -337,7 +337,7 @@ describe('PetsService', () => {
     it('should ignore undefined fields', async () => {
       prismaMock.pet.findUnique.mockResolvedValue(originalPet);
 
-      const partialDto: PetForUpdateDto = {
+      const partialDto: UpdatePetDto = {
         id: '123',
         name: 'Lola',
         gender: EPetGender.HEMBRA,
