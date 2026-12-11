@@ -4,8 +4,8 @@ Línea base: `npm test` con 287 tests en 18 suites, y `npm run test:integration`
 
 ## 1. Modelo y configuración
 
-- [ ] 1.1 Agregar `model RefreshToken` en `prisma/schema.prisma` según design.md, con la relación inversa en `User`. Levantar la base con `npm run test:db:up`, generar la migración con `npx prisma migrate dev --create-only --name add_refresh_tokens` y correr `npx prisma generate`. Verificar con `npx prisma migrate deploy` y con `npm run build`.
-- [ ] 1.2 Config: sumar `jwt.refreshExpiresInDays` (default 7) a `src/config/configuration.ts`, cambiar el default de `expiresIn` del módulo a `'15m'` y actualizar `.env.example`, `README.md` y `test/integration/test-env.ts` con `JWT_EXPIRES_IN=15m` y `JWT_REFRESH_EXPIRES_IN_DAYS=7`. Verificar con `grep -rn "JWT_EXPIRES_IN" README.md .env.example test src` y con el build.
+- [x] 1.1 Agregar `model RefreshToken` en `prisma/schema.prisma` según design.md, con la relación inversa en `User`. Levantar la base con `npm run test:db:up`, generar la migración con `npx prisma migrate dev --create-only --name add_refresh_tokens` y correr `npx prisma generate`. Verificar con `npx prisma migrate deploy` y con `npm run build`.
+- [x] 1.2 Config: sumar `jwt.refreshExpiresInDays` (default 7) a `src/config/configuration.ts`, cambiar el default de `expiresIn` del módulo a `'15m'` y actualizar `.env.example`, `README.md` y `test/integration/test-env.ts` con `JWT_EXPIRES_IN=15m` y `JWT_REFRESH_EXPIRES_IN_DAYS=7`. Verificar con `grep -rn "JWT_EXPIRES_IN" README.md .env.example test src` y con el build.
 
 ## 2. Refresh tokens
 
