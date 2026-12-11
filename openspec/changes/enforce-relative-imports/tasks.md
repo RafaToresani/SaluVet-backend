@@ -21,9 +21,9 @@ Línea base de `npm test`: 286 tests en 17 suites, todos en verde.
 
 ## 4. Validar
 
-- [ ] 4.1 `openspec validate enforce-relative-imports --strict`.
-- [ ] 4.2 Pasos del CI: `npm run lint:check`, `npm run build`, `npm test` (línea base en verde) y `npm run test:db:up` → `npm run test:integration` → `npm run test:db:down`.
-- [ ] 4.3 `grep -rn "eslint-disable" src test` no devuelve nada.
+- [x] 4.1 `openspec validate enforce-relative-imports --strict`.
+- [x] 4.2 Pasos del CI: `npm run lint:check`, `npm run build`, `npm test` (línea base en verde) y `npm run test:db:up` → `npm run test:integration` → `npm run test:db:down`.
+- [x] 4.3 `grep -rn "eslint-disable" src test` no devuelve nada.
 
 ## Workflow follow-up
 
