@@ -89,6 +89,7 @@ export const prismaMock = {
     updateMany: jest.fn(),
   },
   $transaction: jest.fn(),
+  $queryRaw: jest.fn(),
 };
 
 export type PrismaMockType = typeof prismaMock;

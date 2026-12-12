@@ -15,6 +15,7 @@ import {
   EWeekDay,
   Owner,
   Pet,
+  Prisma,
   ScheduleConfig,
   ScheduleConfigDay,
   User,
@@ -101,10 +102,10 @@ export class AppointmentsService {
       );
 
     this.validateAvailability(scheduleConfig, date, startTime, duration);
-    await this.validateNoOverlap(vetId, date, startTime, duration);
+    const appointment = await this.withVetLock(vetId, async (tx) => {
+      await this.validateNoOverlap(tx, vetId, date, startTime, duration);
 
-    const appointment = await this.prisma.$transaction(async (prisma) => {
-      const createdAppointment = await prisma.appointment.create({
+      return tx.appointment.create({
         data: {
           petId,
           vetId,
@@ -130,8 +131,6 @@ export class AppointmentsService {
           vet: true,
         },
       });
-
-      return createdAppointment;
     });
 
     if (!appointment) throw new NotFoundException('Error al crear la cita');
@@ -147,62 +146,59 @@ export class AppointmentsService {
     if (!newDate && !newStartTime)
       throw new BadRequestException('Debe enviar al menos una modificación');
 
-    const appointment = await this.prisma.appointment.findUnique({
-      where: { id },
-      include: {
-        services: {
-          include: { clinicalService: true },
-        },
-      },
-    });
-
-    if (!appointment) throw new NotFoundException('Turno no encontrado');
-
-    if (appointment.status === EAppointmentStatus.CANCELADO)
-      throw new BadRequestException(
-        'No se puede reprogramar un turno cancelado',
-      );
-    const finalDate = newDate ?? appointment.date;
-    const finalStartTime = newStartTime ?? appointment.startTime;
-    const vetId = appointment.vetId;
-    const duration = appointment.duration;
-
-    if (finalDate < new Date())
-      throw new BadRequestException('No se puede reprogramar al pasado');
+    const { vetId } = await this.getReschedulableAppointment(id);
 
     const scheduleConfig =
       await this.scheduleConfigService.getScheduleConfigByVetId(vetId);
-    if (!scheduleConfig)
-      throw new NotFoundException('Configuración de agenda no encontrada');
 
-    this.validateAvailability(
-      scheduleConfig,
-      finalDate,
-      finalStartTime,
-      duration,
-    );
+    const updated = await this.withVetLock(vetId, async (tx) => {
+      const appointment = await this.getReschedulableAppointment(id, tx);
+      const finalDate = newDate ?? appointment.date;
+      const finalStartTime = newStartTime ?? appointment.startTime;
+      const { duration } = appointment;
 
-    await this.validateNoOverlap(vetId, finalDate, finalStartTime, duration);
+      if (finalDate < new Date())
+        throw new BadRequestException('No se puede reprogramar al pasado');
 
-    const updated = await this.prisma.appointment.update({
-      where: { id },
-      data: {
-        date: finalDate,
-        startTime: finalStartTime,
-      },
-      include: {
-        vet: true,
-        pet: {
-          include: {
-            owner: true,
+      if (!scheduleConfig)
+        throw new NotFoundException('Configuración de agenda no encontrada');
+
+      this.validateAvailability(
+        scheduleConfig,
+        finalDate,
+        finalStartTime,
+        duration,
+      );
+
+      await this.validateNoOverlap(
+        tx,
+        vetId,
+        finalDate,
+        finalStartTime,
+        duration,
+        id,
+      );
+
+      return tx.appointment.update({
+        where: { id },
+        data: {
+          date: finalDate,
+          startTime: finalStartTime,
+        },
+        include: {
+          vet: true,
+          pet: {
+            include: {
+              owner: true,
+            },
+          },
+          services: {
+            include: {
+              clinicalService: true,
+            },
           },
         },
-        services: {
-          include: {
-            clinicalService: true,
-          },
-        },
-      },
+      });
     });
 
     if (!updated) throw new NotFoundException('Error al reprogramar la cita');
@@ -394,19 +390,33 @@ export class AppointmentsService {
     if (!Object.values(EAppointmentStatus).includes(status))
       throw new BadRequestException('Estado inválido');
 
-    const appointment = await this.prisma.appointment.findUnique({
-      where: { id },
-    });
+    const { vetId } = await this.getAppointmentById(id);
 
-    if (!appointment) throw new NotFoundException('Cita no encontrada');
-    const updated = await this.prisma.appointment.update({
-      where: { id },
-      data: { status },
-      include: {
-        vet: true,
-        pet: { include: { owner: true } },
-        services: { include: { clinicalService: true } },
-      },
+    const updated = await this.withVetLock(vetId, async (tx) => {
+      const appointment = await this.getAppointmentById(id, tx);
+      const isReactivation =
+        appointment.status === EAppointmentStatus.CANCELADO &&
+        status !== EAppointmentStatus.CANCELADO;
+
+      if (isReactivation)
+        await this.validateNoOverlap(
+          tx,
+          vetId,
+          appointment.date,
+          appointment.startTime,
+          appointment.duration,
+          id,
+        );
+
+      return tx.appointment.update({
+        where: { id },
+        data: { status },
+        include: {
+          vet: true,
+          pet: { include: { owner: true } },
+          services: { include: { clinicalService: true } },
+        },
+      });
     });
 
     if (!updated)
@@ -443,18 +453,58 @@ export class AppointmentsService {
       );
   }
 
+  private withVetLock<T>(
+    vetId: string,
+    work: (tx: Prisma.TransactionClient) => Promise<T>,
+  ): Promise<T> {
+    return this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM users WHERE id = ${vetId} FOR UPDATE`;
+      return work(tx);
+    });
+  }
+
+  private async getReschedulableAppointment(
+    id: string,
+    client: Prisma.TransactionClient = this.prisma,
+  ) {
+    const appointment = await client.appointment.findUnique({
+      where: { id },
+      include: {
+        services: {
+          include: { clinicalService: true },
+        },
+      },
+    });
+
+    if (!appointment) throw new NotFoundException('Turno no encontrado');
+
+    if (appointment.status === EAppointmentStatus.CANCELADO)
+      throw new BadRequestException(
+        'No se puede reprogramar un turno cancelado',
+      );
+
+    return appointment;
+  }
+
   private async validateNoOverlap(
+    client: Prisma.TransactionClient,
     vetId: string,
     date: Date,
     startTime: number,
     duration: number,
+    excludedAppointmentId?: string,
   ) {
     const endTime = startTime + duration;
+    const startOfDay = new Date(date);
+    startOfDay.setHours(0, 0, 0, 0);
+    const endOfDay = new Date(date);
+    endOfDay.setHours(23, 59, 59, 999);
 
-    const sameDayAppointments = await this.prisma.appointment.findMany({
+    const sameDayAppointments = await client.appointment.findMany({
       where: {
         vetId,
-        date,
+        date: { gte: startOfDay, lte: endOfDay },
+        ...(excludedAppointmentId && { id: { not: excludedAppointmentId } }),
         status: {
           not: EAppointmentStatus.CANCELADO,
         },
@@ -493,8 +543,11 @@ export class AppointmentsService {
     return eWeekDay;
   }
 
-  async getAppointmentById(id: string): Promise<Appointment | null> {
-    const appointment = await this.prisma.appointment.findUnique({
+  async getAppointmentById(
+    id: string,
+    client: Prisma.TransactionClient = this.prisma,
+  ): Promise<Appointment> {
+    const appointment = await client.appointment.findUnique({
       where: { id },
     });
     if (!appointment) throw new NotFoundException('Cita no encontrada');
