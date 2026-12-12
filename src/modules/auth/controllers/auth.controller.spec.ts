@@ -1,5 +1,6 @@
+import { AppException } from '../../../common/errors/app.exception';
+import { AuthErrors } from '../errors/auth.errors';
 import { Test, TestingModule } from '@nestjs/testing';
-import { UnauthorizedException } from '@nestjs/common';
 import { AuthController } from './auth.controller';
 import { AuthService } from '../services/auth.service';
 import { authServiceMock } from '../../../../test/mocks/auth/auth.service.mock';
@@ -39,7 +40,7 @@ describe('AuthController', () => {
     });
 
     it('should propagate the error thrown by AuthService', async () => {
-      const error = new UnauthorizedException('Credenciales incorrectas');
+      const error = new AppException(AuthErrors.INVALID_CREDENTIALS);
       authServiceMock.login.mockRejectedValue(error);
 
       await expect(controller.login(loginDto)).rejects.toBe(error);
@@ -60,7 +61,7 @@ describe('AuthController', () => {
     });
 
     it('should propagate the error thrown by AuthService', async () => {
-      const error = new UnauthorizedException('Refresh token inválido');
+      const error = new AppException(AuthErrors.INVALID_REFRESH_TOKEN);
       authServiceMock.refresh.mockRejectedValue(error);
 
       await expect(controller.refresh(refreshTokenDto)).rejects.toBe(error);

@@ -1,3 +1,4 @@
+import { OwnerErrors } from '../errors/owners.errors';
 import { Test, TestingModule } from '@nestjs/testing';
 import { OwnersService } from './owners.service';
 import { PrismaService } from '../../../config/prisma/prisma.service';
@@ -43,8 +44,8 @@ describe('OwnersService', () => {
 
     it('should throw an error if the owner already exists', async () => {
       prismaMock.owner.findUnique.mockResolvedValue(ownerMock);
-      await expect(service.createOwner(ownerCreateDto)).rejects.toThrow(
-        'El dni ingresado ya está registrado.',
+      await expect(service.createOwner(ownerCreateDto)).rejects.toMatchObject(
+        OwnerErrors.DNI_TAKEN,
       );
       expect(prismaMock.owner.findUnique).toHaveBeenCalledWith({
         where: { dni: ownerCreateDto.dni },
@@ -55,8 +56,8 @@ describe('OwnersService', () => {
       prismaMock.owner.findUnique
         .mockResolvedValueOnce(null)
         .mockResolvedValueOnce(ownerMock);
-      await expect(service.createOwner(ownerCreateDto)).rejects.toThrow(
-        'El teléfono ingresado ya está registrado.',
+      await expect(service.createOwner(ownerCreateDto)).rejects.toMatchObject(
+        OwnerErrors.PHONE_TAKEN,
       );
       expect(prismaMock.owner.findUnique).toHaveBeenCalledWith({
         where: { dni: ownerCreateDto.dni },
@@ -132,8 +133,8 @@ describe('OwnersService', () => {
     it('should throw if owner does not exist', async () => {
       prismaMock.owner.findUnique.mockResolvedValue(null);
 
-      await expect(service.updateOwner(updateDto)).rejects.toThrow(
-        'El dueño no existe.',
+      await expect(service.updateOwner(updateDto)).rejects.toMatchObject(
+        OwnerErrors.DOES_NOT_EXIST,
       );
     });
 
@@ -142,8 +143,8 @@ describe('OwnersService', () => {
         .mockResolvedValueOnce(ownerToUpdate)
         .mockResolvedValueOnce({ id: '2' });
 
-      await expect(service.updateOwner(updateDto)).rejects.toThrow(
-        'El dni ingresado ya está registrado.',
+      await expect(service.updateOwner(updateDto)).rejects.toMatchObject(
+        OwnerErrors.DNI_TAKEN,
       );
     });
 
@@ -153,8 +154,8 @@ describe('OwnersService', () => {
         .mockResolvedValueOnce(null)
         .mockResolvedValueOnce({ id: '2' });
 
-      await expect(service.updateOwner(updateDto)).rejects.toThrow(
-        'El teléfono ingresado ya está registrado.',
+      await expect(service.updateOwner(updateDto)).rejects.toMatchObject(
+        OwnerErrors.PHONE_TAKEN,
       );
     });
 
@@ -198,8 +199,8 @@ describe('OwnersService', () => {
     it('should throw if owner does not exist', async () => {
       prismaMock.owner.findUnique.mockResolvedValue(null);
 
-      await expect(service.deleteOwner(ownerMock.id)).rejects.toThrow(
-        'El dueño no existe.',
+      await expect(service.deleteOwner(ownerMock.id)).rejects.toMatchObject(
+        OwnerErrors.DOES_NOT_EXIST,
       );
     });
   });

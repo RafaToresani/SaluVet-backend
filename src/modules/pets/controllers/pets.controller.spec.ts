@@ -1,3 +1,6 @@
+import { AppException } from '../../../common/errors/app.exception';
+import { OwnerErrors } from '../../owners/errors/owners.errors';
+import { PetErrors } from '../errors/pets.errors';
 import { Test, TestingModule } from '@nestjs/testing';
 import { PetsController } from './pets.controller';
 import { PetsService } from '../services/pets.service';
@@ -7,7 +10,6 @@ import {
   petMock,
   petUpdateDto,
 } from '../../../../test/mocks/pets/pets.mock';
-import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { metaQueryDtoMock } from '../../../../test/mocks/owner/owners.mock';
 
 describe('PetsController', () => {
@@ -40,32 +42,30 @@ describe('PetsController', () => {
 
     it('should throw an error if the pet already exists', async () => {
       petsServiceMock.createPet.mockRejectedValue(
-        new BadRequestException('El dueño ya tiene una mascota con ese nombre'),
+        new AppException(PetErrors.NAME_TAKEN),
       );
-      await expect(controller.createPet(petCreateDto)).rejects.toThrow(
-        BadRequestException,
+      await expect(controller.createPet(petCreateDto)).rejects.toMatchObject(
+        PetErrors.NAME_TAKEN,
       );
       expect(petsServiceMock.createPet).toHaveBeenCalledWith(petCreateDto);
     });
 
     it('should throw an error if the birthdate is in the future', async () => {
       petsServiceMock.createPet.mockRejectedValue(
-        new BadRequestException(
-          'La fecha de nacimiento no puede ser en el futuro',
-        ),
+        new AppException(PetErrors.BIRTHDATE_IN_FUTURE),
       );
-      await expect(controller.createPet(petCreateDto)).rejects.toThrow(
-        BadRequestException,
+      await expect(controller.createPet(petCreateDto)).rejects.toMatchObject(
+        PetErrors.BIRTHDATE_IN_FUTURE,
       );
       expect(petsServiceMock.createPet).toHaveBeenCalledWith(petCreateDto);
     });
 
     it('should throw an error if the owner does not exist', async () => {
       petsServiceMock.createPet.mockRejectedValue(
-        new BadRequestException('El dueño no existe'),
+        new AppException(OwnerErrors.DOES_NOT_EXIST),
       );
-      await expect(controller.createPet(petCreateDto)).rejects.toThrow(
-        BadRequestException,
+      await expect(controller.createPet(petCreateDto)).rejects.toMatchObject(
+        OwnerErrors.DOES_NOT_EXIST,
       );
       expect(petsServiceMock.createPet).toHaveBeenCalledWith(petCreateDto);
     });
@@ -107,8 +107,8 @@ describe('PetsController', () => {
 
     it('should throw an error if the pet does not exist', async () => {
       petsServiceMock.getPetById.mockResolvedValue(null);
-      await expect(controller.getPet(petMock.id)).rejects.toThrow(
-        NotFoundException,
+      await expect(controller.getPet(petMock.id)).rejects.toMatchObject(
+        PetErrors.NOT_FOUND,
       );
       expect(petsServiceMock.getPetById).toHaveBeenCalledWith(petMock.id);
     });
@@ -133,11 +133,11 @@ describe('PetsController', () => {
 
     it('should throw an error if the pet does not exist', async () => {
       petsServiceMock.updatePet.mockRejectedValue(
-        new NotFoundException('La mascota no existe'),
+        new AppException(PetErrors.NOT_FOUND),
       );
 
-      await expect(controller.updatePet(petUpdateDto)).rejects.toThrow(
-        NotFoundException,
+      await expect(controller.updatePet(petUpdateDto)).rejects.toMatchObject(
+        PetErrors.NOT_FOUND,
       );
       expect(petsServiceMock.updatePet).toHaveBeenCalledWith(petUpdateDto);
     });
@@ -153,10 +153,10 @@ describe('PetsController', () => {
 
     it('should throw an error if the pet does not exist', async () => {
       petsServiceMock.deletePet.mockRejectedValue(
-        new NotFoundException('La mascota no existe'),
+        new AppException(PetErrors.NOT_FOUND),
       );
-      await expect(controller.deletePet(petMock.id)).rejects.toThrow(
-        NotFoundException,
+      await expect(controller.deletePet(petMock.id)).rejects.toMatchObject(
+        PetErrors.NOT_FOUND,
       );
       expect(petsServiceMock.deletePet).toHaveBeenCalledWith(petMock.id);
     });

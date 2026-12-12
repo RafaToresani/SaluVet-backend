@@ -1,3 +1,8 @@
+import { UserErrors } from '../../users/errors/users.errors';
+import { PetErrors } from '../../pets/errors/pets.errors';
+import { ClinicalServiceErrors } from '../../clinical-services/errors/clinical-services.errors';
+import { ScheduleErrors } from '../../schedule/errors/schedule.errors';
+import { AppointmentErrors } from '../errors/appointments.errors';
 import { Test, TestingModule } from '@nestjs/testing';
 import { AppointmentsService } from './appointments.service';
 import { prismaMock } from '../../../../test/mocks/prisma.mock';
@@ -143,7 +148,7 @@ describe('AppointmentsService', () => {
 
       await expect(
         service.createAppointment(appointmentDtoMock),
-      ).rejects.toThrow('Mascota no encontrada');
+      ).rejects.toMatchObject(PetErrors.NOT_FOUND);
     });
     it('should throw if vet is not found', async () => {
       petsServiceMock.getPetById.mockResolvedValue({ id: '1' });
@@ -151,7 +156,7 @@ describe('AppointmentsService', () => {
 
       await expect(
         service.createAppointment(appointmentDtoMock),
-      ).rejects.toThrow('Veterinario no encontrado');
+      ).rejects.toMatchObject(UserErrors.VET_NOT_FOUND);
     });
     it('should throw if user is not a vet', async () => {
       petsServiceMock.getPetById.mockResolvedValue({ id: '1' });
@@ -162,7 +167,7 @@ describe('AppointmentsService', () => {
 
       await expect(
         service.createAppointment(appointmentDtoMock),
-      ).rejects.toThrow('El usuario no es un veterinario');
+      ).rejects.toMatchObject(UserErrors.NOT_A_VET);
     });
     it('should throw if duplicate services are provided', async () => {
       const duplicatedDto = {
@@ -176,9 +181,9 @@ describe('AppointmentsService', () => {
         role: 'VETERINARIO',
       });
 
-      await expect(service.createAppointment(duplicatedDto)).rejects.toThrow(
-        'No se permiten servicios duplicados',
-      );
+      await expect(
+        service.createAppointment(duplicatedDto),
+      ).rejects.toMatchObject(AppointmentErrors.DUPLICATED_SERVICES);
     });
     it('should throw if clinical service is not found', async () => {
       petsServiceMock.getPetById.mockResolvedValue({ id: '1' });
@@ -195,7 +200,7 @@ describe('AppointmentsService', () => {
 
       await expect(
         service.createAppointment(appointmentDtoMock),
-      ).rejects.toThrow('Servicio no encontrado');
+      ).rejects.toMatchObject(ClinicalServiceErrors.NOT_FOUND);
     });
     it('should throw if clinical service is not active', async () => {
       petsServiceMock.getPetById.mockResolvedValue({ id: '1' });
@@ -213,7 +218,7 @@ describe('AppointmentsService', () => {
 
       await expect(
         service.createAppointment(appointmentDtoMock),
-      ).rejects.toThrow('El servicio no está activo');
+      ).rejects.toMatchObject(ClinicalServiceErrors.INACTIVE);
     });
     it('should throw if schedule config is not found', async () => {
       petsServiceMock.getPetById.mockResolvedValue({ id: '1' });
@@ -233,7 +238,7 @@ describe('AppointmentsService', () => {
 
       await expect(
         service.createAppointment(appointmentDtoMock),
-      ).rejects.toThrow('Configuración de agenda no encontrada');
+      ).rejects.toMatchObject(ScheduleErrors.NOT_FOUND);
     });
     it('should throw if appointment date is in the past', async () => {
       petsServiceMock.getPetById.mockResolvedValue({ id: '1' });
@@ -253,8 +258,8 @@ describe('AppointmentsService', () => {
 
       const pastDto = { ...appointmentDtoMock, date: new Date('2000-01-01') };
 
-      await expect(service.createAppointment(pastDto)).rejects.toThrow(
-        'La fecha de la cita no puede ser en el pasado',
+      await expect(service.createAppointment(pastDto)).rejects.toMatchObject(
+        AppointmentErrors.DATE_IN_PAST,
       );
     });
     it('should throw if appointment is outside of working hours', async () => {
@@ -275,9 +280,9 @@ describe('AppointmentsService', () => {
 
       const invalidTimeDto = { ...appointmentDtoMock, startTime: 0 };
 
-      await expect(service.createAppointment(invalidTimeDto)).rejects.toThrow(
-        'El horario de inicio no es válido',
-      );
+      await expect(
+        service.createAppointment(invalidTimeDto),
+      ).rejects.toMatchObject(AppointmentErrors.INVALID_START_TIME);
     });
     it('should throw if appointment overlaps with another', async () => {
       petsServiceMock.getPetById.mockResolvedValue({ id: '1' });
@@ -301,9 +306,7 @@ describe('AppointmentsService', () => {
 
       await expect(
         service.createAppointment(appointmentDtoMock),
-      ).rejects.toThrow(
-        'Ya existe un turno que se solapa con el horario solicitado',
-      );
+      ).rejects.toMatchObject(AppointmentErrors.OVERLAP);
     });
   });
   describe('rescheduleAppointment', () => {
@@ -431,13 +434,13 @@ describe('AppointmentsService', () => {
     it('should throw if neither newDate nor newStartTime is provided', async () => {
       await expect(
         service.rescheduleAppointment('1', {} as RescheduleAppointmentDto),
-      ).rejects.toThrow('Debe enviar al menos una modificación');
+      ).rejects.toMatchObject(AppointmentErrors.CHANGES_REQUIRED);
     });
     it('should throw if appointment not found', async () => {
       prismaMock.appointment.findUnique.mockResolvedValue(null);
       await expect(
         service.rescheduleAppointment('1', { newDate: new Date() }),
-      ).rejects.toThrow('Turno no encontrado');
+      ).rejects.toMatchObject(AppointmentErrors.NOT_FOUND);
     });
     it('should throw if appointment is cancelled', async () => {
       prismaMock.appointment.findUnique.mockResolvedValue({
@@ -446,7 +449,7 @@ describe('AppointmentsService', () => {
       });
       await expect(
         service.rescheduleAppointment('1', { newDate: new Date() }),
-      ).rejects.toThrow('No se puede reprogramar un turno cancelado');
+      ).rejects.toMatchObject(AppointmentErrors.CANCELLED);
     });
     it('should throw if new date is in the past', async () => {
       prismaMock.appointment.findUnique.mockResolvedValue(appointmentMock);
@@ -458,7 +461,7 @@ describe('AppointmentsService', () => {
 
       await expect(
         service.rescheduleAppointment('1', { newDate: yesterday }),
-      ).rejects.toThrow('No se puede reprogramar al pasado');
+      ).rejects.toMatchObject(AppointmentErrors.DATE_IN_PAST);
     });
     it('should throw if schedule config not found', async () => {
       prismaMock.appointment.findUnique.mockResolvedValue(appointmentMock);
@@ -468,7 +471,7 @@ describe('AppointmentsService', () => {
 
       await expect(
         service.rescheduleAppointment('1', { newDate: new Date('2026-01-01') }),
-      ).rejects.toThrow('Configuración de agenda no encontrada');
+      ).rejects.toMatchObject(ScheduleErrors.NOT_FOUND);
     });
     it('should throw if appointment overlaps with another', async () => {
       prismaMock.appointment.findUnique.mockResolvedValue({
@@ -500,9 +503,7 @@ describe('AppointmentsService', () => {
           newDate: THURSDAY,
           newStartTime: TEN_AM,
         }),
-      ).rejects.toThrow(
-        'Ya existe un turno que se solapa con el horario solicitado',
-      );
+      ).rejects.toMatchObject(AppointmentErrors.OVERLAP);
     });
   });
   describe('getAppointmentsByVetId', () => {
@@ -568,14 +569,14 @@ describe('AppointmentsService', () => {
     it('should throw BadRequestException if date is invalid', async () => {
       await expect(
         service.getAppointmentsByVetId(validVetId, new Date('invalid-date')),
-      ).rejects.toThrow('Fecha inválida');
+      ).rejects.toMatchObject(AppointmentErrors.INVALID_DATE);
     });
 
     it('should throw NotFoundException if vet not found', async () => {
       usersServiceMock.getUserById.mockResolvedValue(null);
       await expect(
         service.getAppointmentsByVetId(validVetId, validDate),
-      ).rejects.toThrow('Veterinario no encontrado');
+      ).rejects.toMatchObject(UserErrors.VET_NOT_FOUND);
     });
 
     it('should throw BadRequestException if user is not a veterinarian', async () => {
@@ -585,7 +586,7 @@ describe('AppointmentsService', () => {
       });
       await expect(
         service.getAppointmentsByVetId(validVetId, validDate),
-      ).rejects.toThrow('El usuario no es un veterinario');
+      ).rejects.toMatchObject(UserErrors.NOT_A_VET);
     });
 
     it('should throw NotFoundException if no appointments found', async () => {
@@ -596,7 +597,7 @@ describe('AppointmentsService', () => {
       prismaMock.appointment.findMany.mockResolvedValue([]);
       await expect(
         service.getAppointmentsByVetId(validVetId, validDate),
-      ).rejects.toThrow('No se encontraron citas en la fecha especificada');
+      ).rejects.toMatchObject(AppointmentErrors.NONE_ON_DATE);
     });
   });
   describe('getAppointmentsByDate', () => {
@@ -647,7 +648,7 @@ describe('AppointmentsService', () => {
     it('should throw BadRequestException if date is invalid', async () => {
       await expect(
         service.getAppointmentsByDate(new Date('invalid-date')),
-      ).rejects.toThrow('Fecha inválida');
+      ).rejects.toMatchObject(AppointmentErrors.INVALID_DATE);
     });
 
     it('should return empty array if no appointments found', async () => {
@@ -709,16 +710,16 @@ describe('AppointmentsService', () => {
 
     it('should throw NotFoundException if pet does not exist', async () => {
       petsServiceMock.getPetById.mockResolvedValue(null);
-      await expect(service.getAppointmentsByPetId(petId)).rejects.toThrow(
-        'Mascota no encontrada',
+      await expect(service.getAppointmentsByPetId(petId)).rejects.toMatchObject(
+        PetErrors.NOT_FOUND,
       );
     });
 
     it('should throw NotFoundException if no appointments found', async () => {
       petsServiceMock.getPetById.mockResolvedValue({ id: petId });
       prismaMock.appointment.findMany.mockResolvedValue(null);
-      await expect(service.getAppointmentsByPetId(petId)).rejects.toThrow(
-        'No se encontraron citas para esta mascota',
+      await expect(service.getAppointmentsByPetId(petId)).rejects.toMatchObject(
+        AppointmentErrors.NONE_FOR_PET,
       );
     });
   });
@@ -766,14 +767,14 @@ describe('AppointmentsService', () => {
     it('should throw BadRequestException if status is invalid', async () => {
       await expect(
         service.updateAppointmentStatus('1', 'INVALIDO' as EAppointmentStatus),
-      ).rejects.toThrow('Estado inválido');
+      ).rejects.toMatchObject(AppointmentErrors.INVALID_STATUS);
     });
 
     it('should throw NotFoundException if appointment does not exist', async () => {
       prismaMock.appointment.findUnique.mockResolvedValue(null);
       await expect(
         service.updateAppointmentStatus('1', EAppointmentStatus.COMPLETO),
-      ).rejects.toThrow('Cita no encontrada');
+      ).rejects.toMatchObject(AppointmentErrors.NOT_FOUND);
     });
 
     it('should throw NotFoundException if update fails', async () => {
@@ -782,7 +783,7 @@ describe('AppointmentsService', () => {
 
       await expect(
         service.updateAppointmentStatus('1', EAppointmentStatus.COMPLETO),
-      ).rejects.toThrow('Error al actualizar el estado de la cita');
+      ).rejects.toMatchObject(AppointmentErrors.STATUS_UPDATE_FAILED);
     });
   });
 
@@ -811,9 +812,7 @@ describe('AppointmentsService', () => {
 
       await expect(
         service.updateAppointmentStatus('1', EAppointmentStatus.PENDIENTE),
-      ).rejects.toThrow(
-        'Ya existe un turno que se solapa con el horario solicitado',
-      );
+      ).rejects.toMatchObject(AppointmentErrors.OVERLAP);
       expect(prismaMock.appointment.update).not.toHaveBeenCalled();
     });
 
@@ -859,7 +858,7 @@ describe('AppointmentsService', () => {
 
       expect(() =>
         service['validateAvailability'](customConfig, date, 600, 60),
-      ).toThrow('Configuración de agenda no encontrada');
+      ).toThrow(ScheduleErrors.NOT_FOUND.message);
     });
 
     it('should throw BadRequestException if day is inactive', () => {
@@ -875,23 +874,21 @@ describe('AppointmentsService', () => {
 
       expect(() =>
         service['validateAvailability'](config, date, 600, 60),
-      ).toThrow('El veterinario no está disponible en este día');
+      ).toThrow(AppointmentErrors.VET_UNAVAILABLE.message);
     });
 
     it('should throw BadRequestException if startTime is before day startTime', () => {
       const date = new Date('2026-01-01');
       expect(() =>
         service['validateAvailability'](scheduleConfigMock, date, 300, 60),
-      ).toThrow('El horario de inicio no es válido');
+      ).toThrow(AppointmentErrors.INVALID_START_TIME.message);
     });
 
     it('should throw BadRequestException if endTime exceeds day endTime', () => {
       const date = new Date('2026-01-01');
       expect(() =>
         service['validateAvailability'](scheduleConfigMock, date, 1050, 60),
-      ).toThrow(
-        'La duración de la cita supera el horario de fin de la jornada',
-      );
+      ).toThrow(AppointmentErrors.EXCEEDS_WORKDAY.message);
     });
   });
 
@@ -968,9 +965,7 @@ describe('AppointmentsService', () => {
           TEN_THIRTY_AM,
           duration,
         ),
-      ).rejects.toThrow(
-        'Ya existe un turno que se solapa con el horario solicitado',
-      );
+      ).rejects.toMatchObject(AppointmentErrors.OVERLAP);
     });
 
     it('should pass if new appointment is just after existing one', async () => {
@@ -1047,8 +1042,8 @@ describe('AppointmentsService', () => {
     it('should throw NotFoundException if appointment not found', async () => {
       prismaMock.appointment.findUnique.mockResolvedValue(null);
 
-      await expect(service.getAppointmentById('2')).rejects.toThrow(
-        'Cita no encontrada',
+      await expect(service.getAppointmentById('2')).rejects.toMatchObject(
+        AppointmentErrors.NOT_FOUND,
       );
     });
   });

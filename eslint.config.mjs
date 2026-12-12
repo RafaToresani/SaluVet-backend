@@ -12,6 +12,30 @@ const ALLOWED_COMMENT_DIRECTIVES = [
   /^\/\s*<reference\b/,
 ];
 
+const httpExceptionNames = [
+  'BadGatewayException',
+  'BadRequestException',
+  'ConflictException',
+  'ForbiddenException',
+  'GatewayTimeoutException',
+  'GoneException',
+  'HttpVersionNotSupportedException',
+  'ImATeapotException',
+  'InternalServerErrorException',
+  'MethodNotAllowedException',
+  'MisdirectedException',
+  'NotAcceptableException',
+  'NotFoundException',
+  'NotImplementedException',
+  'PayloadTooLargeException',
+  'PreconditionFailedException',
+  'RequestTimeoutException',
+  'ServiceUnavailableException',
+  'UnauthorizedException',
+  'UnprocessableEntityException',
+  'UnsupportedMediaTypeException',
+];
+
 const noCommentsRule = {
   meta: {
     type: 'suggestion',
@@ -68,6 +92,13 @@ export default tseslint.config(
       'no-restricted-imports': [
         'error',
         {
+          paths: [
+            {
+              name: '@nestjs/common',
+              importNames: httpExceptionNames,
+              message: 'Throw AppException with an error definition instead.',
+            },
+          ],
           patterns: [
             {
               regex: '^(src|test|generated)/',

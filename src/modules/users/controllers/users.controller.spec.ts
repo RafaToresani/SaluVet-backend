@@ -1,3 +1,5 @@
+import { AppException } from '../../../common/errors/app.exception';
+import { UserErrors } from '../errors/users.errors';
 import { Test, TestingModule } from '@nestjs/testing';
 import { UsersController } from './users.controller';
 import { UsersService } from '../services/users.service';
@@ -9,7 +11,6 @@ import {
   userRecepcionistaMock,
   userVeterinarioMock,
 } from '../../../../test/mocks/users/users.mock';
-import { ConflictException, NotFoundException } from '@nestjs/common';
 import { EUserRole } from '../../../../generated/prisma';
 
 describe('UsersController', () => {
@@ -44,12 +45,12 @@ describe('UsersController', () => {
 
     it('should propagate exceptions thrown by UsersService', async () => {
       usersServiceMock.createUser.mockRejectedValue(
-        new ConflictException('Email ya registrado'),
+        new AppException(UserErrors.EMAIL_TAKEN),
       );
 
-      await expect(controller.createUser(createUserDtoMock)).rejects.toThrow(
-        ConflictException,
-      );
+      await expect(
+        controller.createUser(createUserDtoMock),
+      ).rejects.toMatchObject(UserErrors.EMAIL_TAKEN);
     });
   });
 
@@ -75,11 +76,11 @@ describe('UsersController', () => {
 
     it('should propagate exceptions thrown by UsersService', async () => {
       usersServiceMock.getUser.mockRejectedValue(
-        new NotFoundException('Usuario no encontrado'),
+        new AppException(UserErrors.NOT_FOUND),
       );
-      await expect(controller.getUser(userVeterinarioMock.id)).rejects.toThrow(
-        NotFoundException,
-      );
+      await expect(
+        controller.getUser(userVeterinarioMock.id),
+      ).rejects.toMatchObject(UserErrors.NOT_FOUND);
     });
   });
 
@@ -92,11 +93,11 @@ describe('UsersController', () => {
 
     it('should propagate exceptions thrown by UsersService', async () => {
       usersServiceMock.toggleActive.mockRejectedValue(
-        new NotFoundException('Usuario no encontrado'),
+        new AppException(UserErrors.NOT_FOUND),
       );
       await expect(
         controller.toggleActive(userVeterinarioMock.id),
-      ).rejects.toThrow(NotFoundException);
+      ).rejects.toMatchObject(UserErrors.NOT_FOUND);
     });
   });
 
@@ -121,11 +122,11 @@ describe('UsersController', () => {
 
     it('should propagate exceptions thrown by UsersService', async () => {
       usersServiceMock.updateUser.mockRejectedValue(
-        new NotFoundException('Usuario no encontrado'),
+        new AppException(UserErrors.NOT_FOUND),
       );
       await expect(
         controller.updateUser(userVeterinarioMock.id, updateUserDtoMock),
-      ).rejects.toThrow(NotFoundException);
+      ).rejects.toMatchObject(UserErrors.NOT_FOUND);
     });
   });
 
@@ -143,14 +144,14 @@ describe('UsersController', () => {
 
     it('should propagate exceptions thrown by UsersService', async () => {
       usersServiceMock.updateUserBySuperadmin.mockRejectedValue(
-        new NotFoundException('Usuario no encontrado'),
+        new AppException(UserErrors.NOT_FOUND),
       );
       await expect(
         controller.updateUserBySuperadmin(
           userVeterinarioMock.id,
           updateUserDtoMock,
         ),
-      ).rejects.toThrow(NotFoundException);
+      ).rejects.toMatchObject(UserErrors.NOT_FOUND);
     });
   });
 
@@ -167,11 +168,11 @@ describe('UsersController', () => {
 
     it('should propagate exceptions thrown by UsersService', async () => {
       usersServiceMock.changePasswordBySuperadmin.mockRejectedValue(
-        new NotFoundException('Usuario no encontrado'),
+        new AppException(UserErrors.NOT_FOUND),
       );
       await expect(
         controller.changePasswordBySuperadmin(userVeterinarioMock.id),
-      ).rejects.toThrow(NotFoundException);
+      ).rejects.toMatchObject(UserErrors.NOT_FOUND);
     });
   });
 
@@ -187,14 +188,14 @@ describe('UsersController', () => {
 
     it('should propagate exceptions thrown by UsersService', async () => {
       usersServiceMock.updatePassword.mockRejectedValue(
-        new NotFoundException('Usuario no encontrado'),
+        new AppException(UserErrors.NOT_FOUND),
       );
       await expect(
         controller.updatePassword(
           userVeterinarioMock.id,
           updatePasswordDtoMock,
         ),
-      ).rejects.toThrow(NotFoundException);
+      ).rejects.toMatchObject(UserErrors.NOT_FOUND);
     });
   });
 
@@ -210,11 +211,11 @@ describe('UsersController', () => {
 
     it('should propagate exceptions thrown by UsersService', async () => {
       usersServiceMock.updateUser.mockRejectedValue(
-        new NotFoundException('Usuario no encontrado'),
+        new AppException(UserErrors.NOT_FOUND),
       );
       await expect(
         controller.updateUser(userVeterinarioMock.id, updateUserDtoMock),
-      ).rejects.toThrow(NotFoundException);
+      ).rejects.toMatchObject(UserErrors.NOT_FOUND);
     });
   });
 });

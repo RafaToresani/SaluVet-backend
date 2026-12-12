@@ -1,4 +1,6 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { AppException } from '../../../common/errors/app.exception';
+import { OwnerErrors } from '../errors/owners.errors';
+import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../config/prisma/prisma.service';
 import { CreateOwnerDto } from '../dtos/create-owner.dto';
 import { Owner, Prisma } from '../../../../generated/prisma';
@@ -24,11 +26,9 @@ export class OwnersService {
 
   async createOwner(owner: CreateOwnerDto): Promise<OwnerResponse> {
     if (await this.findOwnerByDni(owner.dni))
-      throw new BadRequestException('El dni ingresado ya está registrado.');
+      throw new AppException(OwnerErrors.DNI_TAKEN);
     if (await this.findOwnerByPhone(owner.phone))
-      throw new BadRequestException(
-        'El teléfono ingresado ya está registrado.',
-      );
+      throw new AppException(OwnerErrors.PHONE_TAKEN);
 
     const newOwner = await this.prisma.owner.create({
       data: owner,
@@ -87,20 +87,18 @@ export class OwnersService {
 
   async updateOwner(request: UpdateOwnerDto): Promise<OwnerResponse> {
     const ownerToUpdate = await this.findOwnerById(request.id);
-    if (!ownerToUpdate) throw new BadRequestException('El dueño no existe.');
+    if (!ownerToUpdate) throw new AppException(OwnerErrors.DOES_NOT_EXIST);
 
     if (request.dni) {
       const ownerWithSameDni = await this.findOwnerByDni(request.dni);
       if (ownerWithSameDni && ownerWithSameDni.id !== request.id)
-        throw new BadRequestException('El dni ingresado ya está registrado.');
+        throw new AppException(OwnerErrors.DNI_TAKEN);
     }
 
     if (request.phone) {
       const ownerWithSamePhone = await this.findOwnerByPhone(request.phone);
       if (ownerWithSamePhone && ownerWithSamePhone.id !== request.id)
-        throw new BadRequestException(
-          'El teléfono ingresado ya está registrado.',
-        );
+        throw new AppException(OwnerErrors.PHONE_TAKEN);
     }
 
     const updatedOwner = await this.prisma.owner.update({
@@ -120,7 +118,7 @@ export class OwnersService {
 
   async deleteOwner(id: string): Promise<void> {
     const ownerToDelete = await this.findOwnerById(id);
-    if (!ownerToDelete) throw new BadRequestException('El dueño no existe.');
+    if (!ownerToDelete) throw new AppException(OwnerErrors.DOES_NOT_EXIST);
     await this.prisma.owner.delete({
       where: { id },
     });

@@ -38,7 +38,7 @@ export class CreateOwnerDto {
   @IsNotEmpty()
   @MinLength(8)
   @MaxLength(10)
-  @Matches(/^\d+$/, { message: 'El DNI debe contener solo números' })
+  @Matches(/^\d+$/)
   dni: string;
 
   @ApiProperty({
@@ -57,7 +57,7 @@ export class CreateOwnerDto {
   @IsNotEmpty()
   @MinLength(10)
   @MaxLength(15)
-  @Matches(/^\d+$/, { message: 'El teléfono debe contener solo números' })
+  @Matches(/^\d+$/)
   phone: string;
 
   @ApiProperty({

@@ -1,5 +1,6 @@
+import { AppException } from '../../../common/errors/app.exception';
+import { AuthErrors } from '../errors/auth.errors';
 import { Test, TestingModule } from '@nestjs/testing';
-import { UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import { AuthService } from './auth.service';
@@ -67,8 +68,8 @@ describe('AuthService', () => {
 
       const result = service.login(loginDto);
 
-      await expect(result).rejects.toThrow(
-        new UnauthorizedException('Credenciales incorrectas'),
+      await expect(result).rejects.toMatchObject(
+        AuthErrors.INVALID_CREDENTIALS,
       );
       expect(usersServiceMock.findByEmail).toHaveBeenCalledWith(loginDto.email);
       expect(compareSpy).not.toHaveBeenCalled();
@@ -80,9 +81,7 @@ describe('AuthService', () => {
 
       const result = service.login(loginDto);
 
-      await expect(result).rejects.toThrow(
-        new UnauthorizedException('Usuario no activo'),
-      );
+      await expect(result).rejects.toMatchObject(AuthErrors.USER_INACTIVE);
       expect(compareSpy).not.toHaveBeenCalled();
       expect(jwtServiceMock.sign).not.toHaveBeenCalled();
     });
@@ -93,8 +92,8 @@ describe('AuthService', () => {
 
       const result = service.login(loginDto);
 
-      await expect(result).rejects.toThrow(
-        new UnauthorizedException('Credenciales incorrectas'),
+      await expect(result).rejects.toMatchObject(
+        AuthErrors.INVALID_CREDENTIALS,
       );
       expect(compareSpy).toHaveBeenCalledWith(
         loginDto.password,
@@ -128,8 +127,8 @@ describe('AuthService', () => {
     it('should not issue a refresh token when the login is rejected', async () => {
       mockUserFound({ isActive: false });
 
-      await expect(service.login(loginDto)).rejects.toThrow(
-        UnauthorizedException,
+      await expect(service.login(loginDto)).rejects.toMatchObject(
+        AuthErrors.USER_INACTIVE,
       );
 
       expect(refreshTokensServiceMock.issue).not.toHaveBeenCalled();
@@ -167,7 +166,7 @@ describe('AuthService', () => {
     });
 
     it('should propagate the rejection and not sign any token', async () => {
-      const error = new UnauthorizedException('Refresh token inválido');
+      const error = new AppException(AuthErrors.INVALID_REFRESH_TOKEN);
       refreshTokensServiceMock.rotate.mockRejectedValue(error);
 
       await expect(service.refresh({ refreshToken: 'bad-token' })).rejects.toBe(

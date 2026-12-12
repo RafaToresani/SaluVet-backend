@@ -1,9 +1,10 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { AppException } from '../../../common/errors/app.exception';
+import { AuthErrors } from '../errors/auth.errors';
+import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createHash, randomBytes, randomUUID } from 'crypto';
 import { PrismaService } from '../../../config/prisma/prisma.service';
 import {
-  INVALID_REFRESH_TOKEN_MESSAGE,
   MS_PER_DAY,
   REFRESH_TOKEN_BYTES,
 } from '../constants/refresh-token.constants';
@@ -56,12 +57,12 @@ export class RefreshTokensService {
 
     if (claimed.count === 0) {
       if (stored?.usedAt) await this.revokeFamily(stored.familyId, now);
-      throw new UnauthorizedException(INVALID_REFRESH_TOKEN_MESSAGE);
+      throw new AppException(AuthErrors.INVALID_REFRESH_TOKEN);
     }
 
     if (!stored || !stored.user.isActive) {
       if (stored) await this.revokeFamily(stored.familyId, now);
-      throw new UnauthorizedException(INVALID_REFRESH_TOKEN_MESSAGE);
+      throw new AppException(AuthErrors.INVALID_REFRESH_TOKEN);
     }
 
     const refreshToken = await this.issue(stored.userId, stored.familyId);

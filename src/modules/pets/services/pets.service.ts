@@ -1,4 +1,7 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { AppException } from '../../../common/errors/app.exception';
+import { OwnerErrors } from '../../owners/errors/owners.errors';
+import { PetErrors } from '../errors/pets.errors';
+import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../config/prisma/prisma.service';
 import { CreatePetDto } from '../dtos/create-pet.dto';
 import {
@@ -27,14 +30,10 @@ export class PetsService {
   async createPet(createPetDto: CreatePetDto): Promise<PetResponse> {
     await this.validateOwnerExists(createPetDto.ownerId);
     if (await this.getPetOwnerByName(createPetDto.name, createPetDto.ownerId)) {
-      throw new BadRequestException(
-        'El dueño ya tiene una mascota con ese nombre',
-      );
+      throw new AppException(PetErrors.NAME_TAKEN);
     }
     if (createPetDto.birthdate && createPetDto.birthdate > new Date()) {
-      throw new BadRequestException(
-        'La fecha de nacimiento no puede ser en el futuro',
-      );
+      throw new AppException(PetErrors.BIRTHDATE_IN_FUTURE);
     }
     const pet = await this.prisma.pet.create({
       data: createPetDto,
@@ -98,13 +97,11 @@ export class PetsService {
 
     const foundPet = await this.getPetById(id);
     if (!foundPet) {
-      throw new BadRequestException('La mascota no existe');
+      throw new AppException(PetErrors.DOES_NOT_EXIST);
     }
 
     if (updatePetDto.birthdate && updatePetDto.birthdate > new Date()) {
-      throw new BadRequestException(
-        'La fecha de nacimiento no puede ser en el futuro',
-      );
+      throw new AppException(PetErrors.BIRTHDATE_IN_FUTURE);
     }
 
     const data = Object.fromEntries(
@@ -129,7 +126,7 @@ export class PetsService {
 
   async deletePet(id: string): Promise<void> {
     const petToDelete = await this.getPetById(id);
-    if (!petToDelete) throw new BadRequestException('La mascota no existe.');
+    if (!petToDelete) throw new AppException(PetErrors.DOES_NOT_EXIST);
     await this.prisma.pet.delete({
       where: { id },
     });
@@ -142,7 +139,7 @@ export class PetsService {
       },
     });
     if (!owner) {
-      throw new BadRequestException('El dueño no existe');
+      throw new AppException(OwnerErrors.DOES_NOT_EXIST);
     }
   }
 }

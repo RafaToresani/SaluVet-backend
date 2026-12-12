@@ -1,8 +1,9 @@
+import { OwnerErrors } from '../../owners/errors/owners.errors';
+import { PetErrors } from '../errors/pets.errors';
 import { Test, TestingModule } from '@nestjs/testing';
 import { PetsService } from './pets.service';
 import { PrismaService } from '../../../config/prisma/prisma.service';
 import { EPetGender, Pet } from '../../../../generated/prisma';
-import { BadRequestException } from '@nestjs/common';
 import { SortOrder } from '../../../common/utils/pagination/dtos/meta-query.dto';
 import { UpdatePetDto } from '../dtos/update-pet.dto';
 import {
@@ -33,9 +34,6 @@ describe('PetsService', () => {
 
   describe('createPet', () => {
     const createPetDto = petCreateDto;
-    const ownerDoesNotExistMessage = 'El dueño no existe';
-    const petWithNameAlreadyExistsMessage =
-      'El dueño ya tiene una mascota con ese nombre';
 
     function mockOwnerExists() {
       prismaMock.owner.findUnique.mockResolvedValue(ownerMock);
@@ -81,12 +79,8 @@ describe('PetsService', () => {
     it('should thow BadRequest if owner does not exist', async () => {
       mockOwnerDoesNotExist();
 
-      await expect(service.createPet(createPetDto)).rejects.toThrow(
-        BadRequestException,
-      );
-
-      await expect(service.createPet(createPetDto)).rejects.toThrow(
-        ownerDoesNotExistMessage,
+      await expect(service.createPet(createPetDto)).rejects.toMatchObject(
+        OwnerErrors.DOES_NOT_EXIST,
       );
     });
 
@@ -94,12 +88,8 @@ describe('PetsService', () => {
       mockOwnerExists();
       mockPetWithName();
 
-      await expect(service.createPet(createPetDto)).rejects.toThrow(
-        BadRequestException,
-      );
-
-      await expect(service.createPet(createPetDto)).rejects.toThrow(
-        petWithNameAlreadyExistsMessage,
+      await expect(service.createPet(createPetDto)).rejects.toMatchObject(
+        PetErrors.NAME_TAKEN,
       );
     });
 
@@ -108,8 +98,8 @@ describe('PetsService', () => {
       mockNoPetWithName();
       createPetDto.birthdate = new Date('2029-01-01');
 
-      await expect(service.createPet(createPetDto)).rejects.toThrow(
-        BadRequestException,
+      await expect(service.createPet(createPetDto)).rejects.toMatchObject(
+        PetErrors.BIRTHDATE_IN_FUTURE,
       );
     });
   });
@@ -309,12 +299,8 @@ describe('PetsService', () => {
 
     it('should throw if pet does not exist', async () => {
       prismaMock.pet.findUnique.mockResolvedValue(null);
-
-      await expect(service.updatePet(updatePetDto)).rejects.toThrow(
-        BadRequestException,
-      );
-      await expect(service.updatePet(updatePetDto)).rejects.toThrow(
-        'La mascota no existe',
+      await expect(service.updatePet(updatePetDto)).rejects.toMatchObject(
+        PetErrors.DOES_NOT_EXIST,
       );
     });
 
@@ -325,12 +311,8 @@ describe('PetsService', () => {
         ...updatePetDto,
         birthdate: new Date(Date.now() + 1000000),
       };
-
-      await expect(service.updatePet(futureDto)).rejects.toThrow(
-        BadRequestException,
-      );
-      await expect(service.updatePet(futureDto)).rejects.toThrow(
-        'La fecha de nacimiento no puede ser en el futuro',
+      await expect(service.updatePet(futureDto)).rejects.toMatchObject(
+        PetErrors.BIRTHDATE_IN_FUTURE,
       );
     });
 
@@ -371,12 +353,8 @@ describe('PetsService', () => {
     it('should throw BadRequestException if pet does not exist', async () => {
       const petId = '123';
       prismaMock.pet.findUnique.mockResolvedValue(null);
-
-      await expect(service.deletePet(petId)).rejects.toThrow(
-        BadRequestException,
-      );
-      await expect(service.deletePet(petId)).rejects.toThrow(
-        'La mascota no existe.',
+      await expect(service.deletePet(petId)).rejects.toMatchObject(
+        PetErrors.DOES_NOT_EXIST,
       );
     });
   });
@@ -407,12 +385,8 @@ describe('PetsService', () => {
     it('should throw BadRequestException if owner does not exist', async () => {
       const ownerId = '123';
       prismaMock.owner.findUnique.mockResolvedValue(null);
-
-      await expect(service.validateOwnerExists(ownerId)).rejects.toThrow(
-        BadRequestException,
-      );
-      await expect(service.validateOwnerExists(ownerId)).rejects.toThrow(
-        'El dueño no existe',
+      await expect(service.validateOwnerExists(ownerId)).rejects.toMatchObject(
+        OwnerErrors.DOES_NOT_EXIST,
       );
     });
   });

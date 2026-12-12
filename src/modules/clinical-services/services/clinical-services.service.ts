@@ -1,4 +1,7 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { AppException } from '../../../common/errors/app.exception';
+import { UserErrors } from '../../users/errors/users.errors';
+import { ClinicalServiceErrors } from '../errors/clinical-services.errors';
+import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../config/prisma/prisma.service';
 import { CreateClinicalServiceDto } from '../dtos/create-clinical-service.dto';
 import { ClinicalServiceResponse } from '../dtos/clinical-service.response';
@@ -15,7 +18,7 @@ export class ClinicalServicesService {
   ): Promise<ClinicalServiceResponse> {
     const clinicalService = await this.getClinicalServiceByName(request.name);
     if (clinicalService) {
-      throw new BadRequestException('El servicio ya existe');
+      throw new AppException(ClinicalServiceErrors.ALREADY_EXISTS);
     }
     const newClinicalService = await this.prisma.clinicalService.create({
       data: {
@@ -52,15 +55,13 @@ export class ClinicalServicesService {
   ): Promise<ClinicalServiceResponse> {
     const clinicalService = await this.getClinicalServiceById(request.id);
     if (!clinicalService) {
-      throw new BadRequestException('El servicio no existe');
+      throw new AppException(ClinicalServiceErrors.DOES_NOT_EXIST);
     }
 
     if (request.name !== undefined) {
       const existsByName = await this.getClinicalServiceByName(request.name);
       if (existsByName && existsByName.id !== request.id) {
-        throw new BadRequestException(
-          'El nombre del servicio no está disponible',
-        );
+        throw new AppException(ClinicalServiceErrors.NAME_TAKEN);
       }
     }
 
@@ -85,7 +86,7 @@ export class ClinicalServicesService {
   async deleteClinicalService(id: string): Promise<void> {
     const clinicalService = await this.getClinicalServiceById(id);
     if (!clinicalService) {
-      throw new BadRequestException('El servicio no existe');
+      throw new AppException(ClinicalServiceErrors.DOES_NOT_EXIST);
     }
     await this.prisma.clinicalService.delete({
       where: { id: clinicalService.id },
@@ -110,9 +111,7 @@ export class ClinicalServicesService {
         },
       });
     if (!userClinicalService)
-      throw new BadRequestException(
-        'El veterinario no tiene habilitado este servicio',
-      );
+      throw new AppException(ClinicalServiceErrors.NOT_ENABLED);
     const newIsActive = !userClinicalService.isActive;
     const updated = await this.prisma.userClinicalService.update({
       where: {
@@ -141,9 +140,9 @@ export class ClinicalServicesService {
       });
 
       if (!userService || !userService.isActive) {
-        throw new BadRequestException(
-          `El veterinario no tiene habilitado el servicio con id ${serviceId}`,
-        );
+        throw new AppException(ClinicalServiceErrors.NOT_ENABLED_BY_ID, {
+          serviceId,
+        });
       }
     }
   }
@@ -162,7 +161,7 @@ export class ClinicalServicesService {
 
   async initializeUserClinicalServices(userId: string) {
     const user = await this.prisma.user.findUnique({ where: { id: userId } });
-    if (!user) throw new BadRequestException('El usuario no existe');
+    if (!user) throw new AppException(UserErrors.DOES_NOT_EXIST);
 
     const clinicalServices = await this.prisma.clinicalService.findMany({
       where: { isActive: true },
@@ -184,7 +183,7 @@ export class ClinicalServicesService {
     const clinicalService =
       await this.getClinicalServiceById(clinicalServiceId);
     if (!clinicalService)
-      throw new BadRequestException('El servicio no existe');
+      throw new AppException(ClinicalServiceErrors.DOES_NOT_EXIST);
 
     const users = await this.prisma.user.findMany({
       where: { role: EUserRole.VETERINARIO },

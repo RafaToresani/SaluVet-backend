@@ -1,12 +1,11 @@
+import { AuthErrors } from '../errors/auth.errors';
 import { Test, TestingModule } from '@nestjs/testing';
-import { UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createHash } from 'crypto';
 import { RefreshTokensService } from './refresh-tokens.service';
 import { PrismaService } from '../../../config/prisma/prisma.service';
 import { prismaMock } from '../../../../test/mocks/prisma.mock';
 import { userVeterinarioMock } from '../../../../test/mocks/users/users.mock';
-import { INVALID_REFRESH_TOKEN_MESSAGE } from '../constants/refresh-token.constants';
 
 const sha256 = (value: string) =>
   createHash('sha256').update(value).digest('hex');
@@ -139,8 +138,8 @@ describe('RefreshTokensService', () => {
       prismaMock.refreshToken.updateMany.mockResolvedValue({ count: 0 });
       prismaMock.refreshToken.findUnique.mockResolvedValue(storedToken());
 
-      await expect(service.rotate('presented-token')).rejects.toThrow(
-        new UnauthorizedException(INVALID_REFRESH_TOKEN_MESSAGE),
+      await expect(service.rotate('presented-token')).rejects.toMatchObject(
+        AuthErrors.INVALID_REFRESH_TOKEN,
       );
 
       expect(prismaMock.refreshToken.updateMany).toHaveBeenCalledTimes(1);
@@ -151,8 +150,8 @@ describe('RefreshTokensService', () => {
       prismaMock.refreshToken.updateMany.mockResolvedValue({ count: 0 });
       prismaMock.refreshToken.findUnique.mockResolvedValue(null);
 
-      await expect(service.rotate('unknown')).rejects.toThrow(
-        UnauthorizedException,
+      await expect(service.rotate('unknown')).rejects.toMatchObject(
+        AuthErrors.INVALID_REFRESH_TOKEN,
       );
 
       expect(prismaMock.refreshToken.updateMany).toHaveBeenCalledTimes(1);
@@ -165,8 +164,8 @@ describe('RefreshTokensService', () => {
         storedToken({ usedAt: new Date() }),
       );
 
-      await expect(service.rotate('presented-token')).rejects.toThrow(
-        UnauthorizedException,
+      await expect(service.rotate('presented-token')).rejects.toMatchObject(
+        AuthErrors.INVALID_REFRESH_TOKEN,
       );
 
       expect(prismaMock.refreshToken.updateMany).toHaveBeenLastCalledWith({
@@ -182,8 +181,8 @@ describe('RefreshTokensService', () => {
         storedToken({ usedAt: new Date() }),
       );
 
-      await expect(service.rotate('presented-token')).rejects.toThrow(
-        UnauthorizedException,
+      await expect(service.rotate('presented-token')).rejects.toMatchObject(
+        AuthErrors.INVALID_REFRESH_TOKEN,
       );
 
       expect(prismaMock.refreshToken.create).not.toHaveBeenCalled();
@@ -195,8 +194,8 @@ describe('RefreshTokensService', () => {
         storedToken({ user: { ...userVeterinarioMock, isActive: false } }),
       );
 
-      await expect(service.rotate('presented-token')).rejects.toThrow(
-        new UnauthorizedException(INVALID_REFRESH_TOKEN_MESSAGE),
+      await expect(service.rotate('presented-token')).rejects.toMatchObject(
+        AuthErrors.INVALID_REFRESH_TOKEN,
       );
 
       expect(prismaMock.refreshToken.updateMany).toHaveBeenLastCalledWith({

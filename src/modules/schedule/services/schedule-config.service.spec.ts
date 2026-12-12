@@ -1,3 +1,5 @@
+import { UserErrors } from '../../users/errors/users.errors';
+import { ScheduleErrors } from '../errors/schedule.errors';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ScheduleConfigService } from './schedule-config.service';
 import { prismaMock } from '../../../../test/mocks/prisma.mock';
@@ -90,7 +92,7 @@ describe('ScheduleConfigService', () => {
       );
       await expect(
         service.initializeScheduleConfig(userVeterinarioMock.id),
-      ).rejects.toThrow('El horario ya existe');
+      ).rejects.toMatchObject(ScheduleErrors.ALREADY_EXISTS);
     });
   });
 
@@ -171,7 +173,7 @@ describe('ScheduleConfigService', () => {
 
       await expect(
         service.updateScheduleConfig(vetId, { days: [] }),
-      ).rejects.toThrow('Usuario no encontrado');
+      ).rejects.toMatchObject(UserErrors.NOT_FOUND);
     });
 
     it('should throw ForbiddenException if user role is not VETERINARIO', async () => {
@@ -182,7 +184,7 @@ describe('ScheduleConfigService', () => {
 
       await expect(
         service.updateScheduleConfig(vetId, { days: [] }),
-      ).rejects.toThrow('El usuario no es un veterinario');
+      ).rejects.toMatchObject(UserErrors.NOT_A_VET_FORBIDDEN);
     });
 
     it('should throw NotFoundException if schedule config not found', async () => {
@@ -195,7 +197,7 @@ describe('ScheduleConfigService', () => {
 
       await expect(
         service.updateScheduleConfig(vetId, { days: [] }),
-      ).rejects.toThrow('Configuración de agenda no encontrada');
+      ).rejects.toMatchObject(ScheduleErrors.NOT_FOUND);
     });
 
     it('should throw NotFoundException if day to update does not exist', async () => {
@@ -212,7 +214,7 @@ describe('ScheduleConfigService', () => {
 
       await expect(
         service.updateScheduleConfig(vetId, { days: invalidDays }),
-      ).rejects.toThrow('Día SUNDAY no encontrado');
+      ).rejects.toThrow('Day SUNDAY not found');
     });
 
     it('should call validateDayUpdate for each day to update', async () => {
@@ -267,7 +269,7 @@ describe('ScheduleConfigService', () => {
       jest.spyOn(service, 'userExists').mockResolvedValue(null);
       await expect(
         service.getScheduleConfig(userVeterinarioMock.id),
-      ).rejects.toThrow('Usuario no encontrado');
+      ).rejects.toMatchObject(UserErrors.NOT_FOUND);
     });
   });
 
@@ -313,7 +315,7 @@ describe('ScheduleConfigService', () => {
       };
       expect(() =>
         service['validateDayUpdate'](dayToUpdate, currentDay),
-      ).toThrow(/La hora de inicio debe estar entre 0/);
+      ).toThrow(/must be between 0/);
     });
 
     it('should throw if startTime > 1440', () => {
@@ -324,7 +326,7 @@ describe('ScheduleConfigService', () => {
       };
       expect(() =>
         service['validateDayUpdate'](dayToUpdate, currentDay),
-      ).toThrow(/La hora de inicio debe estar entre 0/);
+      ).toThrow(/^Start time for .* must be between 0/);
     });
 
     it('should throw if endTime < 0', () => {
@@ -335,7 +337,7 @@ describe('ScheduleConfigService', () => {
       };
       expect(() =>
         service['validateDayUpdate'](dayToUpdate, currentDay),
-      ).toThrow(/La hora de fin debe estar entre 0/);
+      ).toThrow(/^End time for .* must be between 0/);
     });
 
     it('should throw if endTime > 1440', () => {
@@ -346,7 +348,7 @@ describe('ScheduleConfigService', () => {
       };
       expect(() =>
         service['validateDayUpdate'](dayToUpdate, currentDay),
-      ).toThrow(/La hora de fin debe estar entre 0/);
+      ).toThrow(/^End time for .* must be between 0/);
     });
 
     it('should throw if startTime >= endTime', () => {
@@ -357,7 +359,7 @@ describe('ScheduleConfigService', () => {
       };
       expect(() =>
         service['validateDayUpdate'](dayToUpdate, currentDay),
-      ).toThrow(/La hora de inicio debe ser menor a la hora de fin/);
+      ).toThrow(/must be before end time/);
     });
   });
 
