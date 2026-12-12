@@ -182,7 +182,13 @@ export class AppointmentsService {
       duration,
     );
 
-    await this.validateNoOverlap(vetId, finalDate, finalStartTime, duration);
+    await this.validateNoOverlap(
+      vetId,
+      finalDate,
+      finalStartTime,
+      duration,
+      id,
+    );
 
     const updated = await this.prisma.appointment.update({
       where: { id },
@@ -448,13 +454,19 @@ export class AppointmentsService {
     date: Date,
     startTime: number,
     duration: number,
+    excludedAppointmentId?: string,
   ) {
     const endTime = startTime + duration;
+    const startOfDay = new Date(date);
+    startOfDay.setHours(0, 0, 0, 0);
+    const endOfDay = new Date(date);
+    endOfDay.setHours(23, 59, 59, 999);
 
     const sameDayAppointments = await this.prisma.appointment.findMany({
       where: {
         vetId,
-        date,
+        date: { gte: startOfDay, lte: endOfDay },
+        ...(excludedAppointmentId && { id: { not: excludedAppointmentId } }),
         status: {
           not: EAppointmentStatus.CANCELADO,
         },

@@ -852,6 +852,45 @@ describe('AppointmentsService', () => {
     const date = new Date('2026-01-01');
     const duration = 60;
 
+    it('should search every appointment of the day', async () => {
+      prismaMock.appointment.findMany.mockResolvedValue([]);
+      const noon = new Date(2026, 0, 1, 12, 0);
+
+      await service['validateNoOverlap'](vetId, noon, TEN_AM, duration);
+
+      expect(prismaMock.appointment.findMany).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          where: {
+            vetId,
+            date: {
+              gte: new Date(2026, 0, 1, 0, 0, 0, 0),
+              lte: new Date(2026, 0, 1, 23, 59, 59, 999),
+            },
+            status: { not: EAppointmentStatus.CANCELADO },
+          },
+        }),
+      );
+      expect(noon).toEqual(new Date(2026, 0, 1, 12, 0));
+    });
+
+    it('should leave out the excluded appointment', async () => {
+      prismaMock.appointment.findMany.mockResolvedValue([]);
+      const appointmentId = 'appointment-1';
+
+      await service['validateNoOverlap'](
+        vetId,
+        date,
+        TEN_AM,
+        duration,
+        appointmentId,
+      );
+
+      const [query] = prismaMock.appointment.findMany.mock.lastCall as [
+        { where: { id?: unknown } },
+      ];
+      expect(query.where.id).toEqual({ not: appointmentId });
+    });
+
     it('should pass if there are no existing appointments', async () => {
       prismaMock.appointment.findMany.mockResolvedValue([]);
 
