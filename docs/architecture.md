@@ -110,6 +110,11 @@ Formato: contexto / decisión / consecuencias. **Inferida** marca una decisión 
 - **Decisión:** el access token dura 15 minutos (`JWT_EXPIRES_IN`). Junto con él, `login` devuelve un refresh token opaco de 7 días (`JWT_REFRESH_EXPIRES_IN_DAYS`), guardado como hash SHA-256 en `refresh_tokens`. `POST /auth/refresh` lo rota: cada uso lo invalida y, si se reusa uno ya usado, se revoca toda la sesión. `POST /auth/logout` lo revoca, y desactivar a un usuario revoca todos los suyos. Al renovar se vuelve a leer al usuario: si está inactivo responde `401` y el access token nuevo lleva su rol actual.
 - **Consecuencias:** no se consulta la base en cada request. A cambio, un access token vigente conserva el acceso y el rol anteriores hasta 15 minutos después de desactivar al usuario o cambiarle el rol. Sin ventana de gracia: un cliente que pierde la respuesta de un refresh debe iniciar sesión de nuevo. Los refresh tokens vencidos no se limpian y las sesiones no se revocan al cambiar la contraseña ni el rol; van en tickets aparte.
 
+### Reserva de turnos: bloqueo por veterinario
+- **Contexto:** la validación de solapamiento y la escritura iban separadas, así que dos solicitudes simultáneas podían ocupar el mismo horario (#86).
+- **Decisión:** toda escritura que ocupa horario (crear, reprogramar o cambiar el estado) pasa por `AppointmentsService.withVetLock`, que abre una transacción y bloquea la fila del veterinario con `SELECT ... FOR UPDATE`. La validación y la escritura usan el cliente de esa transacción.
+- **Consecuencias:** las reservas de un veterinario se ejecutan de a una, sin cambios de schema. La base no lo impide por sí sola: una escritura que no use `withVetLock` se saltea la garantía.
+
 ### Mappers como funciones puras — inferida
 - **Contexto:** las entidades de Prisma incluyen campos que no se exponen (contraseña) y relaciones anidadas.
 - **Decisión:** funciones puras `entidad → *.response`, sin clases ni librerías de mapeo.

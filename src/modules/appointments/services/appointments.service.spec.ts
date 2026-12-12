@@ -21,6 +21,7 @@ import {
 import {
   EAppointmentStatus,
   EWeekDay,
+  Prisma,
   ScheduleConfigDay,
 } from '../../../../generated/prisma';
 
@@ -82,6 +83,10 @@ describe('AppointmentsService', () => {
     }).compile();
 
     service = module.get<AppointmentsService>(AppointmentsService);
+
+    prismaMock.$transaction.mockImplementation(
+      (cb: (tx: typeof prismaMock) => unknown) => cb(prismaMock),
+    );
   });
 
   it('should be defined', () => {
@@ -107,9 +112,6 @@ describe('AppointmentsService', () => {
 
       prismaMock.appointment.findMany.mockResolvedValue([]);
 
-      prismaMock.$transaction.mockImplementation(
-        (cb: (tx: typeof prismaMock) => unknown) => cb(prismaMock),
-      );
       prismaMock.appointment.create.mockResolvedValue(appointmentMock);
 
       const getAppointmentByIdToResponseSpy = jest
@@ -784,6 +786,52 @@ describe('AppointmentsService', () => {
     });
   });
 
+  describe('reactivating a cancelled appointment', () => {
+    const cancelledAppointment = {
+      ...appointmentMock,
+      status: EAppointmentStatus.CANCELADO,
+      duration: ONE_HOUR,
+    };
+    const takenSlot = {
+      startTime: cancelledAppointment.startTime,
+      duration: cancelledAppointment.duration,
+    };
+
+    beforeEach(() => {
+      jest.clearAllMocks();
+      prismaMock.appointment.findUnique.mockResolvedValue(cancelledAppointment);
+      prismaMock.appointment.update.mockResolvedValue(appointmentMock);
+      jest
+        .spyOn(service, 'getAppointmentByIdToResponse')
+        .mockResolvedValue(appointmentMock as unknown as AppointmentResponse);
+    });
+
+    it('should reject it when the slot is taken', async () => {
+      prismaMock.appointment.findMany.mockResolvedValue([takenSlot]);
+
+      await expect(
+        service.updateAppointmentStatus('1', EAppointmentStatus.PENDIENTE),
+      ).rejects.toThrow(
+        'Ya existe un turno que se solapa con el horario solicitado',
+      );
+      expect(prismaMock.appointment.update).not.toHaveBeenCalled();
+    });
+
+    it('should reactivate it when the slot is free', async () => {
+      prismaMock.appointment.findMany.mockResolvedValue([]);
+
+      await service.updateAppointmentStatus('1', EAppointmentStatus.PENDIENTE);
+
+      expect(prismaMock.appointment.update).toHaveBeenCalled();
+    });
+
+    it('should not check overlaps when it stays cancelled', async () => {
+      await service.updateAppointmentStatus('1', EAppointmentStatus.CANCELADO);
+
+      expect(prismaMock.appointment.findMany).not.toHaveBeenCalled();
+    });
+  });
+
   describe('validateAvailability', () => {
     it('should pass validation if all conditions are met', () => {
       const date = THURSDAY;
@@ -851,12 +899,19 @@ describe('AppointmentsService', () => {
     const vetId = 'vet-1';
     const date = new Date('2026-01-01');
     const duration = 60;
+    const prismaClient = prismaMock as unknown as Prisma.TransactionClient;
 
     it('should search every appointment of the day', async () => {
       prismaMock.appointment.findMany.mockResolvedValue([]);
       const noon = new Date(2026, 0, 1, 12, 0);
 
-      await service['validateNoOverlap'](vetId, noon, TEN_AM, duration);
+      await service['validateNoOverlap'](
+        prismaClient,
+        vetId,
+        noon,
+        TEN_AM,
+        duration,
+      );
 
       expect(prismaMock.appointment.findMany).toHaveBeenLastCalledWith(
         expect.objectContaining({
@@ -878,6 +933,7 @@ describe('AppointmentsService', () => {
       const appointmentId = 'appointment-1';
 
       await service['validateNoOverlap'](
+        prismaClient,
         vetId,
         date,
         TEN_AM,
@@ -895,7 +951,7 @@ describe('AppointmentsService', () => {
       prismaMock.appointment.findMany.mockResolvedValue([]);
 
       await expect(
-        service['validateNoOverlap'](vetId, date, 600, duration),
+        service['validateNoOverlap'](prismaClient, vetId, date, 600, duration),
       ).resolves.not.toThrow();
     });
 
@@ -905,7 +961,13 @@ describe('AppointmentsService', () => {
       ]);
 
       await expect(
-        service['validateNoOverlap'](vetId, date, TEN_THIRTY_AM, duration),
+        service['validateNoOverlap'](
+          prismaClient,
+          vetId,
+          date,
+          TEN_THIRTY_AM,
+          duration,
+        ),
       ).rejects.toThrow(
         'Ya existe un turno que se solapa con el horario solicitado',
       );
@@ -917,7 +979,13 @@ describe('AppointmentsService', () => {
       ]);
 
       await expect(
-        service['validateNoOverlap'](vetId, date, ELEVEN_AM, duration),
+        service['validateNoOverlap'](
+          prismaClient,
+          vetId,
+          date,
+          ELEVEN_AM,
+          duration,
+        ),
       ).resolves.not.toThrow();
     });
 
@@ -927,7 +995,13 @@ describe('AppointmentsService', () => {
       ]);
 
       await expect(
-        service['validateNoOverlap'](vetId, date, TEN_AM, duration),
+        service['validateNoOverlap'](
+          prismaClient,
+          vetId,
+          date,
+          TEN_AM,
+          duration,
+        ),
       ).resolves.not.toThrow();
     });
   });
