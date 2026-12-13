@@ -1,11 +1,6 @@
-import {
-  BadRequestException,
-  ConflictException,
-  Injectable,
-  InternalServerErrorException,
-  NotFoundException,
-  UnauthorizedException,
-} from '@nestjs/common';
+import { AppException } from '../../../common/errors/app.exception';
+import { UserErrors } from '../errors/users.errors';
+import { Injectable } from '@nestjs/common';
 import { EUserRole, User } from '../../../../generated/prisma';
 import { PrismaService } from '../../../config/prisma/prisma.service';
 import * as bcrypt from 'bcrypt';
@@ -33,7 +28,7 @@ export class UsersService {
         id,
       },
     });
-    if (!user) throw new NotFoundException('Usuario no encontrado');
+    if (!user) throw new AppException(UserErrors.NOT_FOUND);
     return userToUserResponse(user);
   }
 
@@ -72,12 +67,9 @@ export class UsersService {
   async createUser(request: RegisterDto): Promise<UserResponse> {
     const superAdmin = await this.superAdminExists();
     if (request.role === EUserRole.SUPERADMIN && superAdmin)
-      throw new ConflictException(
-        'No es posible crear un superadmin ya que ya existe uno',
-      );
+      throw new AppException(UserErrors.SUPERADMIN_EXISTS);
     const existingUser = await this.findByEmail(request.email);
-    if (existingUser)
-      throw new ConflictException('El email ya está registrado');
+    if (existingUser) throw new AppException(UserErrors.EMAIL_TAKEN);
     const hashedPassword = await bcrypt.hash(request.password, 10);
     const user = await this.prisma.user.create({
       data: {
@@ -104,7 +96,7 @@ export class UsersService {
         id,
       },
     });
-    if (!userFound) throw new NotFoundException('Usuario no encontrado');
+    if (!userFound) throw new AppException(UserErrors.NOT_FOUND);
     const user = await this.prisma.$transaction(async (tx) => {
       const updated = await tx.user.update({
         where: {
@@ -134,11 +126,10 @@ export class UsersService {
         id: userId,
       },
     });
-    if (!userFound) throw new NotFoundException('Usuario no encontrado');
+    if (!userFound) throw new AppException(UserErrors.NOT_FOUND);
     if (request.email) {
       const existingUser = await this.findByEmail(request.email);
-      if (existingUser)
-        throw new ConflictException('El email ya está registrado');
+      if (existingUser) throw new AppException(UserErrors.EMAIL_TAKEN);
     }
     const user = await this.prisma.user.update({
       where: {
@@ -161,16 +152,13 @@ export class UsersService {
         id,
       },
     });
-    if (!userFound) throw new NotFoundException('Usuario no encontrado');
+    if (!userFound) throw new AppException(UserErrors.NOT_FOUND);
     if (request.email) {
       const existingUser = await this.findByEmail(request.email);
-      if (existingUser)
-        throw new ConflictException('El email ya está registrado');
+      if (existingUser) throw new AppException(UserErrors.EMAIL_TAKEN);
     }
     if (request.role === EUserRole.SUPERADMIN)
-      throw new BadRequestException(
-        'No es posible cambiar el rol a superadmin',
-      );
+      throw new AppException(UserErrors.SUPERADMIN_ROLE_NOT_ALLOWED);
     const user = await this.prisma.user.update({
       where: {
         id,
@@ -203,13 +191,12 @@ export class UsersService {
         id: userId,
       },
     });
-    if (!userFound) throw new NotFoundException('Usuario no encontrado');
+    if (!userFound) throw new AppException(UserErrors.NOT_FOUND);
     const isPasswordValid = await bcrypt.compare(
       request.oldPassword,
       userFound.password,
     );
-    if (!isPasswordValid)
-      throw new UnauthorizedException('Las contraseñas no coinciden');
+    if (!isPasswordValid) throw new AppException(UserErrors.PASSWORD_MISMATCH);
     const hashedPassword = await bcrypt.hash(request.newPassword, 10);
     const user = await this.prisma.user.update({
       where: {
@@ -228,12 +215,10 @@ export class UsersService {
         id,
       },
     });
-    if (!userFound) throw new NotFoundException('Usuario no encontrado');
+    if (!userFound) throw new AppException(UserErrors.NOT_FOUND);
     const resetPassword = this.configService.get<string>('resetPassword');
     if (!resetPassword)
-      throw new InternalServerErrorException(
-        'No se pudo obtener la contraseña de reseteo',
-      );
+      throw new AppException(UserErrors.PASSWORD_RESET_UNAVAILABLE);
     const hashedPassword = await bcrypt.hash(resetPassword, 10);
     const user = await this.prisma.user.update({
       where: {

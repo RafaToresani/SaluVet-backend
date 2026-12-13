@@ -21,6 +21,10 @@ Mismos pasos que el CI (`.github/workflows/ci.yml`). Un cambio no está listo ha
 - `prisma/`: schema y migraciones. `test/integration/`: tests con base real. `openspec/`: specs y cambios. `docs/`: documentación.
 - Estructura de cada módulo, nombres de archivo y dirección de las dependencias: ver [docs/architecture.md](docs/architecture.md).
 
+## Errores e idioma de la API
+- Todavía no hay frontend: un cambio de contrato no rompe consumidores. No preguntarlo.
+- Los errores llevan un `code` estable y el `message` va en inglés. La API no traduce; lo hará el frontend según el `code`. Cómo declararlos: ver [docs/conventions.md](docs/conventions.md).
+
 ## Límites
 - No editar a mano `.env`, `generated/` ni `dist/`.
 - No hacer push ni merge sin que el usuario lo pida.

@@ -1,9 +1,6 @@
-import {
-  CanActivate,
-  ExecutionContext,
-  Injectable,
-  ForbiddenException,
-} from '@nestjs/common';
+import { AppException } from '../errors/app.exception';
+import { CommonErrors } from '../errors/common.errors';
+import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 
 import { EUserRole } from '../../../generated/prisma';
@@ -27,12 +24,14 @@ export class RolesGuard implements CanActivate {
     const { user } = context.switchToHttp().getRequest<AuthenticatedRequest>();
 
     if (!user?.role) {
-      throw new ForbiddenException('No se encontró el rol del usuario');
+      throw new AppException(CommonErrors.ROLE_MISSING);
     }
 
     const hasRole = requiredRoles.includes(user.role);
     if (!hasRole) {
-      throw new ForbiddenException(`Acceso denegado para el rol ${user.role}`);
+      throw new AppException(CommonErrors.ROLE_NOT_ALLOWED, {
+        role: user.role,
+      });
     }
 
     return true;

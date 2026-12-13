@@ -9,7 +9,7 @@ Enforcement actual (`eslint.config.mjs`, base `recommendedTypeChecked`):
 | `local/no-comments` (regla local en `eslint.config.mjs`) | `error` |
 | `@typescript-eslint/no-explicit-any` | `error` |
 | `@typescript-eslint/no-non-null-assertion` | `error` |
-| `no-restricted-imports` (aliases `src/`, `test/`, `generated/`) | `error` |
+| `no-restricted-imports` (aliases `src/`, `test/`, `generated/` y excepciones HTTP de NestJS) | `error` |
 | `eslint-plugin-check-file` (nombres en kebab-case, DTOs en `dtos/`, mappers en `mappers/`) | `error` |
 | `@typescript-eslint/no-floating-promises` | `warn` |
 | `@typescript-eslint/no-unsafe-argument` | `warn` |
@@ -26,12 +26,26 @@ Enforcement actual (`eslint.config.mjs`, base `recommendedTypeChecked`):
 - Las promesas se esperan o se manejan (`no-floating-promises`, `warn`); los argumentos no tipados se evitan (`no-unsafe-argument`, `warn`). Los `warn` no frenan el CI, pero no se agregan nuevos.
 - Los valores de dominio se tipan con los enums de Prisma (ver Magic strings).
 
+## Organización de archivos
+
+- **Cada declaración en su carpeta**, dentro del módulo dueño o de `src/common/`:
+  - `interface`: `interfaces/<tema>.interfaces.ts`.
+  - `type`: `types/<tema>.types.ts`.
+  - Constantes: `constants/<tema>.constants.ts`.
+  - Funciones auxiliares: `utils/<tema>.utils.ts`.
+- **Las funciones con nombre se escriben `function nombre()`**, no como constantes. Las arrow functions quedan para callbacks.
+- Los DTOs y responses siguen en `dtos/`, y los errores en `errors/`. Las declaraciones locales de un test pueden quedar en el spec.
+- Enforcement: ninguno.
+- **Brecha:** código previo que no la cumple, p. ej. `JwtPayload` en `src/modules/auth/strategies/jwt.strategy.ts` y las interfaces de `src/common/types/` y `Roles` en `src/common/decorators/role.decorator.ts`. Se corrige al tocar cada archivo.
+
 ## Magic strings
 
 - **Prohibidos los literales con significado de negocio o de configuración.**
   - Valores de dominio (rol, estado de cita, género, especie, día): siempre el enum de `generated/prisma`, p. ej. `EUserRole.SUPERADMIN` en `src/app.module.ts`. El código ya lo cumple.
   - Enforcement: ninguno.
-- **Brecha: mensajes de excepción inline.** Ej.: `throw new BadRequestException('El usuario no es un veterinario')` en `src/modules/appointments/services/appointments.service.ts:60`. `'Usuario no encontrado'` aparece 8 veces en distintos archivos. No se agregan constantes provisionales: la solución prevista es una librería de excepciones con traducciones ([#59](https://github.com/RafaToresani/SaluVet-backend/issues/59)).
+- **Errores.** Cada error se declara una sola vez, con `code` en `UPPER_SNAKE_CASE`, status y `message` en inglés, en `src/modules/<módulo>/errors/<módulo>.errors.ts` (los transversales, en `src/common/errors/`). Se lanza con `throw new AppException(UserErrors.NOT_FOUND)`. Los valores variables van en `params`.
+  - El `code` es el contrato con quien consume la API: cambiar el texto es libre, renombrar un código rompe ese contrato. Los DTOs no definen mensajes propios.
+  - Enforcement: `no-restricted-imports` en `error` rechaza las excepciones HTTP con nombre de `@nestjs/common` (`NotFoundException`, `BadRequestException` y las demás).
 - **Brecha: defaults repetidos.** `metaQuery?.size ?? 10` y `page ?? 1` en `owners.service.ts:44-45` y `pets.service.ts:47-48`.
 - **Brecha: literales de infraestructura.** `ROLES_KEY = 'roles'` (`src/common/decorators/role.decorator.ts:4`) y `'asc'`/`'desc'` en consultas Prisma de `appointments.service.ts`.
 

@@ -33,7 +33,7 @@ errores en cualquier paso → HttpExceptionFilter
 - **Controller:** recibe el DTO validado y delega. No accede a datos.
 - **Service:** reglas de negocio y acceso a datos con `PrismaService`, sin repositorios intermedios.
 - **Mapper:** función pura que convierte la entidad de Prisma en el `*.response` que se expone. Nunca se devuelve la entidad tal cual: por ejemplo, el hash de la contraseña no sale.
-- **Respuesta:** éxito `{ success: true, data, message, timestamp }`; error `{ success: false, data: null, message, statusCode, path, timestamp }`. Las listas paginadas llevan `{ data, meta }` dentro de `data`.
+- **Respuesta:** éxito `{ success: true, data, message, timestamp }`; error `{ success: false, data: null, code, message, statusCode, path, timestamp }`, más `params` si el mensaje tiene valores variables y `errors` (`field`, `code`, `message`, `params`) en las fallas de validación. `message` va en inglés; la traducción es del consumidor, según `code`. Las listas paginadas llevan `{ data, meta }` dentro de `data`.
 - **Arranque:** `AppModule.onApplicationBootstrap` crea el superadmin desde el `.env` y carga los servicios clínicos del seed si la tabla está vacía.
 
 ## Estructura objetivo por módulo
@@ -47,14 +47,15 @@ src/modules/pets/
 ├── services/      pets.service.ts, pets.service.spec.ts
 ├── dtos/          create-pet.dto.ts, update-pet.dto.ts, pet.response.ts
 ├── mappers/       pet.mapper.ts
-├── types/         solo si hay tipos propios del módulo
+├── interfaces/    solo si hay interfaces propias del módulo
+├── types/         solo si hay type aliases propios del módulo
 ├── enums/         solo enums que no están en Prisma
 ├── constants/     solo si hay constantes del módulo
 └── utils/         solo si hay helpers del módulo
 ```
 
 - **Carpetas obligatorias:** `controllers/`, `services/`, `dtos/` (siempre en plural) y `mappers/`. Un módulo puede sumar carpetas propias de su función, como `strategies/` en `auth`.
-- **Carpetas opcionales:** `types/`, `enums/`, `constants/` y `utils/`. Se crean solo cuando tienen contenido, nunca vacías ni por las dudas.
+- **Carpetas opcionales:** `interfaces/`, `types/`, `enums/`, `constants/` y `utils/`. Se crean solo cuando tienen contenido, nunca vacías ni por las dudas.
 - **Nombres de archivo:** kebab-case con sufijo por rol, como generan los schematics de Nest:
 
   | Rol | Nombre |
@@ -72,6 +73,7 @@ src/modules/pets/
 
 - **`src/common/` no importa de `src/modules/`.** `common` no conoce ningún dominio; los módulos dependen de `common`, nunca al revés.
 - **Cada módulo es dueño de su dominio:** sus DTOs, responses, mappers, tipos y errores viven adentro del módulo.
+- **Errores compartidos:** un módulo puede importar las definiciones de `errors/` de otro (por ejemplo, `UserErrors.NOT_FOUND`), porque son datos sin dependencias.
 - **Entre módulos:** un módulo usa otro importando su `Module` y el service que exporta. Para componer una respuesta puede importar el mapper y el response de otro módulo (por ejemplo, un turno incluye la mascota y el dueño). No usa sus services internos sin pasar por el `Module`.
 - **`src/config/` es infraestructura:** los módulos pueden usarla, pero `config` no importa de `modules`.
 - **Los providers de módulos globales se declaran una sola vez.** `ConfigService` lo provee `ConfigModule.forRoot({ isGlobal: true })` y `PrismaService` lo provee `PrismaModule` (global); los dos se importan una vez en `AppModule`. Los módulos los inyectan en sus services sin declararlos en `providers` ni importar su módulo: declararlos de nuevo crea otra instancia (en el caso de Prisma, otro cliente con su propio pool de conexiones). `test/integration/global-providers.int-spec.ts` lo verifica.

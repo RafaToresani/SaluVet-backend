@@ -6,6 +6,8 @@ import {
   HttpStatus,
 } from '@nestjs/common';
 import { Request, Response } from 'express';
+import { INTERNAL_ERROR_CODE } from '../constants/error.constants';
+import { ErrorBody } from '../interfaces/error.interfaces';
 
 @Catch()
 export class HttpExceptionFilter implements ExceptionFilter {
@@ -15,19 +17,17 @@ export class HttpExceptionFilter implements ExceptionFilter {
     const request = ctx.getRequest<Request>();
 
     let statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
-    let message: string | string[] = 'Internal server error';
+    let body: ErrorBody = {};
 
     if (exception instanceof HttpException) {
       statusCode = exception.getStatus();
 
       const responseBody = exception.getResponse();
 
-      if (typeof responseBody === 'string') {
-        message = responseBody;
-      } else if (typeof responseBody === 'object' && responseBody !== null) {
-        const res = responseBody as { message?: string | string[] };
-        message = res.message || message;
-      }
+      body =
+        typeof responseBody === 'string'
+          ? { message: responseBody }
+          : (responseBody as ErrorBody);
     }
 
     console.error(`[Error] ${request.method} ${request.url}`, exception);
@@ -35,10 +35,18 @@ export class HttpExceptionFilter implements ExceptionFilter {
     response.status(statusCode).json({
       success: false,
       data: null,
-      message,
+      code: body.code ?? this.defaultCode(statusCode),
+      message: body.message || 'Internal server error',
+      params: body.params,
+      errors: body.errors,
       statusCode,
       path: request.url,
       timestamp: new Date().toISOString(),
     });
+  }
+
+  private defaultCode(status: HttpStatus): string {
+    if (status === HttpStatus.INTERNAL_SERVER_ERROR) return INTERNAL_ERROR_CODE;
+    return HttpStatus[status] ?? INTERNAL_ERROR_CODE;
   }
 }

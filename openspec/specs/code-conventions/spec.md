@@ -41,15 +41,15 @@ El repo SHALL tener `docs/conventions.md`, en español con términos técnicos e
 - **THEN** indica que están en `warn`
 
 ### Requirement: Magic strings y mensajes
-Los valores de dominio SHALL usar los enums de `generated/prisma`. El documento SHALL registrar que los mensajes de excepción inline incumplen la regla y que se resolverán con una librería de excepciones con traducciones, en un ticket aparte.
+Los valores de dominio SHALL usar los enums de `generated/prisma`. El documento SHALL exigir que todo error se declare con su código, status y mensaje en inglés en el módulo dueño, y prohibir los mensajes de excepción inline, nombrando la regla de lint que lo hace cumplir.
 
 #### Scenario: Valor de dominio
 - **WHEN** el código necesita un rol, estado, género, especie o día
 - **THEN** usa el enum (p. ej. `EUserRole.SUPERADMIN` en `src/app.module.ts`), no un literal
 
 #### Scenario: Mensaje de excepción
-- **WHEN** el documento menciona `throw new BadRequestException('El usuario no es un veterinario')`
-- **THEN** lo marca como brecha conocida, sin exigir una solución provisional
+- **WHEN** se lee la regla sobre errores
+- **THEN** indica dónde declararlos y cómo lanzarlos, y no figura como brecha
 
 ### Requirement: Regla de barrels
 La regla de barrels SHALL vivir en `docs/conventions.md` (no en #53). Establece un `index.ts` por subcarpeta de feature, importado por la carpeta, y el documento SHALL decir que hoy no hay ninguno y que adoptarlos es un refactor aparte.
@@ -87,3 +87,10 @@ La tabla de enforcement de `docs/conventions.md` SHALL nombrar las reglas de `es
 #### Scenario: Sin duplicar la estructura
 - **WHEN** se busca la estructura de carpetas de un módulo en `docs/conventions.md`
 - **THEN** solo hay un enlace a `docs/architecture.md`, no una copia de la estructura
+
+### Requirement: Organización de declaraciones
+`docs/conventions.md` SHALL indicar en qué carpeta va cada declaración: interfaces en `interfaces/`, type aliases en `types/`, constantes en `constants/` y funciones auxiliares en `utils/`. Las funciones con nombre SHALL escribirse con `function`. El documento SHALL decir que hoy no hay regla de lint que lo haga cumplir.
+
+#### Scenario: Interfaz nueva
+- **WHEN** se necesita declarar una interfaz propia de un módulo
+- **THEN** el documento indica ubicarla en `interfaces/` del módulo

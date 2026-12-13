@@ -28,13 +28,13 @@ export class CreateClinicalServiceDto {
   @ApiProperty({ description: 'Precio del servicio', example: 1000 })
   @IsNotEmpty()
   @IsNumber()
-  @Min(0, { message: 'El precio del servicio debe ser mayor a 0' })
+  @Min(0)
   price: number;
 
   @ApiProperty({ description: 'Duración del servicio en minutos', example: 30 })
   @IsNotEmpty()
   @IsNumber()
-  @Min(1, { message: 'La duración del servicio debe ser mayor a 0' })
+  @Min(1)
   duration: number;
 
   @ApiProperty({ description: 'Estado del servicio', example: true })

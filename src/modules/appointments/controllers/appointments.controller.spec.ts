@@ -1,9 +1,10 @@
+import { AppException } from '../../../common/errors/app.exception';
+import { AppointmentErrors } from '../errors/appointments.errors';
 import { Test, TestingModule } from '@nestjs/testing';
 import { AppointmentsController } from './appointments.controller';
 import { appointmentServiceMock } from '../../../../test/mocks/appointments/appointment.service.mock';
 import { AppointmentsService } from '../services/appointments.service';
 import { appointmentDtoMock } from '../../../../test/mocks/appointments/appointment.mock';
-import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { EAppointmentStatus } from '../../../../generated/prisma';
 
 describe('AppointmentsController', () => {
@@ -47,11 +48,11 @@ describe('AppointmentsController', () => {
     it('should throw an error if the appointment is not created', async () => {
       const appointmentDto = appointmentDtoMock;
       appointmentServiceMock.createAppointment.mockRejectedValue(
-        new BadRequestException('Error al crear la cita'),
+        new AppException(AppointmentErrors.CREATION_FAILED),
       );
       await expect(
         controller.createAppointment(appointmentDto),
-      ).rejects.toThrow('Error al crear la cita');
+      ).rejects.toMatchObject(AppointmentErrors.CREATION_FAILED);
     });
   });
 
@@ -68,12 +69,12 @@ describe('AppointmentsController', () => {
     it('should throw an error if getAppointmentsByDate fails', async () => {
       const date = new Date();
       appointmentServiceMock.getAppointmentsByDate.mockRejectedValue(
-        new BadRequestException('Error al buscar las citas'),
+        new AppException(AppointmentErrors.INVALID_DATE),
       );
 
-      await expect(controller.getAppointmentsByDate(date)).rejects.toThrow(
-        'Error al buscar las citas',
-      );
+      await expect(
+        controller.getAppointmentsByDate(date),
+      ).rejects.toMatchObject(AppointmentErrors.INVALID_DATE);
     });
   });
 
@@ -90,11 +91,11 @@ describe('AppointmentsController', () => {
     it('should throw an error if the appointments are not found', async () => {
       const petId = '1';
       appointmentServiceMock.getAppointmentsByPetId.mockRejectedValue(
-        new NotFoundException('Citas no encontradas'),
+        new AppException(AppointmentErrors.NONE_FOR_PET),
       );
-      await expect(controller.getAppointmentsByPetId(petId)).rejects.toThrow(
-        'Citas no encontradas',
-      );
+      await expect(
+        controller.getAppointmentsByPetId(petId),
+      ).rejects.toMatchObject(AppointmentErrors.NONE_FOR_PET);
     });
   });
 
@@ -113,12 +114,12 @@ describe('AppointmentsController', () => {
       const vetId = '1';
       const date = new Date();
       appointmentServiceMock.getAppointmentsByVetId.mockRejectedValue(
-        new BadRequestException('Error al obtener citas del veterinario'),
+        new AppException(AppointmentErrors.NOT_FOUND),
       );
 
       await expect(
         controller.getAppointmentsByVetId(vetId, date),
-      ).rejects.toThrow('Error al obtener citas del veterinario');
+      ).rejects.toMatchObject(AppointmentErrors.NOT_FOUND);
     });
   });
 
@@ -150,11 +151,11 @@ describe('AppointmentsController', () => {
         newStartTime: 600,
       };
       appointmentServiceMock.rescheduleAppointment.mockRejectedValue(
-        new BadRequestException('Error al reprogramar la cita'),
+        new AppException(AppointmentErrors.RESCHEDULE_FAILED),
       );
       await expect(
         controller.rescheduleAppointment(id, rescheduleDto),
-      ).rejects.toThrow('Error al reprogramar la cita');
+      ).rejects.toMatchObject(AppointmentErrors.RESCHEDULE_FAILED);
     });
     it('should throw an error if the appointment is not found', async () => {
       const id = '1';
@@ -163,11 +164,11 @@ describe('AppointmentsController', () => {
         newStartTime: 600,
       };
       appointmentServiceMock.rescheduleAppointment.mockRejectedValue(
-        new NotFoundException('Cita no encontrada'),
+        new AppException(AppointmentErrors.NOT_FOUND),
       );
       await expect(
         controller.rescheduleAppointment(id, rescheduleDto),
-      ).rejects.toThrow('Cita no encontrada');
+      ).rejects.toMatchObject(AppointmentErrors.NOT_FOUND);
     });
   });
 
@@ -189,21 +190,21 @@ describe('AppointmentsController', () => {
       const id = '1';
       const status = EAppointmentStatus.CANCELADO;
       appointmentServiceMock.updateAppointmentStatus.mockRejectedValue(
-        new BadRequestException('Error al actualizar'),
+        new AppException(AppointmentErrors.STATUS_UPDATE_FAILED),
       );
       await expect(
         controller.updateAppointmentStatus(id, status),
-      ).rejects.toThrow('Error al actualizar');
+      ).rejects.toMatchObject(AppointmentErrors.STATUS_UPDATE_FAILED);
     });
     it('should throw an error if appointment is not found', async () => {
       const id = '1';
       const status = EAppointmentStatus.CANCELADO;
       appointmentServiceMock.updateAppointmentStatus.mockRejectedValue(
-        new NotFoundException('Cita no encontrada'),
+        new AppException(AppointmentErrors.NOT_FOUND),
       );
       await expect(
         controller.updateAppointmentStatus(id, status),
-      ).rejects.toThrow('Cita no encontrada');
+      ).rejects.toMatchObject(AppointmentErrors.NOT_FOUND);
     });
   });
 });

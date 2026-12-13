@@ -1,9 +1,11 @@
+import { AppException } from '../../../common/errors/app.exception';
+import { UserErrors } from '../../users/errors/users.errors';
+import { ScheduleErrors } from '../errors/schedule.errors';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ScheduleConfigController } from './schedule-config.controller';
 import { ScheduleConfigService } from '../services/schedule-config.service';
 import { scheduleConfigMock } from '../../../../test/mocks/schedule-config/schedule-config.mock';
 import { scheduleConfigServiceMock } from '../../../../test/mocks/schedule-config/schedule-config.service.mock';
-import { ForbiddenException, NotFoundException } from '@nestjs/common';
 
 describe('ScheduleConfigController', () => {
   let controller: ScheduleConfigController;
@@ -35,27 +37,27 @@ describe('ScheduleConfigController', () => {
     });
     it('should throw an error if the user is not found', async () => {
       scheduleConfigServiceMock.getScheduleConfig.mockRejectedValue(
-        new NotFoundException('Usuario no encontrado'),
+        new AppException(UserErrors.NOT_FOUND),
       );
       await expect(
         controller.getScheduleConfig(scheduleConfigMock.vetId),
-      ).rejects.toThrow(NotFoundException);
+      ).rejects.toMatchObject(UserErrors.NOT_FOUND);
     });
     it('should throw an error if the user is not a veterinarian', async () => {
       scheduleConfigServiceMock.getScheduleConfig.mockRejectedValue(
-        new ForbiddenException('El usuario no es un veterinario'),
+        new AppException(UserErrors.NOT_A_VET_FORBIDDEN),
       );
       await expect(
         controller.getScheduleConfig(scheduleConfigMock.vetId),
-      ).rejects.toThrow(ForbiddenException);
+      ).rejects.toMatchObject(UserErrors.NOT_A_VET_FORBIDDEN);
     });
     it('should throw an error if the schedule config is not found', async () => {
       scheduleConfigServiceMock.getScheduleConfig.mockRejectedValue(
-        new NotFoundException('Configuración de agenda no encontrada'),
+        new AppException(ScheduleErrors.NOT_FOUND),
       );
       await expect(
         controller.getScheduleConfig(scheduleConfigMock.vetId),
-      ).rejects.toThrow(NotFoundException);
+      ).rejects.toMatchObject(ScheduleErrors.NOT_FOUND);
     });
   });
 
@@ -71,27 +73,27 @@ describe('ScheduleConfigController', () => {
     });
     it('should throw an error if the user is not found', async () => {
       scheduleConfigServiceMock.getScheduleConfig.mockRejectedValue(
-        new NotFoundException('Usuario no encontrado'),
+        new AppException(UserErrors.NOT_FOUND),
       );
       await expect(
         controller.getMyScheduleConfig(scheduleConfigMock.vetId),
-      ).rejects.toThrow(NotFoundException);
+      ).rejects.toMatchObject(UserErrors.NOT_FOUND);
     });
     it('should throw an error if the user is not a veterinarian', async () => {
       scheduleConfigServiceMock.getScheduleConfig.mockRejectedValue(
-        new ForbiddenException('El usuario no es un veterinario'),
+        new AppException(UserErrors.NOT_A_VET_FORBIDDEN),
       );
       await expect(
         controller.getMyScheduleConfig(scheduleConfigMock.vetId),
-      ).rejects.toThrow(ForbiddenException);
+      ).rejects.toMatchObject(UserErrors.NOT_A_VET_FORBIDDEN);
     });
     it('should throw an error if the schedule config is not found', async () => {
       scheduleConfigServiceMock.getScheduleConfig.mockRejectedValue(
-        new NotFoundException('Configuración de agenda no encontrada'),
+        new AppException(ScheduleErrors.NOT_FOUND),
       );
       await expect(
         controller.getMyScheduleConfig(scheduleConfigMock.vetId),
-      ).rejects.toThrow(NotFoundException);
+      ).rejects.toMatchObject(ScheduleErrors.NOT_FOUND);
     });
   });
 
@@ -121,36 +123,36 @@ describe('ScheduleConfigController', () => {
     });
     it('should throw an error if the user is not found', async () => {
       scheduleConfigServiceMock.updateScheduleConfig.mockRejectedValue(
-        new NotFoundException('Usuario no encontrado'),
+        new AppException(UserErrors.NOT_FOUND),
       );
       await expect(
         controller.updateScheduleConfig(
           scheduleConfigMock.vetId,
           scheduleConfigMock,
         ),
-      ).rejects.toThrow(NotFoundException);
+      ).rejects.toMatchObject(UserErrors.NOT_FOUND);
     });
     it('should throw an error if the user is not a veterinarian', async () => {
       scheduleConfigServiceMock.updateScheduleConfig.mockRejectedValue(
-        new ForbiddenException('El usuario no es un veterinario'),
+        new AppException(UserErrors.NOT_A_VET_FORBIDDEN),
       );
       await expect(
         controller.updateScheduleConfig(
           scheduleConfigMock.vetId,
           scheduleConfigMock,
         ),
-      ).rejects.toThrow(ForbiddenException);
+      ).rejects.toMatchObject(UserErrors.NOT_A_VET_FORBIDDEN);
     });
     it('should throw an error if the schedule config is not found', async () => {
       scheduleConfigServiceMock.updateScheduleConfig.mockRejectedValue(
-        new NotFoundException('Configuración de agenda no encontrada'),
+        new AppException(ScheduleErrors.NOT_FOUND),
       );
       await expect(
         controller.updateScheduleConfig(
           scheduleConfigMock.vetId,
           scheduleConfigMock,
         ),
-      ).rejects.toThrow(NotFoundException);
+      ).rejects.toMatchObject(ScheduleErrors.NOT_FOUND);
     });
   });
 });

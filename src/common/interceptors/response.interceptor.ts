@@ -17,7 +17,7 @@ export class ResponseInterceptor implements NestInterceptor {
       map((data: unknown) => ({
         success: true,
         data,
-        message: 'Solicitud exitosa',
+        message: 'Request successful',
         timestamp: new Date(),
       })),
     );

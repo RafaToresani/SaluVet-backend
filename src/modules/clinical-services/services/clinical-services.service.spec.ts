@@ -1,3 +1,5 @@
+import { UserErrors } from '../../users/errors/users.errors';
+import { ClinicalServiceErrors } from '../errors/clinical-services.errors';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ClinicalServicesService } from './clinical-services.service';
 import { prismaMock } from '../../../../test/mocks/prisma.mock';
@@ -63,7 +65,7 @@ describe('ClinicalServicesService', () => {
 
       await expect(
         service.createClinicalService(createClinicalServiceDtoMock),
-      ).rejects.toThrow('El servicio ya existe');
+      ).rejects.toMatchObject(ClinicalServiceErrors.ALREADY_EXISTS);
     });
   });
 
@@ -135,7 +137,7 @@ describe('ClinicalServicesService', () => {
 
       await expect(
         service.updateClinicalService(updateClinicalServiceDtoMock),
-      ).rejects.toThrow('El servicio no existe');
+      ).rejects.toMatchObject(ClinicalServiceErrors.DOES_NOT_EXIST);
     });
 
     it('should throw if service name is already taken by another', async () => {
@@ -150,7 +152,7 @@ describe('ClinicalServicesService', () => {
 
       await expect(
         service.updateClinicalService(updateClinicalServiceDtoMock),
-      ).rejects.toThrow('El nombre del servicio no está disponible');
+      ).rejects.toMatchObject(ClinicalServiceErrors.NAME_TAKEN);
     });
 
     it('should update without checking the name when name is not provided', async () => {
@@ -190,7 +192,7 @@ describe('ClinicalServicesService', () => {
       prismaMock.clinicalService.findUnique.mockResolvedValue(null);
       await expect(
         service.deleteClinicalService(clinicalServiceMock.id),
-      ).rejects.toThrow('El servicio no existe');
+      ).rejects.toMatchObject(ClinicalServiceErrors.DOES_NOT_EXIST);
     });
   });
 
@@ -243,7 +245,7 @@ describe('ClinicalServicesService', () => {
           userClinicalServiceMock.userId,
           userClinicalServiceMock.clinicalServiceId,
         ),
-      ).rejects.toThrow('El veterinario no tiene habilitado este servicio');
+      ).rejects.toMatchObject(ClinicalServiceErrors.NOT_ENABLED);
     });
   });
 
@@ -293,7 +295,7 @@ describe('ClinicalServicesService', () => {
       await expect(
         service.validateUserCanPerformServices(userId, serviceIds),
       ).rejects.toThrow(
-        'El veterinario no tiene habilitado el servicio con id service-2',
+        'Veterinarian does not have the service with id service-2 enabled',
       );
     });
 
@@ -306,7 +308,7 @@ describe('ClinicalServicesService', () => {
       await expect(
         service.validateUserCanPerformServices(userId, ['inactive-service']),
       ).rejects.toThrow(
-        'El veterinario no tiene habilitado el servicio con id inactive-service',
+        'Veterinarian does not have the service with id inactive-service enabled',
       );
     });
   });
@@ -338,7 +340,7 @@ describe('ClinicalServicesService', () => {
 
       await expect(
         service.initializeUserClinicalServices(userId),
-      ).rejects.toThrow('El usuario no existe');
+      ).rejects.toMatchObject(UserErrors.DOES_NOT_EXIST);
     });
 
     it('should create user-clinicalService relations for active services', async () => {
@@ -376,7 +378,7 @@ describe('ClinicalServicesService', () => {
 
       await expect(
         service.initializeClinicalServiceUser(clinicalServiceId),
-      ).rejects.toThrow('El servicio no existe');
+      ).rejects.toMatchObject(ClinicalServiceErrors.DOES_NOT_EXIST);
     });
 
     it('should create user-clinicalService relations for veterinarians', async () => {

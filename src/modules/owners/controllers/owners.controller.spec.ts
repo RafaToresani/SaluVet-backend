@@ -1,3 +1,5 @@
+import { AppException } from '../../../common/errors/app.exception';
+import { OwnerErrors } from '../errors/owners.errors';
 import { Test, TestingModule } from '@nestjs/testing';
 import { OwnersController } from './owners.controller';
 import { OwnersService } from '../services/owners.service';
@@ -8,7 +10,6 @@ import {
   ownerMock,
   ownerUpdateDto,
 } from '../../../../test/mocks/owner/owners.mock';
-import { BadRequestException } from '@nestjs/common';
 
 describe('OwnersController', () => {
   let controller: OwnersController;
@@ -44,11 +45,11 @@ describe('OwnersController', () => {
 
     it('should throw an error if the dni is already taken', async () => {
       ownersServiceMock.createOwner.mockRejectedValue(
-        new BadRequestException('El dni ingresado ya está registrado.'),
+        new AppException(OwnerErrors.DNI_TAKEN),
       );
-      await expect(controller.createOwner(ownerCreateDto)).rejects.toThrow(
-        BadRequestException,
-      );
+      await expect(
+        controller.createOwner(ownerCreateDto),
+      ).rejects.toMatchObject(OwnerErrors.DNI_TAKEN);
       expect(ownersServiceMock.createOwner).toHaveBeenCalledWith(
         ownerCreateDto,
       );
@@ -56,11 +57,11 @@ describe('OwnersController', () => {
 
     it('should throw an error if the phone is already taken', async () => {
       ownersServiceMock.createOwner.mockRejectedValue(
-        new BadRequestException('El teléfono ingresado ya está registrado.'),
+        new AppException(OwnerErrors.PHONE_TAKEN),
       );
-      await expect(controller.createOwner(ownerCreateDto)).rejects.toThrow(
-        BadRequestException,
-      );
+      await expect(
+        controller.createOwner(ownerCreateDto),
+      ).rejects.toMatchObject(OwnerErrors.PHONE_TAKEN);
       expect(ownersServiceMock.createOwner).toHaveBeenCalledWith(
         ownerCreateDto,
       );
@@ -104,11 +105,11 @@ describe('OwnersController', () => {
 
     it('should throw an error if the owner does not exist', async () => {
       ownersServiceMock.updateOwner.mockRejectedValue(
-        new BadRequestException('El dueño no existe.'),
+        new AppException(OwnerErrors.DOES_NOT_EXIST),
       );
-      await expect(controller.updateOwner(ownerUpdateDto)).rejects.toThrow(
-        BadRequestException,
-      );
+      await expect(
+        controller.updateOwner(ownerUpdateDto),
+      ).rejects.toMatchObject(OwnerErrors.DOES_NOT_EXIST);
       expect(ownersServiceMock.updateOwner).toHaveBeenCalledWith(
         ownerUpdateDto,
       );
@@ -116,11 +117,11 @@ describe('OwnersController', () => {
 
     it('should throw an error if the dni is already taken', async () => {
       ownersServiceMock.updateOwner.mockRejectedValue(
-        new BadRequestException('El dni ingresado ya está registrado.'),
+        new AppException(OwnerErrors.DNI_TAKEN),
       );
-      await expect(controller.updateOwner(ownerUpdateDto)).rejects.toThrow(
-        BadRequestException,
-      );
+      await expect(
+        controller.updateOwner(ownerUpdateDto),
+      ).rejects.toMatchObject(OwnerErrors.DNI_TAKEN);
       expect(ownersServiceMock.updateOwner).toHaveBeenCalledWith(
         ownerUpdateDto,
       );
@@ -137,11 +138,11 @@ describe('OwnersController', () => {
 
     it('should throw an error if the owner does not exist', async () => {
       ownersServiceMock.deleteOwner.mockRejectedValue(
-        new BadRequestException('El dueño no existe.'),
+        new AppException(OwnerErrors.DOES_NOT_EXIST),
       );
 
-      await expect(controller.deleteOwner(ownerMock.id)).rejects.toThrow(
-        BadRequestException,
+      await expect(controller.deleteOwner(ownerMock.id)).rejects.toMatchObject(
+        OwnerErrors.DOES_NOT_EXIST,
       );
       expect(ownersServiceMock.deleteOwner).toHaveBeenCalledWith(ownerMock.id);
     });

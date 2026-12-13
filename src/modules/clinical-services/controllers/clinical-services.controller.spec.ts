@@ -1,3 +1,5 @@
+import { AppException } from '../../../common/errors/app.exception';
+import { ClinicalServiceErrors } from '../errors/clinical-services.errors';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ClinicalServicesController } from './clinical-services.controller';
 import { ClinicalServicesService } from '../services/clinical-services.service';
@@ -8,7 +10,6 @@ import {
   updateClinicalServiceDtoMock,
   userClinicalServiceMock,
 } from '../../../../test/mocks/clinical-services/clinical-services.mock';
-import { BadRequestException } from '@nestjs/common';
 
 describe('ClinicalServicesController', () => {
   let controller: ClinicalServicesController;
@@ -51,12 +52,12 @@ describe('ClinicalServicesController', () => {
 
     it('should throw BadRequestException if the clinical service already exists', async () => {
       clinicalServicesServiceMock.createClinicalService.mockRejectedValue(
-        new BadRequestException('El servicio ya existe'),
+        new AppException(ClinicalServiceErrors.ALREADY_EXISTS),
       );
 
       await expect(
         controller.createClinicalService(createClinicalServiceDtoMock),
-      ).rejects.toThrow(BadRequestException);
+      ).rejects.toMatchObject(ClinicalServiceErrors.ALREADY_EXISTS);
       expect(
         clinicalServicesServiceMock.createClinicalService,
       ).toHaveBeenCalledWith(createClinicalServiceDtoMock);
@@ -89,11 +90,11 @@ describe('ClinicalServicesController', () => {
 
     it('should throw BadRequestException if the clinical service does not exist', async () => {
       clinicalServicesServiceMock.updateClinicalService.mockRejectedValue(
-        new BadRequestException('El servicio no existe'),
+        new AppException(ClinicalServiceErrors.DOES_NOT_EXIST),
       );
       await expect(
         controller.updateClinicalService(updateClinicalServiceDtoMock),
-      ).rejects.toThrow(BadRequestException);
+      ).rejects.toMatchObject(ClinicalServiceErrors.DOES_NOT_EXIST);
       expect(
         clinicalServicesServiceMock.updateClinicalService,
       ).toHaveBeenCalledWith(updateClinicalServiceDtoMock);
@@ -116,11 +117,11 @@ describe('ClinicalServicesController', () => {
 
     it('should throw BadRequestException if the clinical service does not exist', async () => {
       clinicalServicesServiceMock.deleteClinicalService.mockRejectedValue(
-        new BadRequestException('El servicio no existe'),
+        new AppException(ClinicalServiceErrors.DOES_NOT_EXIST),
       );
       await expect(
         controller.deleteClinicalService(clinicalServiceMock.id),
-      ).rejects.toThrow(BadRequestException);
+      ).rejects.toMatchObject(ClinicalServiceErrors.DOES_NOT_EXIST);
       expect(
         clinicalServicesServiceMock.deleteClinicalService,
       ).toHaveBeenCalledWith(clinicalServiceMock.id);
@@ -147,16 +148,14 @@ describe('ClinicalServicesController', () => {
 
     it('should throw BadRequestException if the user clinical service does not exist', async () => {
       clinicalServicesServiceMock.toggleUserClinicalService.mockRejectedValue(
-        new BadRequestException(
-          'El veterinario no tiene habilitado este servicio',
-        ),
+        new AppException(ClinicalServiceErrors.NOT_ENABLED),
       );
       await expect(
         controller.toggleUserClinicalService(
           userClinicalServiceMock.userId,
           userClinicalServiceMock.clinicalServiceId,
         ),
-      ).rejects.toThrow(BadRequestException);
+      ).rejects.toMatchObject(ClinicalServiceErrors.NOT_ENABLED);
       expect(
         clinicalServicesServiceMock.toggleUserClinicalService,
       ).toHaveBeenCalledWith(

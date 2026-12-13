@@ -1,3 +1,6 @@
+import { AppException } from '../../../common/errors/app.exception';
+import { PetErrors } from '../../pets/errors/pets.errors';
+import { MedicalRecordErrors } from '../errors/medical-records.errors';
 import { Test, TestingModule } from '@nestjs/testing';
 import { MedicalRecordsController } from './medical-records.controller';
 import { MedicalRecordsService } from '../services/medical-records.service';
@@ -6,7 +9,6 @@ import {
   medicalRecordsDtoMock,
   medicalRecordsMock,
 } from '../../../../test/mocks/medical-records/medical-records.mock';
-import { NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { UpdateMedicalRecordDto } from '../dtos/update-medical-record.dto';
 import { UpdateVaccineDto } from '../dtos/update-vaccine.dto';
 
@@ -68,12 +70,12 @@ describe('MedicalRecordsController', () => {
 
     it('should throw an error if service fails', async () => {
       medicalRecordsServiceMock.findMedicalRecordsByPetId.mockRejectedValue(
-        new NotFoundException('La mascota no existe'),
+        new AppException(PetErrors.NOT_FOUND),
       );
 
       await expect(
         controller.findMedicalRecordsByPetId(userId, petId),
-      ).rejects.toThrow('La mascota no existe');
+      ).rejects.toMatchObject(PetErrors.NOT_FOUND);
       expect(
         medicalRecordsServiceMock.findMedicalRecordsByPetId,
       ).toHaveBeenCalledWith(petId);
@@ -103,14 +105,12 @@ describe('MedicalRecordsController', () => {
 
     it('should throw an error if the update fails', async () => {
       medicalRecordsServiceMock.updateMedicalRecord.mockRejectedValue(
-        new UnauthorizedException(
-          'Veterinario no autorizado para actualizar el historial médico',
-        ),
+        new AppException(MedicalRecordErrors.UPDATE_FORBIDDEN),
       );
 
-      await expect(controller.updateMedicalRecord(userId, dto)).rejects.toThrow(
-        'Veterinario no autorizado para actualizar el historial médico',
-      );
+      await expect(
+        controller.updateMedicalRecord(userId, dto),
+      ).rejects.toMatchObject(MedicalRecordErrors.UPDATE_FORBIDDEN);
       expect(
         medicalRecordsServiceMock.updateMedicalRecord,
       ).toHaveBeenCalledWith(userId, dto);
@@ -138,13 +138,11 @@ describe('MedicalRecordsController', () => {
 
     it('should throw an error if update fails', async () => {
       medicalRecordsServiceMock.updateVaccine.mockRejectedValue(
-        new UnauthorizedException(
-          'Veterinario no autorizado para actualizar la vacuna',
-        ),
+        new AppException(MedicalRecordErrors.VACCINE_UPDATE_FORBIDDEN),
       );
 
-      await expect(controller.updateVaccine(userId, dto)).rejects.toThrow(
-        'Veterinario no autorizado para actualizar la vacuna',
+      await expect(controller.updateVaccine(userId, dto)).rejects.toMatchObject(
+        MedicalRecordErrors.VACCINE_UPDATE_FORBIDDEN,
       );
       expect(medicalRecordsServiceMock.updateVaccine).toHaveBeenCalledWith(
         userId,
@@ -170,12 +168,12 @@ describe('MedicalRecordsController', () => {
 
     it('should throw an error if deletion fails', async () => {
       medicalRecordsServiceMock.deleteVaccine.mockRejectedValue(
-        new NotFoundException('La vacuna no existe'),
+        new AppException(MedicalRecordErrors.VACCINE_NOT_FOUND),
       );
 
-      await expect(controller.deleteVaccine(userId, vaccineId)).rejects.toThrow(
-        'La vacuna no existe',
-      );
+      await expect(
+        controller.deleteVaccine(userId, vaccineId),
+      ).rejects.toMatchObject(MedicalRecordErrors.VACCINE_NOT_FOUND);
       expect(medicalRecordsServiceMock.deleteVaccine).toHaveBeenCalledWith(
         userId,
         vaccineId,

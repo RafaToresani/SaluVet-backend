@@ -1,9 +1,7 @@
-import {
-  BadRequestException,
-  ForbiddenException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { AppException } from '../../../common/errors/app.exception';
+import { UserErrors } from '../../users/errors/users.errors';
+import { ScheduleErrors } from '../errors/schedule.errors';
+import { Injectable } from '@nestjs/common';
 import {
   EUserRole,
   EWeekDay,
@@ -33,7 +31,7 @@ export class ScheduleConfigService {
     });
 
     if (existingConfig) {
-      throw new BadRequestException('El horario ya existe');
+      throw new AppException(ScheduleErrors.ALREADY_EXISTS);
     }
 
     return this.prisma.$transaction(async (tx) => {
@@ -64,15 +62,14 @@ export class ScheduleConfigService {
     request: UpdateScheduleConfigDto,
   ): Promise<ScheduleConfigResponse> {
     const userFound = await this.userExists(vetId);
-    if (!userFound) throw new NotFoundException('Usuario no encontrado');
+    if (!userFound) throw new AppException(UserErrors.NOT_FOUND);
     if (userFound.role !== EUserRole.VETERINARIO)
-      throw new ForbiddenException('El usuario no es un veterinario');
+      throw new AppException(UserErrors.NOT_A_VET_FORBIDDEN);
     const scheduleConfig = await this.prisma.scheduleConfig.findUnique({
       where: { vetId },
       include: { days: true },
     });
-    if (!scheduleConfig)
-      throw new NotFoundException('Configuración de agenda no encontrada');
+    if (!scheduleConfig) throw new AppException(ScheduleErrors.NOT_FOUND);
 
     const daysToUpdate = request.days;
 
@@ -83,7 +80,9 @@ export class ScheduleConfigService {
         (day) => day.weekday === dayToUpdate.weekday,
       );
       if (!dayFound)
-        throw new NotFoundException(`Día ${dayToUpdate.weekday} no encontrado`);
+        throw new AppException(ScheduleErrors.DAY_NOT_FOUND, {
+          weekday: dayToUpdate.weekday,
+        });
 
       this.validateDayUpdate(dayToUpdate, dayFound);
 
@@ -121,15 +120,14 @@ export class ScheduleConfigService {
 
   async getScheduleConfig(vetId: string): Promise<ScheduleConfigResponse> {
     const userFound = await this.userExists(vetId);
-    if (!userFound) throw new NotFoundException('Usuario no encontrado');
+    if (!userFound) throw new AppException(UserErrors.NOT_FOUND);
     if (userFound.role !== EUserRole.VETERINARIO)
-      throw new ForbiddenException('El usuario no es un veterinario');
+      throw new AppException(UserErrors.NOT_A_VET_FORBIDDEN);
     const scheduleConfig = await this.prisma.scheduleConfig.findUnique({
       where: { vetId },
       include: { days: true },
     });
-    if (!scheduleConfig)
-      throw new NotFoundException('Configuración de agenda no encontrada');
+    if (!scheduleConfig) throw new AppException(ScheduleErrors.NOT_FOUND);
     return scheduleConfigToScheduleConfigResponse(
       scheduleConfig as ScheduleConfig & { days: ScheduleConfigDay[] },
     );
@@ -155,21 +153,21 @@ export class ScheduleConfigService {
     const MAX_MINUTES_IN_DAY = 1440;
 
     if (newStart < 0 || newStart > MAX_MINUTES_IN_DAY) {
-      throw new BadRequestException(
-        `La hora de inicio debe estar entre 0 y ${MAX_MINUTES_IN_DAY} para el día ${weekday}`,
-      );
+      throw new AppException(ScheduleErrors.START_OUT_OF_RANGE, {
+        weekday,
+        max: MAX_MINUTES_IN_DAY,
+      });
     }
 
     if (newEnd < 0 || newEnd > MAX_MINUTES_IN_DAY) {
-      throw new BadRequestException(
-        `La hora de fin debe estar entre 0 y ${MAX_MINUTES_IN_DAY} para el día ${weekday}`,
-      );
+      throw new AppException(ScheduleErrors.END_OUT_OF_RANGE, {
+        weekday,
+        max: MAX_MINUTES_IN_DAY,
+      });
     }
 
     if (newStart >= newEnd) {
-      throw new BadRequestException(
-        `La hora de inicio debe ser menor a la hora de fin para el día ${weekday}`,
-      );
+      throw new AppException(ScheduleErrors.START_NOT_BEFORE_END, { weekday });
     }
   }
 

@@ -1,8 +1,10 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { AppException } from '../../../common/errors/app.exception';
+import { UserErrors } from '../../users/errors/users.errors';
+import { PetErrors } from '../../pets/errors/pets.errors';
+import { ClinicalServiceErrors } from '../../clinical-services/errors/clinical-services.errors';
+import { ScheduleErrors } from '../../schedule/errors/schedule.errors';
+import { AppointmentErrors } from '../errors/appointments.errors';
+import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../config/prisma/prisma.service';
 import { CreateAppointmentDto } from '../dtos/create-appointment.dto';
 import { PetsService } from '../../pets/services/pets.service';
@@ -53,12 +55,12 @@ export class AppointmentsService {
     } = request;
 
     const pet = await this.petsService.getPetById(petId);
-    if (!pet) throw new NotFoundException('Mascota no encontrada');
+    if (!pet) throw new AppException(PetErrors.NOT_FOUND);
 
     const vet = await this.usersService.getUserById(vetId);
-    if (!vet) throw new NotFoundException('Veterinario no encontrado');
+    if (!vet) throw new AppException(UserErrors.VET_NOT_FOUND);
     if (vet.role !== EUserRole.VETERINARIO)
-      throw new BadRequestException('El usuario no es un veterinario');
+      throw new AppException(UserErrors.NOT_A_VET);
 
     let duration = 0;
     let totalPrice = 0;
@@ -69,7 +71,7 @@ export class AppointmentsService {
     const uniqueServiceIds = new Set(serviceIds);
 
     if (uniqueServiceIds.size !== serviceIds.length) {
-      throw new BadRequestException('No se permiten servicios duplicados');
+      throw new AppException(AppointmentErrors.DUPLICATED_SERVICES);
     }
 
     await this.clinicalServicesService.validateUserCanPerformServices(
@@ -83,9 +85,9 @@ export class AppointmentsService {
           service.clinicalServiceId,
         );
       if (!clinicalService)
-        throw new NotFoundException('Servicio no encontrado');
+        throw new AppException(ClinicalServiceErrors.NOT_FOUND);
       if (!clinicalService.isActive)
-        throw new BadRequestException('El servicio no está activo');
+        throw new AppException(ClinicalServiceErrors.INACTIVE);
       duration += clinicalService.duration;
       totalPrice += clinicalService.price;
       clinicalServices.push(clinicalService);
@@ -93,13 +95,10 @@ export class AppointmentsService {
 
     const scheduleConfig =
       await this.scheduleConfigService.getScheduleConfigByVetId(vetId);
-    if (!scheduleConfig)
-      throw new NotFoundException('Configuración de agenda no encontrada');
+    if (!scheduleConfig) throw new AppException(ScheduleErrors.NOT_FOUND);
 
     if (date < new Date())
-      throw new BadRequestException(
-        'La fecha de la cita no puede ser en el pasado',
-      );
+      throw new AppException(AppointmentErrors.DATE_IN_PAST);
 
     this.validateAvailability(scheduleConfig, date, startTime, duration);
     const appointment = await this.withVetLock(vetId, async (tx) => {
@@ -133,7 +132,7 @@ export class AppointmentsService {
       });
     });
 
-    if (!appointment) throw new NotFoundException('Error al crear la cita');
+    if (!appointment) throw new AppException(AppointmentErrors.CREATION_FAILED);
 
     return await this.getAppointmentByIdToResponse(appointment.id);
   }
@@ -144,7 +143,7 @@ export class AppointmentsService {
   ): Promise<AppointmentResponse> {
     const { newDate, newStartTime } = request;
     if (!newDate && !newStartTime)
-      throw new BadRequestException('Debe enviar al menos una modificación');
+      throw new AppException(AppointmentErrors.CHANGES_REQUIRED);
 
     const { vetId } = await this.getReschedulableAppointment(id);
 
@@ -158,10 +157,9 @@ export class AppointmentsService {
       const { duration } = appointment;
 
       if (finalDate < new Date())
-        throw new BadRequestException('No se puede reprogramar al pasado');
+        throw new AppException(AppointmentErrors.DATE_IN_PAST);
 
-      if (!scheduleConfig)
-        throw new NotFoundException('Configuración de agenda no encontrada');
+      if (!scheduleConfig) throw new AppException(ScheduleErrors.NOT_FOUND);
 
       this.validateAvailability(
         scheduleConfig,
@@ -201,7 +199,7 @@ export class AppointmentsService {
       });
     });
 
-    if (!updated) throw new NotFoundException('Error al reprogramar la cita');
+    if (!updated) throw new AppException(AppointmentErrors.RESCHEDULE_FAILED);
 
     return await this.getAppointmentByIdToResponse(updated.id);
   }
@@ -212,7 +210,7 @@ export class AppointmentsService {
   ): Promise<AppointmentResponse[]> {
     const date = new Date(dateStr);
     if (isNaN(date.getTime())) {
-      throw new BadRequestException('Fecha inválida');
+      throw new AppException(AppointmentErrors.INVALID_DATE);
     }
     const start = new Date(date);
     start.setHours(0, 0, 0, 0);
@@ -220,9 +218,9 @@ export class AppointmentsService {
     const end = new Date(date);
     end.setHours(23, 59, 59, 999);
     const vet = await this.usersService.getUserById(vetId);
-    if (!vet) throw new NotFoundException('Veterinario no encontrado');
+    if (!vet) throw new AppException(UserErrors.VET_NOT_FOUND);
     if (vet.role !== EUserRole.VETERINARIO)
-      throw new BadRequestException('El usuario no es un veterinario');
+      throw new AppException(UserErrors.NOT_A_VET);
 
     const appointments = await this.prisma.appointment.findMany({
       where: { vetId, date: { gte: start, lte: end } },
@@ -245,9 +243,7 @@ export class AppointmentsService {
     });
 
     if (appointments.length === 0)
-      throw new NotFoundException(
-        'No se encontraron citas en la fecha especificada',
-      );
+      throw new AppException(AppointmentErrors.NONE_ON_DATE);
 
     return appointments.map((appointment) =>
       appointmentToAppointmentResponse(
@@ -279,7 +275,7 @@ export class AppointmentsService {
         },
       },
     });
-    if (!appointment) throw new NotFoundException('Cita no encontrada');
+    if (!appointment) throw new AppException(AppointmentErrors.NOT_FOUND);
     return appointmentToAppointmentResponse(
       appointment as Appointment & {
         vet: User;
@@ -294,7 +290,7 @@ export class AppointmentsService {
   async getAppointmentsByDate(dateStr: Date): Promise<AppointmentResponse[]> {
     const date = new Date(dateStr);
     if (isNaN(date.getTime())) {
-      throw new BadRequestException('Fecha inválida');
+      throw new AppException(AppointmentErrors.INVALID_DATE);
     }
     const start = new Date(date);
     start.setHours(0, 0, 0, 0);
@@ -340,7 +336,7 @@ export class AppointmentsService {
 
   async getAppointmentsByPetId(petId: string): Promise<AppointmentResponse[]> {
     const pet = await this.petsService.getPetById(petId);
-    if (!pet) throw new NotFoundException('Mascota no encontrada');
+    if (!pet) throw new AppException(PetErrors.NOT_FOUND);
 
     const appointments = await this.prisma.appointment.findMany({
       where: { petId: pet.id },
@@ -367,8 +363,7 @@ export class AppointmentsService {
       ],
     });
 
-    if (!appointments)
-      throw new NotFoundException('No se encontraron citas para esta mascota');
+    if (!appointments) throw new AppException(AppointmentErrors.NONE_FOR_PET);
 
     return appointments.map((appointment) =>
       appointmentToAppointmentResponse(
@@ -388,7 +383,7 @@ export class AppointmentsService {
     status: EAppointmentStatus,
   ): Promise<AppointmentResponse> {
     if (!Object.values(EAppointmentStatus).includes(status))
-      throw new BadRequestException('Estado inválido');
+      throw new AppException(AppointmentErrors.INVALID_STATUS);
 
     const { vetId } = await this.getAppointmentById(id);
 
@@ -420,7 +415,7 @@ export class AppointmentsService {
     });
 
     if (!updated)
-      throw new NotFoundException('Error al actualizar el estado de la cita');
+      throw new AppException(AppointmentErrors.STATUS_UPDATE_FAILED);
 
     return await this.getAppointmentByIdToResponse(updated.id);
   }
@@ -436,21 +431,16 @@ export class AppointmentsService {
     const dayConfig = scheduleConfig.days.find(
       (day) => day.weekday === weekDay,
     );
-    if (!dayConfig)
-      throw new NotFoundException('Configuración de agenda no encontrada');
+    if (!dayConfig) throw new AppException(ScheduleErrors.NOT_FOUND);
 
     if (!dayConfig.isActive)
-      throw new BadRequestException(
-        'El veterinario no está disponible en este día',
-      );
+      throw new AppException(AppointmentErrors.VET_UNAVAILABLE);
 
     if (startTime < dayConfig.startTime)
-      throw new BadRequestException('El horario de inicio no es válido');
+      throw new AppException(AppointmentErrors.INVALID_START_TIME);
 
     if (startTime + duration > dayConfig.endTime)
-      throw new BadRequestException(
-        'La duración de la cita supera el horario de fin de la jornada',
-      );
+      throw new AppException(AppointmentErrors.EXCEEDS_WORKDAY);
   }
 
   private withVetLock<T>(
@@ -476,12 +466,10 @@ export class AppointmentsService {
       },
     });
 
-    if (!appointment) throw new NotFoundException('Turno no encontrado');
+    if (!appointment) throw new AppException(AppointmentErrors.NOT_FOUND);
 
     if (appointment.status === EAppointmentStatus.CANCELADO)
-      throw new BadRequestException(
-        'No se puede reprogramar un turno cancelado',
-      );
+      throw new AppException(AppointmentErrors.CANCELLED);
 
     return appointment;
   }
@@ -522,9 +510,7 @@ export class AppointmentsService {
     });
 
     if (overlap) {
-      throw new BadRequestException(
-        'Ya existe un turno que se solapa con el horario solicitado',
-      );
+      throw new AppException(AppointmentErrors.OVERLAP);
     }
   }
 
@@ -550,7 +536,7 @@ export class AppointmentsService {
     const appointment = await client.appointment.findUnique({
       where: { id },
     });
-    if (!appointment) throw new NotFoundException('Cita no encontrada');
+    if (!appointment) throw new AppException(AppointmentErrors.NOT_FOUND);
     return appointment;
   }
 }

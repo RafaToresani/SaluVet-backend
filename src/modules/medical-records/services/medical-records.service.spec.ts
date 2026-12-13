@@ -1,3 +1,7 @@
+import { UserErrors } from '../../users/errors/users.errors';
+import { PetErrors } from '../../pets/errors/pets.errors';
+import { AppointmentErrors } from '../../appointments/errors/appointments.errors';
+import { MedicalRecordErrors } from '../errors/medical-records.errors';
 import { Test, TestingModule } from '@nestjs/testing';
 import { MedicalRecordsService } from './medical-records.service';
 import { PrismaService } from '../../../config/prisma/prisma.service';
@@ -57,9 +61,9 @@ describe('MedicalRecordsService', () => {
 
     it('should throw NotFoundException if appointment is not found', async () => {
       appointmentServiceMock.getAppointmentById.mockResolvedValue(null);
-      await expect(service.createMedicalRecord(vetId, dto)).rejects.toThrow(
-        'Cita no encontrada',
-      );
+      await expect(
+        service.createMedicalRecord(vetId, dto),
+      ).rejects.toMatchObject(AppointmentErrors.NOT_FOUND);
     });
 
     it('should throw NotFoundException if pet is not found', async () => {
@@ -67,9 +71,9 @@ describe('MedicalRecordsService', () => {
         appointmentMock,
       );
       petsServiceMock.getPetById.mockResolvedValue(null);
-      await expect(service.createMedicalRecord(vetId, dto)).rejects.toThrow(
-        'Mascota no encontrada',
-      );
+      await expect(
+        service.createMedicalRecord(vetId, dto),
+      ).rejects.toMatchObject(PetErrors.NOT_FOUND);
     });
 
     it('should throw NotFoundException if vet is not found', async () => {
@@ -78,9 +82,9 @@ describe('MedicalRecordsService', () => {
       );
       petsServiceMock.getPetById.mockResolvedValue(petMock);
       usersServiceMock.getUserById.mockResolvedValue(null);
-      await expect(service.createMedicalRecord(vetId, dto)).rejects.toThrow(
-        'Veterinario no encontrado',
-      );
+      await expect(
+        service.createMedicalRecord(vetId, dto),
+      ).rejects.toMatchObject(UserErrors.VET_NOT_FOUND);
     });
 
     it('should throw UnauthorizedException if vet is not the owner of the appointment', async () => {
@@ -90,9 +94,9 @@ describe('MedicalRecordsService', () => {
       });
       petsServiceMock.getPetById.mockResolvedValue(petMock);
       usersServiceMock.getUserById.mockResolvedValue(userVeterinarioMock);
-      await expect(service.createMedicalRecord(vetId, dto)).rejects.toThrow(
-        'Veterinario no autorizado para crear el historial médico',
-      );
+      await expect(
+        service.createMedicalRecord(vetId, dto),
+      ).rejects.toMatchObject(MedicalRecordErrors.CREATE_FORBIDDEN);
     });
 
     it('should throw BadRequestException if medical record already exists', async () => {
@@ -102,9 +106,9 @@ describe('MedicalRecordsService', () => {
       petsServiceMock.getPetById.mockResolvedValue(petMock);
       usersServiceMock.getUserById.mockResolvedValue(userVeterinarioMock);
       prismaMock.medicalRecords.findFirst.mockResolvedValue(medicalRecordsMock);
-      await expect(service.createMedicalRecord(vetId, dto)).rejects.toThrow(
-        'El historial médico ya existe',
-      );
+      await expect(
+        service.createMedicalRecord(vetId, dto),
+      ).rejects.toMatchObject(MedicalRecordErrors.ALREADY_EXISTS);
     });
   });
   describe('updateMedicalRecord', () => {
@@ -149,9 +153,9 @@ describe('MedicalRecordsService', () => {
     it('should throw NotFoundException if record does not exist', async () => {
       service['findMedicalRecordById'] = jest.fn().mockResolvedValue(null);
 
-      await expect(service.updateMedicalRecord(vetId, dto)).rejects.toThrow(
-        'El historial médico no existe',
-      );
+      await expect(
+        service.updateMedicalRecord(vetId, dto),
+      ).rejects.toMatchObject(MedicalRecordErrors.NOT_FOUND);
     });
 
     it('should throw UnauthorizedException if vet is not the owner of the record', async () => {
@@ -163,9 +167,9 @@ describe('MedicalRecordsService', () => {
         .fn()
         .mockResolvedValue(recordWithOtherVet);
 
-      await expect(service.updateMedicalRecord(vetId, dto)).rejects.toThrow(
-        'Veterinario no autorizado para actualizar el historial médico',
-      );
+      await expect(
+        service.updateMedicalRecord(vetId, dto),
+      ).rejects.toMatchObject(MedicalRecordErrors.UPDATE_FORBIDDEN);
     });
 
     it('should keep existing fields if no updates are provided', async () => {
@@ -264,9 +268,9 @@ describe('MedicalRecordsService', () => {
 
     it('should throw NotFoundException if pet does not exist', async () => {
       petsServiceMock.getPetById.mockResolvedValue(null);
-      await expect(service.findMedicalRecordsByPetId(petId)).rejects.toThrow(
-        'La mascota no existe',
-      );
+      await expect(
+        service.findMedicalRecordsByPetId(petId),
+      ).rejects.toMatchObject(PetErrors.NOT_FOUND);
     });
 
     it('should propagate errors from prisma', async () => {
@@ -323,8 +327,8 @@ describe('MedicalRecordsService', () => {
 
     it('should throw NotFoundException if vaccine does not exist', async () => {
       prismaMock.vaccines.findUnique.mockResolvedValue(null);
-      await expect(service.updateVaccine(userId, dto)).rejects.toThrow(
-        'La vacuna no existe',
+      await expect(service.updateVaccine(userId, dto)).rejects.toMatchObject(
+        MedicalRecordErrors.VACCINE_NOT_FOUND,
       );
     });
 
@@ -338,8 +342,8 @@ describe('MedicalRecordsService', () => {
         },
       };
       prismaMock.vaccines.findUnique.mockResolvedValue(vaccineMock);
-      await expect(service.updateVaccine(userId, dto)).rejects.toThrow(
-        'Veterinario no autorizado para actualizar la vacuna',
+      await expect(service.updateVaccine(userId, dto)).rejects.toMatchObject(
+        MedicalRecordErrors.VACCINE_UPDATE_FORBIDDEN,
       );
     });
 
@@ -396,9 +400,9 @@ describe('MedicalRecordsService', () => {
 
     it('should throw NotFoundException if vaccine does not exist', async () => {
       prismaMock.vaccines.findUnique.mockResolvedValue(null);
-      await expect(service.deleteVaccine(userId, vaccineId)).rejects.toThrow(
-        'La vacuna no existe',
-      );
+      await expect(
+        service.deleteVaccine(userId, vaccineId),
+      ).rejects.toMatchObject(MedicalRecordErrors.VACCINE_NOT_FOUND);
     });
 
     it('should throw UnauthorizedException if vet is not owner of vaccine', async () => {
@@ -409,9 +413,9 @@ describe('MedicalRecordsService', () => {
         },
       };
       prismaMock.vaccines.findUnique.mockResolvedValue(vaccineMock);
-      await expect(service.deleteVaccine(userId, vaccineId)).rejects.toThrow(
-        'Veterinario no autorizado para eliminar la vacuna',
-      );
+      await expect(
+        service.deleteVaccine(userId, vaccineId),
+      ).rejects.toMatchObject(MedicalRecordErrors.VACCINE_DELETE_FORBIDDEN);
     });
 
     it('should throw NotFoundException if delete returns null', async () => {
@@ -424,9 +428,9 @@ describe('MedicalRecordsService', () => {
       prismaMock.vaccines.findUnique.mockResolvedValue(vaccineMock);
       prismaMock.vaccines.delete.mockResolvedValue(null);
 
-      await expect(service.deleteVaccine(userId, vaccineId)).rejects.toThrow(
-        'La vacuna no existe',
-      );
+      await expect(
+        service.deleteVaccine(userId, vaccineId),
+      ).rejects.toMatchObject(MedicalRecordErrors.VACCINE_NOT_FOUND);
     });
   });
 });

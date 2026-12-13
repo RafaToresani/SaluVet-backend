@@ -48,8 +48,8 @@ export class CreateAppointmentDto {
     example: 10,
   })
   @IsOptional()
-  @IsNumber({}, { message: 'El tiempo extra debe ser un número' })
-  @IsPositive({ message: 'El tiempo extra debe ser un número positivo' })
+  @IsNumber()
+  @IsPositive()
   extraTime?: number;
 
   @ApiProperty({
@@ -65,8 +65,8 @@ export class CreateAppointmentDto {
     example: 10,
   })
   @IsOptional()
-  @IsNumber({}, { message: 'El precio extra debe ser un número' })
-  @IsPositive({ message: 'El precio extra debe ser un número positivo' })
+  @IsNumber()
+  @IsPositive()
   extraPrice?: number;
 
   @ApiProperty({
@@ -90,9 +90,9 @@ export class CreateAppointmentDto {
     example: 600,
   })
   @IsNotEmpty()
-  @IsNumber({}, { message: 'La hora de inicio debe ser un número' })
-  @IsPositive({ message: 'La hora de inicio debe ser un número positivo' })
-  @Max(1440, { message: 'La hora de inicio debe ser menor a 24 horas' })
+  @IsNumber()
+  @IsPositive()
+  @Max(1440)
   startTime: number;
 }
 

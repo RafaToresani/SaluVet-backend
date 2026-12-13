@@ -1,3 +1,4 @@
+import { UserErrors } from '../errors/users.errors';
 import { Test, TestingModule } from '@nestjs/testing';
 import { UsersService } from './users.service';
 import { PrismaService } from '../../../config/prisma/prisma.service';
@@ -14,13 +15,6 @@ import { clinicalServicesServiceMock } from '../../../../test/mocks/clinical-ser
 import { configServiceMock } from '../../../../test/mocks/config/config-service.service.mock';
 import { ConfigService } from '@nestjs/config';
 import { EUserRole, User } from '../../../../generated/prisma';
-import {
-  BadRequestException,
-  ConflictException,
-  InternalServerErrorException,
-  NotFoundException,
-} from '@nestjs/common';
-import { UnauthorizedException } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 
 describe('UsersService', () => {
@@ -63,8 +57,8 @@ describe('UsersService', () => {
     it('should throw an error if the user does not exist', async () => {
       const user = userVeterinarioMock;
       prismaMock.user.findUnique.mockResolvedValue(null);
-      await expect(service.getUser(user.id)).rejects.toThrow(
-        'Usuario no encontrado',
+      await expect(service.getUser(user.id)).rejects.toMatchObject(
+        UserErrors.NOT_FOUND,
       );
     });
   });
@@ -171,8 +165,8 @@ describe('UsersService', () => {
         password: '1234',
       };
 
-      await expect(service.createUser(createUserDto)).rejects.toThrow(
-        ConflictException,
+      await expect(service.createUser(createUserDto)).rejects.toMatchObject(
+        UserErrors.SUPERADMIN_EXISTS,
       );
     });
 
@@ -189,8 +183,8 @@ describe('UsersService', () => {
         password: '1234',
       };
 
-      await expect(service.createUser(createUserDto)).rejects.toThrow(
-        ConflictException,
+      await expect(service.createUser(createUserDto)).rejects.toMatchObject(
+        UserErrors.EMAIL_TAKEN,
       );
     });
   });
@@ -241,8 +235,8 @@ describe('UsersService', () => {
     it('should throw an error if the user does not exist', async () => {
       const user = userVeterinarioMock;
       prismaMock.user.findUnique.mockResolvedValue(null);
-      await expect(service.toggleActive(user.id)).rejects.toThrow(
-        'Usuario no encontrado',
+      await expect(service.toggleActive(user.id)).rejects.toMatchObject(
+        UserErrors.NOT_FOUND,
       );
     });
   });
@@ -267,7 +261,7 @@ describe('UsersService', () => {
       prismaMock.user.findUnique.mockResolvedValue(null);
       await expect(
         service.updateUser(user.id, { name: 'New Name' }),
-      ).rejects.toThrow('Usuario no encontrado');
+      ).rejects.toMatchObject(UserErrors.NOT_FOUND);
     });
 
     it('should throw an error if the email already exists', async () => {
@@ -289,7 +283,7 @@ describe('UsersService', () => {
           name: 'New Name',
           email: 'newemail@example.com',
         }),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toMatchObject(UserErrors.EMAIL_TAKEN);
     });
   });
 
@@ -316,7 +310,7 @@ describe('UsersService', () => {
 
       await expect(
         service.updateUserBySuperadmin(user.id, { name: 'Nuevo Nombre' }),
-      ).rejects.toThrow(NotFoundException);
+      ).rejects.toMatchObject(UserErrors.NOT_FOUND);
     });
 
     it('should throw if email already exists', async () => {
@@ -327,7 +321,7 @@ describe('UsersService', () => {
 
       await expect(
         service.updateUserBySuperadmin(user.id, { email: 'nuevo@email.com' }),
-      ).rejects.toThrow(ConflictException);
+      ).rejects.toMatchObject(UserErrors.EMAIL_TAKEN);
     });
 
     it('should throw if trying to change role to SUPERADMIN', async () => {
@@ -335,7 +329,7 @@ describe('UsersService', () => {
 
       await expect(
         service.updateUserBySuperadmin(user.id, { role: EUserRole.SUPERADMIN }),
-      ).rejects.toThrow(BadRequestException);
+      ).rejects.toMatchObject(UserErrors.SUPERADMIN_ROLE_NOT_ALLOWED);
     });
   });
 
@@ -384,7 +378,7 @@ describe('UsersService', () => {
           oldPassword: 'oldPassword',
           newPassword: 'newPassword',
         }),
-      ).rejects.toThrow(NotFoundException);
+      ).rejects.toMatchObject(UserErrors.NOT_FOUND);
     });
 
     it('should throw if old password does not match', async () => {
@@ -396,7 +390,7 @@ describe('UsersService', () => {
           oldPassword: 'wrongPassword',
           newPassword: 'newPassword',
         }),
-      ).rejects.toThrow(UnauthorizedException);
+      ).rejects.toMatchObject(UserErrors.PASSWORD_MISMATCH);
     });
   });
   describe('changePasswordBySuperadmin', () => {
@@ -422,18 +416,18 @@ describe('UsersService', () => {
     it('should throw if user is not found', async () => {
       prismaMock.user.findUnique.mockResolvedValue(null);
 
-      await expect(service.changePasswordBySuperadmin(user.id)).rejects.toThrow(
-        NotFoundException,
-      );
+      await expect(
+        service.changePasswordBySuperadmin(user.id),
+      ).rejects.toMatchObject(UserErrors.NOT_FOUND);
     });
 
     it('should throw if reset password config is missing', async () => {
       prismaMock.user.findUnique.mockResolvedValue(user);
       configServiceMock.get.mockReturnValue(null);
 
-      await expect(service.changePasswordBySuperadmin(user.id)).rejects.toThrow(
-        InternalServerErrorException,
-      );
+      await expect(
+        service.changePasswordBySuperadmin(user.id),
+      ).rejects.toMatchObject(UserErrors.PASSWORD_RESET_UNAVAILABLE);
     });
   });
 });

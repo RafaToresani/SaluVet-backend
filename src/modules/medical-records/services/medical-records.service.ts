@@ -1,9 +1,9 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-  UnauthorizedException,
-} from '@nestjs/common';
+import { AppException } from '../../../common/errors/app.exception';
+import { UserErrors } from '../../users/errors/users.errors';
+import { PetErrors } from '../../pets/errors/pets.errors';
+import { AppointmentErrors } from '../../appointments/errors/appointments.errors';
+import { MedicalRecordErrors } from '../errors/medical-records.errors';
+import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../config/prisma/prisma.service';
 import {
   CreateMedicalRecordDto,
@@ -40,18 +40,16 @@ export class MedicalRecordsService {
 
     const appointment =
       await this.appointmentsService.getAppointmentById(appointmentId);
-    if (!appointment) throw new NotFoundException('Cita no encontrada');
+    if (!appointment) throw new AppException(AppointmentErrors.NOT_FOUND);
 
     const pet = await this.petsService.getPetById(appointment.petId);
-    if (!pet) throw new NotFoundException('Mascota no encontrada');
+    if (!pet) throw new AppException(PetErrors.NOT_FOUND);
 
     const vet = await this.usersService.getUserById(vetId);
-    if (!vet) throw new NotFoundException('Veterinario no encontrado');
+    if (!vet) throw new AppException(UserErrors.VET_NOT_FOUND);
 
     if (appointment.vetId !== vetId)
-      throw new UnauthorizedException(
-        'Veterinario no autorizado para crear el historial médico',
-      );
+      throw new AppException(MedicalRecordErrors.CREATE_FORBIDDEN);
 
     const foundMedicalRecord = await this.prisma.medicalRecords.findFirst({
       where: {
@@ -59,7 +57,7 @@ export class MedicalRecordsService {
       },
     });
     if (foundMedicalRecord)
-      throw new BadRequestException('El historial médico ya existe');
+      throw new AppException(MedicalRecordErrors.ALREADY_EXISTS);
 
     await this.prisma.$transaction(async (tx) => {
       const newMedicalRecord = await tx.medicalRecords.create({
@@ -95,13 +93,10 @@ export class MedicalRecordsService {
     const { id, diagnosis, treatment, notes } = updateMedicalRecordDto;
 
     const medicalRecord = await this.findMedicalRecordById(id);
-    if (!medicalRecord)
-      throw new NotFoundException('El historial médico no existe');
+    if (!medicalRecord) throw new AppException(MedicalRecordErrors.NOT_FOUND);
 
     if (medicalRecord.vetId !== vetId)
-      throw new UnauthorizedException(
-        'Veterinario no autorizado para actualizar el historial médico',
-      );
+      throw new AppException(MedicalRecordErrors.UPDATE_FORBIDDEN);
 
     const diagnosisToUpdate = diagnosis || medicalRecord.diagnosis;
     const treatmentToUpdate = treatment || medicalRecord.treatment;
@@ -128,7 +123,7 @@ export class MedicalRecordsService {
     petId: string,
   ): Promise<MedicalRecordResponse[]> {
     const pet = await this.petsService.getPetById(petId);
-    if (!pet) throw new NotFoundException('La mascota no existe');
+    if (!pet) throw new AppException(PetErrors.NOT_FOUND);
 
     const medicalRecords = await this.prisma.medicalRecords.findMany({
       where: { petId },
@@ -156,13 +151,10 @@ export class MedicalRecordsService {
     createVaccineDto: CreateVaccineDto,
   ) {
     const medicalRecord = await this.findMedicalRecordById(medicalRecordId);
-    if (!medicalRecord)
-      throw new NotFoundException('El historial médico no existe');
+    if (!medicalRecord) throw new AppException(MedicalRecordErrors.NOT_FOUND);
 
     if (medicalRecord.vetId !== userId)
-      throw new UnauthorizedException(
-        'Veterinario no autorizado para crear la vacuna',
-      );
+      throw new AppException(MedicalRecordErrors.VACCINE_CREATE_FORBIDDEN);
 
     const vaccine = await this.prisma.vaccines.create({
       data: {
@@ -187,11 +179,9 @@ export class MedicalRecordsService {
         medicalRecords: true,
       },
     });
-    if (!vaccine) throw new NotFoundException('La vacuna no existe');
+    if (!vaccine) throw new AppException(MedicalRecordErrors.VACCINE_NOT_FOUND);
     if (vaccine.medicalRecords.vetId !== userId)
-      throw new UnauthorizedException(
-        'Veterinario no autorizado para actualizar la vacuna',
-      );
+      throw new AppException(MedicalRecordErrors.VACCINE_UPDATE_FORBIDDEN);
 
     const nameToUpdate = name || vaccine.name;
     const descriptionToUpdate = description || vaccine.description;
@@ -209,15 +199,14 @@ export class MedicalRecordsService {
         medicalRecords: true,
       },
     });
-    if (!vaccine) throw new NotFoundException('La vacuna no existe');
+    if (!vaccine) throw new AppException(MedicalRecordErrors.VACCINE_NOT_FOUND);
     if (vaccine.medicalRecords.vetId !== userId)
-      throw new UnauthorizedException(
-        'Veterinario no autorizado para eliminar la vacuna',
-      );
+      throw new AppException(MedicalRecordErrors.VACCINE_DELETE_FORBIDDEN);
 
     const deletedVaccine = await this.prisma.vaccines.delete({
       where: { id: vaccineId },
     });
-    if (!deletedVaccine) throw new NotFoundException('La vacuna no existe');
+    if (!deletedVaccine)
+      throw new AppException(MedicalRecordErrors.VACCINE_NOT_FOUND);
   }
 }

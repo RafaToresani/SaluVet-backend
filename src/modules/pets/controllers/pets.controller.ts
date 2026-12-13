@@ -1,9 +1,10 @@
+import { AppException } from '../../../common/errors/app.exception';
+import { PetErrors } from '../errors/pets.errors';
 import {
   Body,
   Controller,
   Delete,
   Get,
-  NotFoundException,
   Param,
   Patch,
   Post,
@@ -63,7 +64,7 @@ export class PetsController {
   @Roles(EUserRole.RECEPCIONISTA, EUserRole.SUPERADMIN)
   async getPet(@Param('id') id: string): Promise<PetResponse> {
     const pet = await this.petsService.getPetById(id);
-    if (!pet) throw new NotFoundException('La mascota no existe.');
+    if (!pet) throw new AppException(PetErrors.NOT_FOUND);
     return petToPetResponse(pet);
   }
 
