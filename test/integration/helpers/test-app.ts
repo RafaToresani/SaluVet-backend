@@ -1,14 +1,20 @@
 import { INestApplication } from '@nestjs/common';
 import { App } from 'supertest/types';
 import { Test } from '@nestjs/testing';
+import { DestinationStream } from 'pino';
+import { LOG_DESTINATION } from '../../../src/config/constants/logger.constants';
 import { AppModule } from '../../../src/app.module';
 import { PrismaService } from '../../../src/config/prisma/prisma.service';
 import { configureApp } from '../../../src/config/configure-app';
 
-export async function createTestApp(): Promise<INestApplication<App>> {
-  const moduleRef = await Test.createTestingModule({
-    imports: [AppModule],
-  }).compile();
+export async function createTestApp(
+  logDestination?: DestinationStream,
+): Promise<INestApplication<App>> {
+  const builder = Test.createTestingModule({ imports: [AppModule] });
+  if (logDestination) {
+    builder.overrideProvider(LOG_DESTINATION).useValue(logDestination);
+  }
+  const moduleRef = await builder.compile();
   const app = moduleRef.createNestApplication();
   configureApp(app);
   await app.init();

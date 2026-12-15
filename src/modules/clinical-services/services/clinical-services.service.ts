@@ -155,8 +155,6 @@ export class ClinicalServicesService {
     await this.prisma.clinicalService.createMany({
       data: services,
     });
-
-    console.log('Servicios creados exitosamente');
   }
 
   async initializeUserClinicalServices(userId: string) {

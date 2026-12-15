@@ -9,6 +9,7 @@ Enforcement actual (`eslint.config.mjs`, base `recommendedTypeChecked`):
 | `local/no-comments` (regla local en `eslint.config.mjs`) | `error` |
 | `@typescript-eslint/no-explicit-any` | `error` |
 | `@typescript-eslint/no-non-null-assertion` | `error` |
+| `no-console` (solo `src/`) | `error` |
 | `no-restricted-imports` (aliases `src/`, `test/`, `generated/` y excepciones HTTP de NestJS) | `error` |
 | `eslint-plugin-check-file` (nombres en kebab-case, DTOs en `dtos/`, mappers en `mappers/`) | `error` |
 | `@typescript-eslint/no-floating-promises` | `warn` |
@@ -37,6 +38,13 @@ Enforcement actual (`eslint.config.mjs`, base `recommendedTypeChecked`):
 - Los DTOs y responses siguen en `dtos/`, y los errores en `errors/`. Las declaraciones locales de un test pueden quedar en el spec.
 - Enforcement: ninguno.
 - **Brecha:** código previo que no la cumple, p. ej. `JwtPayload` en `src/modules/auth/strategies/jwt.strategy.ts` y las interfaces de `src/common/types/` y `Roles` en `src/common/decorators/role.decorator.ts`. Se corrige al tocar cada archivo.
+
+## Logs
+
+- **Se loguea con el `Logger` de `@nestjs/common`** (`new Logger(MiClase.name)`), nunca con `console`. La salida es JSON y, dentro de un request, lleva su `reqId`.
+  - Cada request ya deja su registro, con el status y, en los `5xx`, el error: no se vuelve a loguear en controllers ni services.
+  - No se escriben contraseñas, tokens, bodies ni datos personales.
+  - Enforcement: `no-console` en `error` para `src/`. Sobre los datos sensibles, ninguno.
 
 ## Magic strings
 

@@ -17,6 +17,7 @@ import { AppointmentsModule } from './modules/appointments/appointments.module';
 import { MedicalRecordsModule } from './modules/medical-records/medical-records.module';
 import * as fs from 'fs';
 import * as path from 'path';
+import { AppLoggerModule } from './config/logger.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import * as path from 'path';
       envFilePath: '.env',
       load: [configuration],
     }),
+    AppLoggerModule,
     PrismaModule,
     UsersModule,
     AuthModule,

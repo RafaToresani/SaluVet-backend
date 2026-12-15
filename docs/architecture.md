@@ -19,16 +19,17 @@ Las reglas de tipos, imports y barrels están en [conventions.md](conventions.md
 ## Capas y recorrido de un request
 
 ```
-HTTP → prefijo api/<versión>
+HTTP → pino-http (ID y registro del request)
+     → prefijo api/<versión>
      → guards de la ruta (JwtAuthGuard → RolesGuard)
      → ValidationPipe (DTO)
      → controller → service → PrismaService → MySQL
      → mapper (entidad → *.response)
-     → ResponseInterceptor (envelope) → LoggingInterceptor (log)
+     → ResponseInterceptor (envelope)
 errores en cualquier paso → HttpExceptionFilter
 ```
 
-- **Pipeline global** (`src/config/configure-app.ts`): prefijo `api/<versión>`, `LoggingInterceptor`, `ResponseInterceptor`, `HttpExceptionFilter` y `ValidationPipe` con `whitelist`, `forbidNonWhitelisted` y `transform`. Los tests de integración lo reutilizan.
+- **Pipeline global** (`src/config/configure-app.ts`): `pino-http`, prefijo `api/<versión>`, `ResponseInterceptor`, `HttpExceptionFilter` y `ValidationPipe` con `whitelist`, `forbidNonWhitelisted` y `transform`. Los tests de integración lo reutilizan.
 - **Guards por ruta:** `@UseGuards(JwtAuthGuard, RolesGuard)` y `@Roles(...)`. `JwtAuthGuard` (`src/common/guards/auth.guard.ts`) usa la `JwtStrategy` de `auth`; `RolesGuard` compara el rol del token con los de `@Roles`. El token solo dura 15 minutos (ver Sesiones en Decisiones).
 - **Controller:** recibe el DTO validado y delega. No accede a datos.
 - **Service:** reglas de negocio y acceso a datos con `PrismaService`, sin repositorios intermedios.
@@ -106,6 +107,11 @@ Formato: contexto / decisión / consecuencias. **Inferida** marca una decisión 
   - Swagger no muestra la envoltura.
 
   Las alternativas (sacar el envelope y usar errores RFC 9457, o mantenerlo tipado en Swagger) cambian el contrato de la API y se deciden en un ticket aparte.
+
+### Logs estructurados con pino
+- **Contexto:** los logs eran texto por consola, sin niveles ni relación entre un request y su error, y podían escribir datos personales (#94).
+- **Decisión:** `pino-http`, montado en `configureApp` antes del body parser, y `nestjs-pino` para que los logs de la aplicación usen el mismo logger. Las opciones están en `src/config/logger.config.ts`. Cada request recibe un ID, que vuelve en `X-Request-Id`. Los serializers eligen qué campos escribir, en vez de ocultar algunos.
+- **Consecuencias:** una línea JSON por request, con nivel según el status (`LOG_LEVEL` define el mínimo). No se ven bodies, headers ni query strings, y de un error de Prisma solo quedan tipo, código y stack. La salida en JSON se lee peor en desarrollo.
 
 ### Sesiones: access token corto y refresh token rotativo
 - **Contexto:** el JWT se validaba solo por firma y vencimiento, así que un usuario desactivado o con otro rol conservaba el acceso hasta que vencía el token (#83).
