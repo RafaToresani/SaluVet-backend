@@ -19,6 +19,10 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { AppLoggerModule } from './config/logger.module';
 import { validateEnv } from './config/env.validation';
+import { APP_GUARD, Reflector } from '@nestjs/core';
+import { ThrottlerModule } from '@nestjs/throttler';
+import { createThrottlerOptions } from './config/rate-limit.config';
+import { AppThrottlerGuard } from './common/guards/app-throttler.guard';
 
 @Module({
   imports: [
@@ -30,6 +34,10 @@ import { validateEnv } from './config/env.validation';
       validate: validateEnv,
     }),
     AppLoggerModule,
+    ThrottlerModule.forRootAsync({
+      inject: [ConfigService, Reflector],
+      useFactory: createThrottlerOptions,
+    }),
     PrismaModule,
     UsersModule,
     AuthModule,
@@ -41,6 +49,7 @@ import { validateEnv } from './config/env.validation';
     MedicalRecordsModule,
   ],
   controllers: [],
+  providers: [{ provide: APP_GUARD, useClass: AppThrottlerGuard }],
 })
 export class AppModule {
   constructor(

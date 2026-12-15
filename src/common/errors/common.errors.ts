@@ -17,4 +17,9 @@ export const CommonErrors = {
     status: HttpStatus.FORBIDDEN,
     message: ({ role }) => `Access denied for role ${role}`,
   },
+  RATE_LIMIT_EXCEEDED: {
+    code: 'RATE_LIMIT_EXCEEDED',
+    status: HttpStatus.TOO_MANY_REQUESTS,
+    message: 'Too many requests',
+  },
 } satisfies Record<string, ErrorDefinition>;

@@ -20,7 +20,9 @@ Las reglas de tipos, imports y barrels están en [conventions.md](conventions.md
 
 ```
 HTTP → pino-http (ID y registro del request)
+     → helmet (headers de seguridad) y CORS
      → prefijo api/<versión>
+     → AppThrottlerGuard (rate limiting global, APP_GUARD)
      → guards de la ruta (JwtAuthGuard → RolesGuard)
      → ValidationPipe (DTO)
      → controller → service → PrismaService → MySQL
@@ -29,7 +31,8 @@ HTTP → pino-http (ID y registro del request)
 errores en cualquier paso → HttpExceptionFilter
 ```
 
-- **Pipeline global** (`src/config/configure-app.ts`): `pino-http`, prefijo `api/<versión>`, `ResponseInterceptor`, `HttpExceptionFilter` y `ValidationPipe` con `whitelist`, `forbidNonWhitelisted` y `transform`. Los tests de integración lo reutilizan.
+- **Pipeline global** (`src/config/configure-app.ts`): `pino-http`, `helmet`, CORS (`CORS_ORIGINS`), prefijo `api/<versión>`, `ResponseInterceptor`, `HttpExceptionFilter` y `ValidationPipe` con `whitelist`, `forbidNonWhitelisted` y `transform`. Los tests de integración lo reutilizan.
+- **Rate limiting:** `AppThrottlerGuard` (`src/common/guards/app-throttler.guard.ts`) corre en toda ruta antes de sus guards. Las rutas marcadas con `@AuthRateLimit()` suman un límite más estricto. Ver Rate limiting, headers y CORS en Decisiones.
 - **Guards por ruta:** `@UseGuards(JwtAuthGuard, RolesGuard)` y `@Roles(...)`. `JwtAuthGuard` (`src/common/guards/auth.guard.ts`) usa la `JwtStrategy` de `auth`; `RolesGuard` compara el rol del token con los de `@Roles`. El token solo dura 15 minutos (ver Sesiones en Decisiones).
 - **Controller:** recibe el DTO validado y delega. No accede a datos.
 - **Service:** reglas de negocio y acceso a datos con `PrismaService`, sin repositorios intermedios.
@@ -117,6 +120,11 @@ Formato: contexto / decisión / consecuencias. **Inferida** marca una decisión 
 - **Contexto:** la app arrancaba sin variables críticas como `JWT_SECRET` o `DATABASE_URL` y fallaba recién al usarlas (#97).
 - **Decisión:** `validate` de `ConfigModule` con una clase de `class-validator` (`EnvironmentVariables`), sin sumar `joi` ni `zod`. Solo valida: los defaults siguen en `configuration.ts`. Una opcional vacía cuenta como no definida. El error lista cada variable con su problema, sin su valor.
 - **Consecuencias:** un error de configuración aparece al arrancar y nombra la variable. A cambio, cada variable se declara en dos lugares: `configuration.ts` (cómo se lee) y `EnvironmentVariables` (qué valores acepta), y una nueva se agrega en ambos y en `.env.example`.
+
+### Rate limiting, headers y CORS
+- **Contexto:** la API no limitaba requests (se podían probar contraseñas en `/auth/login` sin freno), no mandaba headers de seguridad ni definía CORS (#97).
+- **Decisión:** `@nestjs/throttler` con dos límites por IP, en memoria: `global` en toda ruta (`RATE_LIMIT_MAX` cada `RATE_LIMIT_TTL_SECONDS`, 100 por minuto) y `auth` solo en las rutas con `@AuthRateLimit()`, hoy `login` y `refresh` (`AUTH_RATE_LIMIT_MAX`, 5 por minuto). `AppThrottlerGuard` responde `429` con `code` `RATE_LIMIT_EXCEEDED` y `Retry-After`; los headers propios de la librería se apagan. `helmet` con su configuración por defecto, más el favicon de Swagger en `img-src`. CORS solo para los orígenes de `CORS_ORIGINS`, sin `credentials` porque la API usa tokens en `Authorization`, y exponiendo `X-Request-Id` y `Retry-After`.
+- **Consecuencias:** el `429` tiene el mismo contrato que el resto de los errores y los límites se ajustan por entorno (los tests de integración los suben). A cambio, los contadores no se comparten entre instancias ni sobreviven a un reinicio, y detrás de un proxy hace falta configurar `trust proxy` para que el límite sea por cliente y no por proxy. Una ruta nueva de autenticación debe llevar `@AuthRateLimit()`.
 
 ### Sesiones: access token corto y refresh token rotativo
 - **Contexto:** el JWT se validaba solo por firma y vencimiento, así que un usuario desactivado o con otro rol conservaba el acceso hasta que vencía el token (#83).
