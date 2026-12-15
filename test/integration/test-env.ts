@@ -9,6 +9,8 @@ const TEST_ENV_DEFAULTS: Record<string, string> = {
   SUPERADMIN_PASSWORD: 'password123',
   SUPERADMIN_NAME: 'superadmin',
   RESET_PASSWORD_DEFAULT: 'saluvet123',
+  RATE_LIMIT_MAX: '10000',
+  AUTH_RATE_LIMIT_MAX: '10000',
 };
 
 export const TEST_SUPERADMIN = {

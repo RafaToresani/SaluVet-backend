@@ -1,4 +1,10 @@
 import { DEFAULT_LOG_LEVEL } from './constants/logger.constants';
+import {
+  DEFAULT_AUTH_RATE_LIMIT_MAX,
+  DEFAULT_RATE_LIMIT_MAX,
+  DEFAULT_RATE_LIMIT_TTL_SECONDS,
+} from './constants/rate-limit.constants';
+import { splitOrigins } from './utils/env.utils';
 
 export default () => ({
   port: process.env.PORT ? parseInt(process.env.PORT, 10) : 3000,
@@ -33,5 +39,19 @@ export default () => ({
     endTime: process.env.SCHEDULE_CONFIG_END_TIME
       ? parseInt(process.env.SCHEDULE_CONFIG_END_TIME, 10)
       : 18,
+  },
+  rateLimit: {
+    ttlSeconds: process.env.RATE_LIMIT_TTL_SECONDS
+      ? parseInt(process.env.RATE_LIMIT_TTL_SECONDS, 10)
+      : DEFAULT_RATE_LIMIT_TTL_SECONDS,
+    max: process.env.RATE_LIMIT_MAX
+      ? parseInt(process.env.RATE_LIMIT_MAX, 10)
+      : DEFAULT_RATE_LIMIT_MAX,
+    authMax: process.env.AUTH_RATE_LIMIT_MAX
+      ? parseInt(process.env.AUTH_RATE_LIMIT_MAX, 10)
+      : DEFAULT_AUTH_RATE_LIMIT_MAX,
+  },
+  cors: {
+    origins: splitOrigins(process.env.CORS_ORIGINS),
   },
 });

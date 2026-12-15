@@ -39,6 +39,10 @@ describe('validateEnv', () => {
       JWT_REFRESH_EXPIRES_IN_DAYS: '30',
       SCHEDULE_CONFIG_START_TIME: '0',
       SCHEDULE_CONFIG_END_TIME: '24',
+      RATE_LIMIT_TTL_SECONDS: '60',
+      RATE_LIMIT_MAX: '100',
+      AUTH_RATE_LIMIT_MAX: '5',
+      CORS_ORIGINS: 'http://localhost:5173, https://app.saluvet.com',
     };
 
     expect(() => validateEnv(env)).not.toThrow();
@@ -52,6 +56,10 @@ describe('validateEnv', () => {
       JWT_REFRESH_EXPIRES_IN_DAYS: '',
       SCHEDULE_CONFIG_START_TIME: '',
       SCHEDULE_CONFIG_END_TIME: '',
+      RATE_LIMIT_TTL_SECONDS: '',
+      RATE_LIMIT_MAX: '',
+      AUTH_RATE_LIMIT_MAX: '',
+      CORS_ORIGINS: '',
     };
 
     expect(() => validateEnv(env)).not.toThrow();
@@ -83,6 +91,12 @@ describe('validateEnv', () => {
     ['JWT_REFRESH_EXPIRES_IN_DAYS', '-1'],
     ['SCHEDULE_CONFIG_START_TIME', '25'],
     ['SCHEDULE_CONFIG_END_TIME', '9.5'],
+    ['RATE_LIMIT_TTL_SECONDS', '0'],
+    ['RATE_LIMIT_MAX', '0'],
+    ['AUTH_RATE_LIMIT_MAX', 'abc'],
+    ['CORS_ORIGINS', 'http://localhost:5173,not-a-url'],
+    ['CORS_ORIGINS', 'ftp://localhost'],
+    ['CORS_ORIGINS', 'https://app.saluvet.com/path'],
   ])('rejects %s=%s', (name, value) => {
     expect(validationError({ ...REQUIRED_ENV, [name]: value })).toContain(
       `- ${name}:`,
@@ -94,6 +108,11 @@ describe('validateEnv', () => {
     ['DATABASE_URL', 'postgres://x', 'DATABASE_URL must be a mysql:// URL'],
     ['PORT', 'abc', 'PORT must be an integer number'],
     ['PORT', '65536', 'PORT must not be greater than 65535'],
+    [
+      'CORS_ORIGINS',
+      'not-a-url',
+      'CORS_ORIGINS must be a comma-separated list of http or https origins without a path',
+    ],
   ])('explains only the first problem of %s=%s', (name, value, expected) => {
     expect(
       validationError({ ...REQUIRED_ENV, [name]: value }).split('\n'),
@@ -122,5 +141,15 @@ describe('validateEnv', () => {
     expect(message).toContain('- DATABASE_URL:');
     expect(message).not.toContain(secretValue);
     expect(message).not.toContain('super-secret');
+  });
+
+  it('does not include the value of an invalid origin list', () => {
+    const message = validationError({
+      ...REQUIRED_ENV,
+      CORS_ORIGINS: 'http://localhost:5173,private-host',
+    });
+
+    expect(message).toContain('- CORS_ORIGINS:');
+    expect(message).not.toContain('private-host');
   });
 });

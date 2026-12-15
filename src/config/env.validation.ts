@@ -1,5 +1,6 @@
 import { plainToInstance, Transform } from 'class-transformer';
 import {
+  IsArray,
   IsEmail,
   IsIn,
   IsInt,
@@ -19,19 +20,32 @@ import {
   MAX_PORT,
   MIN_HOUR,
   MIN_PORT,
+  MIN_RATE_LIMIT,
   MIN_REFRESH_EXPIRES_IN_DAYS,
   MYSQL_URL_MESSAGE,
   MYSQL_URL_PATTERN,
+  ORIGIN_LIST_MESSAGE,
+  ORIGIN_PATTERN,
 } from './constants/env.constants';
+import { splitOrigins } from './utils/env.utils';
+import { EnvTransformParams } from './interfaces/env.interfaces';
 import { LOG_LEVELS } from './constants/logger.constants';
 
 function isProvided(_env: object, value: unknown): boolean {
   return value !== undefined && value !== null && value !== '';
 }
 
-function toInteger({ value }: { value: unknown }): unknown {
-  return typeof value === 'string' && DIGITS_PATTERN.test(value)
+function toInteger({ value }: EnvTransformParams): number | string | undefined {
+  return value !== undefined && DIGITS_PATTERN.test(value)
     ? Number(value)
+    : value;
+}
+
+function toOriginList({
+  value,
+}: EnvTransformParams): string[] | string | undefined {
+  return value !== undefined && value.trim() !== ''
+    ? splitOrigins(value)
     : value;
 }
 
@@ -99,6 +113,30 @@ export class EnvironmentVariables {
   @Min(MIN_HOUR)
   @IsInt()
   SCHEDULE_CONFIG_END_TIME?: number;
+
+  @ValidateIf(isProvided)
+  @Transform(toInteger)
+  @Min(MIN_RATE_LIMIT)
+  @IsInt()
+  RATE_LIMIT_TTL_SECONDS?: number;
+
+  @ValidateIf(isProvided)
+  @Transform(toInteger)
+  @Min(MIN_RATE_LIMIT)
+  @IsInt()
+  RATE_LIMIT_MAX?: number;
+
+  @ValidateIf(isProvided)
+  @Transform(toInteger)
+  @Min(MIN_RATE_LIMIT)
+  @IsInt()
+  AUTH_RATE_LIMIT_MAX?: number;
+
+  @ValidateIf(isProvided)
+  @Transform(toOriginList)
+  @Matches(ORIGIN_PATTERN, { each: true, message: ORIGIN_LIST_MESSAGE })
+  @IsArray({ message: ORIGIN_LIST_MESSAGE })
+  CORS_ORIGINS?: string[];
 }
 
 function describeError(error: ValidationError): string {

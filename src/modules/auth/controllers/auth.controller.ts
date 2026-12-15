@@ -4,6 +4,7 @@ import { LoginDto } from '../dtos/login.dto';
 import { RefreshTokenDto } from '../dtos/refresh-token.dto';
 import { AuthResponse } from '../dtos/auth.response';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { AuthRateLimit } from '../../../common/decorators/auth-rate-limit.decorator';
 
 @ApiTags('auth')
 @Controller('auth')
@@ -11,11 +12,13 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('login')
+  @AuthRateLimit()
   async login(@Body() loginDto: LoginDto): Promise<AuthResponse> {
     return this.authService.login(loginDto);
   }
 
   @Post('refresh')
+  @AuthRateLimit()
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Renovar la sesión con un refresh token' })
   @ApiResponse({ status: 200, description: 'Par de tokens nuevo' })
