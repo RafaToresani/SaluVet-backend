@@ -136,3 +136,10 @@ Una regla de lint en `error` SHALL rechazar en `src/` el uso de las excepciones 
 #### Scenario: Uso nuevo
 - **WHEN** un archivo de `src/` importa `NotFoundException` desde `@nestjs/common`
 - **THEN** `npm run lint:check` falla e indica usar la excepción de la aplicación
+
+### Requirement: Sin `console` en el código de la aplicación
+El lint SHALL rechazar el uso de `console` en `src/`.
+
+#### Scenario: Log suelto
+- **WHEN** un archivo de `src/` llama a `console.log`
+- **THEN** `npm run lint:check` falla
