@@ -10,7 +10,7 @@ Las reglas de tipos, imports y barrels están en [conventions.md](conventions.md
 |---|---|
 | `src/modules/<módulo>/` | Un módulo de NestJS por dominio: `appointments`, `auth`, `clinical-services`, `medical-records`, `owners`, `pets`, `schedule`, `users`. |
 | `src/common/` | Código transversal: `decorators`, `guards`, `filters`, `interceptors`, `types`, `utils` (paginación, Swagger). |
-| `src/config/` | `configuration.ts` (variables de entorno), `configure-app.ts` (pipeline global) y `prisma/` (`PrismaService`). |
+| `src/config/` | `configuration.ts` (variables de entorno y defaults), `env.validation.ts` (validación del entorno al arrancar), `configure-app.ts` (pipeline global) y `prisma/` (`PrismaService`). |
 | `prisma/` | `schema.prisma` (modelo y enums de dominio) y `migrations/`. |
 | `generated/prisma/` | Cliente de Prisma generado por `npx prisma generate`. **No se edita a mano.** |
 | `dist/` | Salida del build. **No se edita a mano.** |
@@ -35,7 +35,7 @@ errores en cualquier paso → HttpExceptionFilter
 - **Service:** reglas de negocio y acceso a datos con `PrismaService`, sin repositorios intermedios.
 - **Mapper:** función pura que convierte la entidad de Prisma en el `*.response` que se expone. Nunca se devuelve la entidad tal cual: por ejemplo, el hash de la contraseña no sale.
 - **Respuesta:** éxito `{ success: true, data, message, timestamp }`; error `{ success: false, data: null, code, message, statusCode, path, timestamp }`, más `params` si el mensaje tiene valores variables y `errors` (`field`, `code`, `message`, `params`) en las fallas de validación. `message` va en inglés; la traducción es del consumidor, según `code`. Las listas paginadas llevan `{ data, meta }` dentro de `data`.
-- **Arranque:** `AppModule.onApplicationBootstrap` crea el superadmin desde el `.env` y carga los servicios clínicos del seed si la tabla está vacía.
+- **Arranque:** `ConfigModule` valida las variables de entorno con `validateEnv` (`src/config/env.validation.ts`); si falta una obligatoria o alguna es inválida, la app no arranca. Después, `AppModule.onApplicationBootstrap` crea el superadmin desde el `.env` y carga los servicios clínicos del seed si la tabla está vacía.
 
 ## Estructura objetivo por módulo
 
@@ -112,6 +112,11 @@ Formato: contexto / decisión / consecuencias. **Inferida** marca una decisión 
 - **Contexto:** los logs eran texto por consola, sin niveles ni relación entre un request y su error, y podían escribir datos personales (#94).
 - **Decisión:** `pino-http`, montado en `configureApp` antes del body parser, y `nestjs-pino` para que los logs de la aplicación usen el mismo logger. Las opciones están en `src/config/logger.config.ts`. Cada request recibe un ID, que vuelve en `X-Request-Id`. Los serializers eligen qué campos escribir, en vez de ocultar algunos.
 - **Consecuencias:** una línea JSON por request, con nivel según el status (`LOG_LEVEL` define el mínimo). No se ven bodies, headers ni query strings, y de un error de Prisma solo quedan tipo, código y stack. La salida en JSON se lee peor en desarrollo.
+
+### Validación del entorno al arrancar
+- **Contexto:** la app arrancaba sin variables críticas como `JWT_SECRET` o `DATABASE_URL` y fallaba recién al usarlas (#97).
+- **Decisión:** `validate` de `ConfigModule` con una clase de `class-validator` (`EnvironmentVariables`), sin sumar `joi` ni `zod`. Solo valida: los defaults siguen en `configuration.ts`. Una opcional vacía cuenta como no definida. El error lista cada variable con su problema, sin su valor.
+- **Consecuencias:** un error de configuración aparece al arrancar y nombra la variable. A cambio, cada variable se declara en dos lugares: `configuration.ts` (cómo se lee) y `EnvironmentVariables` (qué valores acepta), y una nueva se agrega en ambos y en `.env.example`.
 
 ### Sesiones: access token corto y refresh token rotativo
 - **Contexto:** el JWT se validaba solo por firma y vencimiento, así que un usuario desactivado o con otro rol conservaba el acceso hasta que vencía el token (#83).

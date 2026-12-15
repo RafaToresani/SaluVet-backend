@@ -1,0 +1,9 @@
+export const INVALID_ENV_MESSAGE = 'Invalid environment configuration:';
+export const MYSQL_URL_PATTERN = /^mysql:\/\/.+/;
+export const MYSQL_URL_MESSAGE = 'DATABASE_URL must be a mysql:// URL';
+export const DIGITS_PATTERN = /^\d+$/;
+export const MIN_PORT = 1;
+export const MAX_PORT = 65535;
+export const MIN_HOUR = 0;
+export const MAX_HOUR = 24;
+export const MIN_REFRESH_EXPIRES_IN_DAYS = 1;

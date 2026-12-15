@@ -18,6 +18,7 @@ import { MedicalRecordsModule } from './modules/medical-records/medical-records.
 import * as fs from 'fs';
 import * as path from 'path';
 import { AppLoggerModule } from './config/logger.module';
+import { validateEnv } from './config/env.validation';
 
 @Module({
   imports: [
@@ -25,6 +26,8 @@ import { AppLoggerModule } from './config/logger.module';
       isGlobal: true,
       envFilePath: '.env',
       load: [configuration],
+      expandVariables: true,
+      validate: validateEnv,
     }),
     AppLoggerModule,
     PrismaModule,
