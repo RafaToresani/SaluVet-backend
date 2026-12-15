@@ -5,9 +5,10 @@ import { HttpExceptionFilter } from './http-exception.filter';
 describe('HttpExceptionFilter', () => {
   const json = jest.fn();
   const status = jest.fn(() => ({ json }));
+  let response: { status: typeof status; err?: Error };
   const host = {
     switchToHttp: () => ({
-      getResponse: () => ({ status }),
+      getResponse: () => response,
       getRequest: () => ({ method: 'GET', url: '/things' }),
     }),
   } as unknown as ArgumentsHost;
@@ -20,7 +21,7 @@ describe('HttpExceptionFilter', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.spyOn(console, 'error').mockImplementation();
+    response = { status };
   });
 
   it('should expose the code and params of an application error', () => {
@@ -62,5 +63,19 @@ describe('HttpExceptionFilter', () => {
       code: 'INTERNAL_ERROR',
       message: 'Internal server error',
     });
+  });
+
+  it('should hand an unexpected error to the request log', () => {
+    const error = new Error('connection refused');
+
+    respond(error);
+
+    expect(response.err).toBe(error);
+  });
+
+  it('should not hand a client error to the request log', () => {
+    respond(new HttpException('Rejected', HttpStatus.NOT_FOUND));
+
+    expect(response.err).toBeUndefined();
   });
 });

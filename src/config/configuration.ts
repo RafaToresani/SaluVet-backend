@@ -1,3 +1,5 @@
+import { DEFAULT_LOG_LEVEL } from './constants/logger.constants';
+
 export default () => ({
   port: process.env.PORT ? parseInt(process.env.PORT, 10) : 3000,
   database: {
@@ -10,6 +12,7 @@ export default () => ({
     url: process.env.DATABASE_URL,
   },
   version: process.env.VERSION,
+  logLevel: process.env.LOG_LEVEL || DEFAULT_LOG_LEVEL,
   superAdmin: {
     name: process.env.SUPERADMIN_NAME,
     email: process.env.SUPERADMIN_EMAIL,

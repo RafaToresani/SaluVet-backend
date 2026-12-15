@@ -6,7 +6,7 @@ import { configureApp } from './config/configure-app';
 import { customSwaggerOptions } from './common/utils/swagger/swagger-custom';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, { bufferLogs: true });
   const configService = app.get(ConfigService);
   const port = configService.getOrThrow<number>('port');
   configureApp(app);

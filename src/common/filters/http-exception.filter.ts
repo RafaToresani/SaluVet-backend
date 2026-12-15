@@ -13,7 +13,7 @@ import { ErrorBody } from '../interfaces/error.interfaces';
 export class HttpExceptionFilter implements ExceptionFilter {
   catch(exception: unknown, host: ArgumentsHost) {
     const ctx = host.switchToHttp();
-    const response = ctx.getResponse<Response>();
+    const response = ctx.getResponse<Response & { err?: Error }>();
     const request = ctx.getRequest<Request>();
 
     let statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
@@ -30,7 +30,12 @@ export class HttpExceptionFilter implements ExceptionFilter {
           : (responseBody as ErrorBody);
     }
 
-    console.error(`[Error] ${request.method} ${request.url}`, exception);
+    if (statusCode >= HttpStatus.INTERNAL_SERVER_ERROR) {
+      response.err =
+        exception instanceof Error
+          ? exception
+          : new Error('Non-error value thrown');
+    }
 
     response.status(statusCode).json({
       success: false,

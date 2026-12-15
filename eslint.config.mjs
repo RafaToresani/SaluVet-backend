@@ -114,6 +114,12 @@ export default tseslint.config(
     },
   },
   {
+    files: ['src/**/*.ts'],
+    rules: {
+      'no-console': 'error',
+    },
+  },
+  {
     files: ['src/**/*.ts', 'test/**/*.ts'],
     plugins: { 'check-file': checkFile },
     rules: {
