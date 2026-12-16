@@ -15,6 +15,7 @@ Mismos pasos que el CI (`.github/workflows/ci.yml`). Un cambio no está listo ha
 - `npm run build`
 - `npm test`: tests unitarios (`*.spec.ts` junto al código).
 - `npm run test:db:up`, luego `npm run test:integration`, y al terminar `npm run test:db:down`.
+- `npm run migrate:check-risky`, y si cambió el schema, `migrate:check-drift` con la base de test levantada (ver [docs/migrations.md](docs/migrations.md)).
 
 ## Carpetas
 - `src/modules/<módulo>/`: un módulo por dominio. `src/common/`: código transversal. `src/config/`: configuración y Prisma.
@@ -28,6 +29,7 @@ Mismos pasos que el CI (`.github/workflows/ci.yml`). Un cambio no está listo ha
 ## Límites
 - No editar a mano `.env`, `generated/` ni `dist/`.
 - No hacer push ni merge sin que el usuario lo pida.
+- Preguntar antes de generar una migración riesgosa (borra o renombra tablas o columnas, cambia un tipo, agrega una columna obligatoria sin default o modifica datos), explicando qué se pierde o qué puede fallar. No agregar una migración a `prisma/reviewed-migrations.json` sin el OK del usuario.
 
 ## Tickets de GitHub
 Cada cambio vive en `openspec/changes/<nombre>/` y ahí está la spec. El ticket no la duplica.
@@ -84,6 +86,7 @@ Responder en español y dejar los términos técnicos en inglés.
 - [README.md](README.md): instalación y puesta en marcha. Leer para levantar el proyecto desde cero.
 - [docs/conventions.md](docs/conventions.md): reglas de código (tipos, magic strings, comentarios, imports, barrels) y qué hace cumplir el lint. Leer antes de escribir o modificar código.
 - [docs/architecture.md](docs/architecture.md): estructura actual y objetivo, recorrido de un request, decisiones y brechas. Leer antes de crear un módulo o archivo nuevo, o de cambiar la estructura.
+- [docs/migrations.md](docs/migrations.md): flujo de migraciones, migraciones riesgosas y controles. Leer antes de cambiar `prisma/schema.prisma`.
 - [openspec/specs/](openspec/specs/): comportamiento vigente. Leer antes de cambiar algo que ya tiene spec.
 - [docs/product/user-stories.md](docs/product/user-stories.md): historias de usuario. Leer al definir o validar funcionalidad.
 - [docs/product/bitacora.md](docs/product/bitacora.md): avance por fecha e historias realizadas. Leer para saber qué ya se implementó.

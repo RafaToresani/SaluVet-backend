@@ -98,8 +98,9 @@ CREATE DATABASE saluvet_db;
 ```
 ### 3. Aplicar migraciones con Prisma.
 ```bash
-npx prisma migrate dev
+npm run migrate:dev
 ```
+Para cambiar el schema y crear migraciones, ver [docs/migrations.md](docs/migrations.md).
 ### 4. Compilar y correr el proyecto
 
 ```bash
@@ -159,4 +160,4 @@ npm run test:db:down
 - Para usar otra base, definí `DATABASE_URL`. Los tests se niegan a correr si el nombre de la base no termina en `_test`.
 - Los tests están en `test/integration/` y se llaman `*.int-spec.ts`. Usan `createTestApp()` y `resetDatabase(app)` de `test/integration/helpers/test-app.ts`.
 
-El workflow `.github/workflows/ci.yml` corre en cada pull request y en cada push a `main` y `develop`, en la versión de Node declarada en `.nvmrc` (Node 24) y tiene dos jobs. `validate`, sin base de datos, ejecuta en este orden: `npm ci`, `npx prisma generate`, `npm run lint:check`, `npm run build` y `npm test`. `integration` levanta un servicio MySQL 8.4, genera el cliente de Prisma y corre `npm run test:integration`. Si un paso falla, el pipeline queda en rojo.
+El workflow `.github/workflows/ci.yml` corre en cada pull request y en cada push a `main` y `develop`, en la versión de Node declarada en `.nvmrc` (Node 24) y tiene dos jobs. `validate`, sin base de datos, ejecuta en este orden: `npm ci`, `npm run migrate:check-risky`, `npx prisma generate`, `npm run lint:check`, `npm run build` y `npm test`. `integration` levanta un servicio MySQL 8.4, genera el cliente de Prisma, corre `npm run migrate:check-drift` y después `npm run test:integration`. Los dos controles de migraciones se explican en [docs/migrations.md](docs/migrations.md). Si un paso falla, el pipeline queda en rojo.

@@ -19,6 +19,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check risky migrations
+        run: npm run migrate:check-risky
+
       - name: Generate Prisma client
         run: npx prisma generate
 
@@ -48,6 +51,7 @@ jobs:
           --health-retries=20
     env:
       DATABASE_URL: mysql://root:root@localhost:3307/saluvet_test
+      SHADOW_DATABASE_URL: mysql://root:root@localhost:3307/saluvet_shadow
     steps:
       - uses: actions/checkout@v4
 
@@ -61,6 +65,9 @@ jobs:
 
       - name: Generate Prisma client
         run: npx prisma generate
+
+      - name: Check schema drift
+        run: npm run migrate:check-drift
 
       - name: Integration tests
         run: npm run test:integration
