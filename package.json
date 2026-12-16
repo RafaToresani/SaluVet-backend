@@ -20,7 +20,11 @@
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:integration": "jest --config ./test/jest-integration.json --runInBand",
     "test:db:up": "docker compose -f docker-compose.test.yml up -d --wait",
-    "test:db:down": "docker compose -f docker-compose.test.yml down"
+    "test:db:down": "docker compose -f docker-compose.test.yml down",
+    "migrate:dev": "prisma migrate dev",
+    "migrate:deploy": "prisma migrate deploy",
+    "migrate:check-risky": "node scripts/check-risky-migrations.js",
+    "migrate:check-drift": "node scripts/check-schema-drift.js"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
@@ -85,7 +89,8 @@
     "rootDir": "src",
     "roots": [
       "<rootDir>",
-      "<rootDir>/../test/hooks"
+      "<rootDir>/../test/hooks",
+      "<rootDir>/../test/scripts"
     ],
     "testRegex": ".*\\.spec\\.ts$",
     "transform": {
