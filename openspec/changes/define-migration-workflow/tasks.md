@@ -17,7 +17,7 @@
 
 ## 4. Pipeline
 
-- [ ] 4.1 En `.github/workflows/ci.yml`, sumar `npm run migrate:check-risky` al job `validate` después de `npm ci`, y `npm run migrate:check-drift` al job `integration` después de `prisma generate` y antes de los tests, con `SHADOW_DATABASE_URL` igual a la `DATABASE_URL` del job; verificar que el CI del pull request pasa en verde y que los dos pasos aparecen en el log
+- [x] 4.1 En `.github/workflows/ci.yml`, sumar `npm run migrate:check-risky` al job `validate` después de `npm ci`, y `npm run migrate:check-drift` al job `integration` después de `prisma generate` y antes de los tests, con `SHADOW_DATABASE_URL` igual a la `DATABASE_URL` del job; verificar que el CI del pull request pasa en verde y que los dos pasos aparecen en el log
 
 ## 5. Documentación
 
