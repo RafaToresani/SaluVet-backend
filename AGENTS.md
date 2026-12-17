@@ -3,7 +3,7 @@
 Guía para agentes de código en SaluVet-backend. Es la única fuente: `CLAUDE.md` solo la importa.
 
 ## Stack y entorno
-- NestJS 11, Prisma 6, MySQL, Jest. Versión de Node en `.nvmrc`.
+- NestJS 11, Prisma 6, PostgreSQL, Jest. Versión de Node en `.nvmrc`.
 - Crear `.env` a partir de `.env.example`.
 - Correr `npx prisma generate` tras clonar o cambiar `prisma/schema.prisma`.
 - Los tests de integración necesitan Docker.

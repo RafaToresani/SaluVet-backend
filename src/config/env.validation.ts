@@ -22,8 +22,8 @@ import {
   MIN_PORT,
   MIN_RATE_LIMIT,
   MIN_REFRESH_EXPIRES_IN_DAYS,
-  MYSQL_URL_MESSAGE,
-  MYSQL_URL_PATTERN,
+  POSTGRES_URL_MESSAGE,
+  POSTGRES_URL_PATTERN,
   ORIGIN_LIST_MESSAGE,
   ORIGIN_PATTERN,
 } from './constants/env.constants';
@@ -51,7 +51,7 @@ function toOriginList({
 
 export class EnvironmentVariables {
   @IsString()
-  @Matches(MYSQL_URL_PATTERN, { message: MYSQL_URL_MESSAGE })
+  @Matches(POSTGRES_URL_PATTERN, { message: POSTGRES_URL_MESSAGE })
   @IsNotEmpty()
   DATABASE_URL: string;
 

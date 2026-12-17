@@ -25,7 +25,7 @@ HTTP → pino-http (ID y registro del request)
      → AppThrottlerGuard (rate limiting global, APP_GUARD)
      → guards de la ruta (JwtAuthGuard → RolesGuard)
      → ValidationPipe (DTO)
-     → controller → service → PrismaService → MySQL
+     → controller → service → PrismaService → PostgreSQL
      → mapper (entidad → *.response)
      → ResponseInterceptor (envelope)
 errores en cualquier paso → HttpExceptionFilter
@@ -96,10 +96,10 @@ Formato: contexto / decisión / consecuencias. **Inferida** marca una decisión 
 - **Decisión:** Prisma, con schema declarativo, cliente generado y migraciones.
 - **Consecuencias:** consultas tipadas y enums de dominio con fuente única en `schema.prisma`. A cambio, hay que regenerar el cliente cuando cambia el schema, y los services quedan acoplados a Prisma porque no hay repositorios.
 
-### MySQL — inferida
-- **Contexto:** datos relacionales con integridad referencial.
-- **Decisión:** MySQL, probablemente por conocimiento previo y disponibilidad en hosting.
-- **Consecuencias:** nada del código depende de MySQL en particular, así que cambiar de motor costaría poco.
+### PostgreSQL
+- **Contexto:** datos relacionales con integridad referencial. El proyecto arrancó con MySQL, pero los servicios de despliegue gratuitos, como Render, ofrecen PostgreSQL y no MySQL (#107).
+- **Decisión:** PostgreSQL. Se reemplazaron las migraciones de MySQL por una migración inicial nueva, sin datos que conservar.
+- **Consecuencias:** PostgreSQL distingue mayúsculas y minúsculas. Por eso las búsquedas por texto usan `mode: 'insensitive'` y `UsersService` guarda y consulta el email en minúscula. Una base MySQL existente no pasa sola a PostgreSQL.
 
 ### Envelope de respuesta por interceptor — inferida
 - **Contexto:** se buscaba una forma única de respuesta para el frontend sin envolver a mano en cada controller.

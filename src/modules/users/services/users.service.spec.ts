@@ -108,6 +108,14 @@ describe('UsersService', () => {
       const result = await service.findByEmail(user.email);
       expect(result).toBeNull();
     });
+
+    it('should look the user up by the lowercase email', async () => {
+      prismaMock.user.findUnique.mockResolvedValue(null);
+      await service.findByEmail('  Vet@SaluVet.com ');
+      expect(prismaMock.user.findUnique).toHaveBeenCalledWith({
+        where: { email: 'vet@saluvet.com' },
+      });
+    });
   });
 
   describe('createUser', () => {
@@ -168,6 +176,24 @@ describe('UsersService', () => {
       await expect(service.createUser(createUserDto)).rejects.toMatchObject(
         UserErrors.SUPERADMIN_EXISTS,
       );
+    });
+
+    it('should store the email in lowercase', async () => {
+      jest.spyOn(service, 'superAdminExists').mockResolvedValue(false);
+      jest.spyOn(service, 'findByEmail').mockResolvedValue(null);
+      prismaMock.user.create.mockResolvedValue(userRecepcionistaMock);
+
+      await service.createUser({
+        role: EUserRole.RECEPCIONISTA,
+        email: 'Vet@SaluVet.com',
+        name: 'User',
+        password: '1234',
+      });
+
+      const [args] = prismaMock.user.create.mock.calls[0] as [
+        { data: { email: string } },
+      ];
+      expect(args.data.email).toBe('vet@saluvet.com');
     });
 
     it('should throw conflict if email already exists', async () => {
@@ -262,6 +288,20 @@ describe('UsersService', () => {
       await expect(
         service.updateUser(user.id, { name: 'New Name' }),
       ).rejects.toMatchObject(UserErrors.NOT_FOUND);
+    });
+
+    it('should store the new email in lowercase', async () => {
+      const user = userVeterinarioMock;
+      prismaMock.user.findUnique.mockResolvedValue(user);
+      jest.spyOn(service, 'findByEmail').mockResolvedValue(null);
+      prismaMock.user.update.mockResolvedValue(user);
+
+      await service.updateUser(user.id, { email: 'Nuevo@SaluVet.com' });
+
+      const [args] = prismaMock.user.update.mock.calls[0] as [
+        { data: { email: string } },
+      ];
+      expect(args.data.email).toBe('nuevo@saluvet.com');
     });
 
     it('should throw an error if the email already exists', async () => {

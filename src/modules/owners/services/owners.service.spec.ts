@@ -90,11 +90,11 @@ describe('OwnersService', () => {
         expect.objectContaining({
           where: {
             OR: expect.arrayContaining([
-              { name: { contains: 'rafa' } },
-              { lastname: { contains: 'rafa' } },
-              { email: { contains: 'rafa' } },
-              { phone: { contains: 'rafa' } },
-              { dni: { contains: 'rafa' } },
+              { name: { contains: 'rafa', mode: 'insensitive' } },
+              { lastname: { contains: 'rafa', mode: 'insensitive' } },
+              { email: { contains: 'rafa', mode: 'insensitive' } },
+              { phone: { contains: 'rafa', mode: 'insensitive' } },
+              { dni: { contains: 'rafa', mode: 'insensitive' } },
             ]) as unknown[],
           },
           skip: 0,

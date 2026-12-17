@@ -1,6 +1,6 @@
 export const INVALID_ENV_MESSAGE = 'Invalid environment configuration:';
-export const MYSQL_URL_PATTERN = /^mysql:\/\/.+/;
-export const MYSQL_URL_MESSAGE = 'DATABASE_URL must be a mysql:// URL';
+export const POSTGRES_URL_PATTERN = /^postgres(ql)?:\/\/.+/;
+export const POSTGRES_URL_MESSAGE = 'DATABASE_URL must be a postgresql:// URL';
 export const DIGITS_PATTERN = /^\d+$/;
 export const MIN_PORT = 1;
 export const MAX_PORT = 65535;

@@ -24,16 +24,15 @@ export async function createTestApp(
 export async function resetDatabase(app: INestApplication<App>): Promise<void> {
   const prisma = app.get(PrismaService);
   const tables = await prisma.$queryRaw<{ name: string }[]>`
-    SELECT table_name AS name FROM information_schema.tables
-    WHERE table_schema = DATABASE() AND table_name <> '_prisma_migrations'`;
+    SELECT tablename AS name FROM pg_tables
+    WHERE schemaname = 'public' AND tablename <> '_prisma_migrations'`;
 
-  await prisma.$transaction(async (tx) => {
-    await tx.$executeRawUnsafe('SET FOREIGN_KEY_CHECKS = 0');
-    for (const { name } of tables) {
-      await tx.$executeRawUnsafe(`TRUNCATE TABLE \`${name}\``);
-    }
-    await tx.$executeRawUnsafe('SET FOREIGN_KEY_CHECKS = 1');
-  });
+  if (tables.length > 0) {
+    const names = tables.map(({ name }) => `"${name}"`).join(', ');
+    await prisma.$executeRawUnsafe(
+      `TRUNCATE TABLE ${names} RESTART IDENTITY CASCADE`,
+    );
+  }
 
   await app.get(AppModule).onApplicationBootstrap();
 }

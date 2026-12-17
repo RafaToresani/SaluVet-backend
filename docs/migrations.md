@@ -51,18 +51,18 @@ El control no detecta todo: un `UPDATE` que modifica datos existentes, por ejemp
 
 `migrate:check-drift` borra y recrea la base que recibe en `SHADOW_DATABASE_URL` para aplicar todas las migraciones y compararlas con el schema. Por eso solo acepta bases cuyo nombre termine en `_shadow`: ni la de desarrollo ni la de test. Si la base no existe, la crea.
 
-Usá `saluvet_shadow` en el MySQL de los tests de integración:
+Usá `saluvet_shadow` en el PostgreSQL de los tests de integración:
 
 ```bash
 npm run test:db:up
 npm run migrate:check-risky
-SHADOW_DATABASE_URL=mysql://root:root@localhost:3307/saluvet_shadow npm run migrate:check-drift
+SHADOW_DATABASE_URL=postgresql://postgres:postgres@localhost:5433/saluvet_shadow npm run migrate:check-drift
 ```
 
 En PowerShell, la última línea es:
 
 ```powershell
-$env:SHADOW_DATABASE_URL = 'mysql://root:root@localhost:3307/saluvet_shadow'; npm run migrate:check-drift
+$env:SHADOW_DATABASE_URL = 'postgresql://postgres:postgres@localhost:5433/saluvet_shadow'; npm run migrate:check-drift
 ```
 
 Si el control encuentra diferencias, muestra el SQL que falta: generá la migración con `migrate:dev`.

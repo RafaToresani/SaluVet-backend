@@ -1,5 +1,5 @@
 const TEST_ENV_DEFAULTS: Record<string, string> = {
-  DATABASE_URL: 'mysql://root:root@localhost:3307/saluvet_test',
+  DATABASE_URL: 'postgresql://postgres:postgres@localhost:5433/saluvet_test',
   NODE_ENV: 'test',
   VERSION: 'v1',
   JWT_SECRET: 'integration-test-secret',
