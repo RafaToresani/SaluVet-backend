@@ -56,8 +56,8 @@ export class PetsService {
 
     if (searchTerm && searchTerm.trim() !== '') {
       where.OR = [
-        { name: { contains: searchTerm } },
-        { breed: { contains: searchTerm } },
+        { name: { contains: searchTerm, mode: 'insensitive' } },
+        { breed: { contains: searchTerm, mode: 'insensitive' } },
         { gender: { equals: searchTerm.toUpperCase() as EPetGender } },
         { species: { equals: searchTerm.toUpperCase() as EPetSpecies } },
       ];

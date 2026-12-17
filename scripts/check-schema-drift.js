@@ -55,7 +55,7 @@ function main() {
   if (!shadowUrl) {
     fail(
       'Falta SHADOW_DATABASE_URL: la URL de una base descartable cuyo nombre ' +
-        'termine en _shadow, por ejemplo en el MySQL de test (npm run test:db:up). ' +
+        'termine en _shadow, por ejemplo en el PostgreSQL de test (npm run test:db:up). ' +
         `Ver ${GUIDE}.`,
     );
     return;

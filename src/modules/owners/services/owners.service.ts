@@ -49,11 +49,11 @@ export class OwnersService {
 
     if (searchTerm && searchTerm.trim() !== '') {
       where.OR = [
-        { name: { contains: searchTerm } },
-        { lastname: { contains: searchTerm } },
-        { email: { contains: searchTerm } },
-        { phone: { contains: searchTerm } },
-        { dni: { contains: searchTerm } },
+        { name: { contains: searchTerm, mode: 'insensitive' } },
+        { lastname: { contains: searchTerm, mode: 'insensitive' } },
+        { email: { contains: searchTerm, mode: 'insensitive' } },
+        { phone: { contains: searchTerm, mode: 'insensitive' } },
+        { dni: { contains: searchTerm, mode: 'insensitive' } },
       ];
     }
 

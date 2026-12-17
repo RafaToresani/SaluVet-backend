@@ -1,7 +1,7 @@
 import { validateEnv } from './env.validation';
 
 const REQUIRED_ENV: Record<string, string> = {
-  DATABASE_URL: 'mysql://user:secret-password@localhost:3306/saluvet',
+  DATABASE_URL: 'postgresql://user:secret-password@localhost:5432/saluvet',
   VERSION: 'v1',
   JWT_SECRET: 'jwt-secret',
   JWT_EXPIRES_IN: '15m',
@@ -79,7 +79,7 @@ describe('validateEnv', () => {
   });
 
   it.each([
-    ['DATABASE_URL', 'postgres://user@localhost/saluvet'],
+    ['DATABASE_URL', 'mysql://user@localhost/saluvet'],
     ['DATABASE_URL', '${DATABASE_TYPE}://localhost'],
     ['SUPERADMIN_EMAIL', 'superadmin'],
     ['PORT', 'abc'],
@@ -105,7 +105,7 @@ describe('validateEnv', () => {
 
   it.each([
     ['JWT_SECRET', undefined, 'JWT_SECRET should not be empty'],
-    ['DATABASE_URL', 'postgres://x', 'DATABASE_URL must be a mysql:// URL'],
+    ['DATABASE_URL', 'mysql://x', 'DATABASE_URL must be a postgresql:// URL'],
     ['PORT', 'abc', 'PORT must be an integer number'],
     ['PORT', '65536', 'PORT must not be greater than 65535'],
     [
@@ -131,7 +131,7 @@ describe('validateEnv', () => {
   });
 
   it('does not include the value of an invalid variable', () => {
-    const secretValue = 'postgres://admin:super-secret@db/saluvet';
+    const secretValue = 'mysql://admin:super-secret@db/saluvet';
 
     const message = validationError({
       ...REQUIRED_ENV,

@@ -41,7 +41,7 @@ SaluVet busca resolver estos problemas con una API centralizada, accesible por m
 
 ## 🖥️ Tecnologías
 
-NestJS - TypeScript - MySQL - Prisma - Swagger - JWT
+NestJS - TypeScript - PostgreSQL - Prisma - Swagger - JWT
 
 ---
 
@@ -54,9 +54,9 @@ PORT=7500
 VERSION=v1
 
 #Database
-DATABASE_TYPE=mysql
+DATABASE_TYPE=postgresql
 DATABASE_HOST=localhost
-DATABASE_PORT=3306
+DATABASE_PORT=5432
 DATABASE_NAME=saluvet_db
 DATABASE_USERNAME=TuUsuario
 DATABASE_PASSWORD=TuPassword
@@ -91,11 +91,13 @@ git clone https://github.com/RafaToresani/SaluVet-backend.git
 cd saluvet
 npm install
 ```
-### 2. Crear base de datos mysql vacía.
+### 2. Crear base de datos PostgreSQL vacía.
 (usar el nombre que hayas definido en .env)
 ```sql
 CREATE DATABASE saluvet_db;
 ```
+Si venís de una versión con MySQL, `DATABASE_URL` tiene que pasar a `postgresql://`: la app no arranca con `mysql://`. Las bases MySQL existentes no se migran, se descartan.
+
 ### 3. Aplicar migraciones con Prisma.
 ```bash
 npm run migrate:dev
@@ -142,10 +144,10 @@ npm test
 
 ### Tests de integración
 
-Corren contra una base MySQL real y descartable (`saluvet_test`), con la app configurada igual que en ejecución. Requieren [Docker](https://www.docker.com/products/docker-desktop/).
+Corren contra una base PostgreSQL real y descartable (`saluvet_test`), con la app configurada igual que en ejecución. Requieren [Docker](https://www.docker.com/products/docker-desktop/).
 
 ```bash
-# 1. Levantar la base de test (MySQL 8.4 en el puerto 3307, no toca tu base de desarrollo)
+# 1. Levantar la base de test (PostgreSQL 17 en el puerto 5433, no toca tu base de desarrollo)
 npm run test:db:up
 
 # 2. Correr los tests (aplica las migraciones y limpia los datos entre tests)
@@ -156,8 +158,8 @@ npm run test:db:down
 ```
 
 - `npm test` corre solo los tests unitarios y no necesita base de datos.
-- Para usar otra versión de MySQL: `MYSQL_IMAGE=mysql:8.0 npm run test:db:up`.
+- Para usar otra versión de PostgreSQL: `POSTGRES_IMAGE=postgres:16-alpine npm run test:db:up`.
 - Para usar otra base, definí `DATABASE_URL`. Los tests se niegan a correr si el nombre de la base no termina en `_test`.
 - Los tests están en `test/integration/` y se llaman `*.int-spec.ts`. Usan `createTestApp()` y `resetDatabase(app)` de `test/integration/helpers/test-app.ts`.
 
-El workflow `.github/workflows/ci.yml` corre en cada pull request y en cada push a `main` y `develop`, en la versión de Node declarada en `.nvmrc` (Node 24) y tiene dos jobs. `validate`, sin base de datos, ejecuta en este orden: `npm ci`, `npm run migrate:check-risky`, `npx prisma generate`, `npm run lint:check`, `npm run build` y `npm test`. `integration` levanta un servicio MySQL 8.4, genera el cliente de Prisma, corre `npm run migrate:check-drift` y después `npm run test:integration`. Los dos controles de migraciones se explican en [docs/migrations.md](docs/migrations.md). Si un paso falla, el pipeline queda en rojo.
+El workflow `.github/workflows/ci.yml` corre en cada pull request y en cada push a `main` y `develop`, en la versión de Node declarada en `.nvmrc` (Node 24) y tiene dos jobs. `validate`, sin base de datos, ejecuta en este orden: `npm ci`, `npm run migrate:check-risky`, `npx prisma generate`, `npm run lint:check`, `npm run build` y `npm test`. `integration` levanta un servicio PostgreSQL 17, genera el cliente de Prisma, corre `npm run migrate:check-drift` y después `npm run test:integration`. Los dos controles de migraciones se explican en [docs/migrations.md](docs/migrations.md). Si un paso falla, el pipeline queda en rojo.

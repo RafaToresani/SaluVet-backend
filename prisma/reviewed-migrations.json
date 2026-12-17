@@ -1,5 +1,1 @@
-{
-  "20250719154216_add_schedule_config": "Punto de partida (#104): ya aplicada. Quita los valores CANINO y FELINO del enum de especies; se generó en el desarrollo inicial.",
-  "20250719163554_fix_id_to_uuid": "Punto de partida (#104): ya aplicada. Pasa a UUID las primary keys de la agenda y agrega updatedAt obligatorio; se generó en el desarrollo inicial.",
-  "20250721160437_add_total_price_on_appointment": "Punto de partida (#104): ya aplicada. Agrega totalPrice obligatorio sin default a appointments; se generó en el desarrollo inicial."
-}
+{}

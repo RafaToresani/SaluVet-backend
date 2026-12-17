@@ -175,8 +175,8 @@ describe('PetsService', () => {
 
       const expectedWhere = {
         OR: [
-          { name: { contains: 'labrador' } },
-          { breed: { contains: 'labrador' } },
+          { name: { contains: 'labrador', mode: 'insensitive' } },
+          { breed: { contains: 'labrador', mode: 'insensitive' } },
           { gender: { equals: 'LABRADOR' } },
           { species: { equals: 'LABRADOR' } },
         ],
@@ -222,8 +222,8 @@ describe('PetsService', () => {
         expect.objectContaining({
           where: {
             OR: expect.arrayContaining([
-              { name: { contains: 'buddy' } },
-              { breed: { contains: 'buddy' } },
+              { name: { contains: 'buddy', mode: 'insensitive' } },
+              { breed: { contains: 'buddy', mode: 'insensitive' } },
               { gender: { equals: 'BUDDY' } },
               { species: { equals: 'BUDDY' } },
             ]) as unknown[],

@@ -40,8 +40,8 @@ export class UsersService {
     const users = await this.prisma.user.findMany({
       where: {
         role: role ? role : undefined,
-        email: email ? { contains: email } : undefined,
-        name: name ? { contains: name } : undefined,
+        email: email ? { contains: email, mode: 'insensitive' } : undefined,
+        name: name ? { contains: name, mode: 'insensitive' } : undefined,
       },
     });
 
@@ -59,9 +59,13 @@ export class UsersService {
   async findByEmail(email: string): Promise<User | null> {
     return await this.prisma.user.findUnique({
       where: {
-        email,
+        email: this.normalizeEmail(email),
       },
     });
+  }
+
+  private normalizeEmail(email: string): string {
+    return email.trim().toLowerCase();
   }
 
   async createUser(request: RegisterDto): Promise<UserResponse> {
@@ -74,7 +78,7 @@ export class UsersService {
     const user = await this.prisma.user.create({
       data: {
         name: request.name,
-        email: request.email,
+        email: this.normalizeEmail(request.email),
         password: hashedPassword,
         role: request.role,
       },
@@ -137,7 +141,9 @@ export class UsersService {
       },
       data: {
         name: request.name ? request.name : userFound.name,
-        email: request.email ? request.email : userFound.email,
+        email: request.email
+          ? this.normalizeEmail(request.email)
+          : userFound.email,
       },
     });
     return userToUserResponse(user);
@@ -165,7 +171,9 @@ export class UsersService {
       },
       data: {
         name: request.name ? request.name : userFound.name,
-        email: request.email ? request.email : userFound.email,
+        email: request.email
+          ? this.normalizeEmail(request.email)
+          : userFound.email,
         role: request.role ? request.role : userFound.role,
       },
     });
