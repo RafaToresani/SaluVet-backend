@@ -40,7 +40,7 @@ La aplicación SHALL negarse a arrancar si falta o está vacía alguna variable 
 - **THEN** se inicializa con normalidad
 
 ### Requirement: Formato de las variables
-Las variables con formato SHALL validarse al arrancar, sean obligatorias u opcionales. `DATABASE_URL` MUST ser una URL `mysql://`, `SUPERADMIN_EMAIL` un email, `PORT` un entero entre 1 y 65535, `LOG_LEVEL` un nivel de log conocido, `JWT_REFRESH_EXPIRES_IN_DAYS` un entero positivo, y `SCHEDULE_CONFIG_START_TIME` y `SCHEDULE_CONFIG_END_TIME` horas enteras entre 0 y 24.
+Las variables con formato SHALL validarse al arrancar, sean obligatorias u opcionales. `DATABASE_URL` MUST ser una URL `postgresql://`, `SUPERADMIN_EMAIL` un email, `PORT` un entero entre 1 y 65535, `LOG_LEVEL` un nivel de log conocido, `JWT_REFRESH_EXPIRES_IN_DAYS` un entero positivo, y `SCHEDULE_CONFIG_START_TIME` y `SCHEDULE_CONFIG_END_TIME` horas enteras entre 0 y 24.
 
 #### Scenario: Puerto inválido
 - **WHEN** la aplicación arranca con `PORT=abc`
@@ -53,6 +53,10 @@ Las variables con formato SHALL validarse al arrancar, sean obligatorias u opcio
 #### Scenario: Nivel de log desconocido
 - **WHEN** la aplicación arranca con `LOG_LEVEL=verbose`
 - **THEN** no termina de inicializarse y el error nombra `LOG_LEVEL`
+
+#### Scenario: URL de MySQL
+- **WHEN** la aplicación arranca con `DATABASE_URL=mysql://root:root@localhost:3306/saluvet_db`
+- **THEN** no termina de inicializarse y el error nombra `DATABASE_URL`
 
 ### Requirement: Valores por defecto de las variables opcionales
 Si una variable opcional no está definida, la aplicación SHALL arrancar con su valor por defecto: `PORT` 3000, `LOG_LEVEL` `info`, `JWT_REFRESH_EXPIRES_IN_DAYS` 7, `SCHEDULE_CONFIG_START_TIME` 9 y `SCHEDULE_CONFIG_END_TIME` 18.
@@ -69,5 +73,5 @@ Cuando la validación falla, el error SHALL nombrar todas las variables con prob
 - **THEN** un solo error nombra `JWT_SECRET` y `PORT`
 
 #### Scenario: Valor inválido de una variable secreta
-- **WHEN** la aplicación arranca con `DATABASE_URL` definida con un valor que no es una URL `mysql://`
+- **WHEN** la aplicación arranca con `DATABASE_URL` definida con un valor que no es una URL `postgresql://`
 - **THEN** el error nombra `DATABASE_URL` y no contiene su valor
