@@ -20,7 +20,7 @@
 ## 4. Tests de integración y CI
 
 - [x] 4.1 Reescribir `resetDatabase` en `test/integration/helpers/test-app.ts` con `TRUNCATE ... CASCADE` (decisión 6); verificar que los tests de integración existentes pasan y que el superadmin y los servicios clínicos sembrados siguen existiendo tras el reset
-- [ ] 4.2 Cambiar el servicio y las dos URLs de `.github/workflows/ci.yml` a PostgreSQL (decisión 2); verificar que el CI del pull request pasa en verde en ambos jobs
+- [x] 4.2 Cambiar el servicio y las dos URLs de `.github/workflows/ci.yml` a PostgreSQL (decisión 2); verificar que el CI del pull request pasa en verde en ambos jobs
 - [x] 4.3 Verificar en local con la base de test levantada que `npm run migrate:check-drift` termina en cero con `SHADOW_DATABASE_URL` apuntando a `saluvet_shadow`
 
 ## 5. Documentación y specs
