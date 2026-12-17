@@ -2,16 +2,16 @@
 
 ## Purpose
 
-Permitir ejecutar tests de integración contra una base MySQL real y aislada, con la aplicación configurada igual que en ejecución, para que los cambios que dependen de la base o del stack HTTP puedan probarse.
+Permitir ejecutar tests de integración contra una base PostgreSQL real y aislada, con la aplicación configurada igual que en ejecución, para que los cambios que dependen de la base o del stack HTTP puedan probarse.
 
 ## Requirements
 
 ### Requirement: Base de datos de test aislada
-Los tests de integración SHALL ejecutarse contra una base MySQL propia, distinta de la de desarrollo, que se pueda crear y destruir con un comando. Los tests MUST negarse a correr contra una base cuyo nombre no indique que es de test.
+Los tests de integración SHALL ejecutarse contra una base PostgreSQL propia, distinta de la de desarrollo, que se pueda crear y destruir con un comando. Los tests MUST negarse a correr contra una base cuyo nombre no indique que es de test.
 
 #### Scenario: Levantar la base de test
 - **WHEN** se ejecuta el comando documentado para levantar la base de test
-- **THEN** hay un MySQL escuchando en el puerto de test, listo para aceptar conexiones, sin tocar la base de desarrollo
+- **THEN** hay un PostgreSQL escuchando en el puerto de test, listo para aceptar conexiones, sin tocar la base de desarrollo
 
 #### Scenario: Base que no es de test
 - **WHEN** `DATABASE_URL` apunta a una base cuyo nombre no termina en `_test`
