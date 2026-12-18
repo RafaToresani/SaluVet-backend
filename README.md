@@ -129,6 +129,29 @@ http://localhost:7500/docs
 }
 ```
 
+## 🐳 Imagen de Docker
+
+El `Dockerfile` arma la imagen de producción en dos stages (compila en uno, ejecuta en otro). Las razones están comentadas en el propio archivo.
+
+```bash
+# Construir la imagen
+docker build -t saluvet-backend .
+
+# Correrla contra una base PostgreSQL ya migrada
+docker run --rm -p 7500:7500 \
+  -e PORT=7500 \
+  -e DATABASE_URL=postgresql://usuario:clave@host:5432/saluvet \
+  -e VERSION=v1 \
+  -e JWT_SECRET=un-secreto -e JWT_EXPIRES_IN=15m \
+  -e SUPERADMIN_NAME=superadmin -e SUPERADMIN_EMAIL=superadmin@saluvet.com -e SUPERADMIN_PASSWORD=password123 \
+  -e RESET_PASSWORD_DEFAULT=saluvet123 \
+  saluvet-backend
+```
+
+- La imagen no lleva `.env` ni secretos: todo se pasa como variables de entorno al correrla. Las obligatorias son las de [Variables de entorno](#variables-de-entorno); si falta alguna, el container no arranca y el error dice cuál.
+- Las migraciones **no** corren al arrancar. Aplicalas antes con `npm run migrate:deploy` apuntando a la base.
+- Dentro de un container, `localhost` es el propio container. Para llegar a una base en tu máquina usá `host.docker.internal` en `DATABASE_URL`.
+
 ## ✅ Calidad y CI
 
 ```bash
